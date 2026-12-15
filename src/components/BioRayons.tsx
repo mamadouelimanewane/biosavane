@@ -5,12 +5,12 @@ import { ArrowRight } from "lucide-react";
 import { getCategories } from "@/lib/db-categories";
 
 /** Visuels des rayons Bio-savane (public/images/rayons). Un rayon sans visuel garde un fond uni. */
-const VISUELS = new Set(["epicerie-bio", "fruits-legumes", "huiles-beurres", "jus-boissons", "tisanes-plantes", "cosmetiques-naturels", "complement-alimentaire"]);
+const VISUELS = new Set(["epicerie-bio", "huiles-beurres", "jus-boissons", "cosmetiques-naturels", "complement-alimentaire"]);
 
 /** « Nos rayons » : grande grille illustrée de la page d'accueil. */
 export async function BioRayons() {
   const t = await getT();
-  const rayons = (await getCategories()).slice(0, 7);
+  const rayons = (await getCategories()).slice(0, 5);
   if (!rayons.length) return null;
   return (
     <section aria-labelledby="nos-rayons" className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:px-12 lg:py-20">

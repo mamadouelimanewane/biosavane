@@ -24,11 +24,12 @@ const commitments = [
 
 export default async function Home() {
   const t = await getT();
-  const [epicerie, huiles, boissons, cosmetiques, slides, offers] = await Promise.all([
+  const [epicerie, huiles, boissons, cosmetiques, complements, slides, offers] = await Promise.all([
     getBestsellers("epicerie-bio", 4),
     getBestsellers("huiles-beurres", 4),
     getBestsellers("jus-boissons", 4),
     getBestsellers("cosmetiques-naturels", 4),
+    getBestsellers("complement-alimentaire", 4),
     getHomeSlides().then((all) => withResolvedImages(all.filter((s) => s.active))),
     getLiveOffers().catch(() => []),
   ]);
@@ -85,6 +86,7 @@ export default async function Home() {
     <SearchBanner/>
 
     <CategorySection title={t("Cosmétiques naturels")} href="/collections/cosmetiques-naturels" products={cosmetiques}/>
+    <CategorySection title={t("Compléments naturels")} href="/collections/complement-alimentaire" products={complements}/>
 
     <section className="bg-[#f2ede0] px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
       <div className="mx-auto grid max-w-7xl gap-7 md:grid-cols-[1fr_auto] md:items-end">

@@ -1412,4 +1412,8 @@ export const AR: Record<string, string> = {
   "Baobab": "باوباب",
   "Kinkéliba": "كينكيليبا",
   "Bonjour, je suis Jamila, votre conseillère Bio-savane. Je suis votre guide d'achat en ligne, à l'écrit ou à la voix : maintenez le micro appuyé et parlez-moi, je vous réponds par écrit et à voix haute.\n\nJe vous aide à :\n• choisir vos produits bio ;\n• faire votre marché selon votre budget ;\n• remplir le panier et connaître le total exact ;\n• commander, payer et suivre la livraison.\n\nQue cherchez-vous ?": "مرحبًا، أنا جميلة، مستشارتك في Bio-savane. أنا دليلك للشراء عبر الإنترنت، كتابةً أو صوتًا: اضغط مطولًا على الميكروفون وتحدث إليّ، وسأجيبك كتابةً وبصوت مسموع.\n\nأساعدك على:\n• اختيار منتجاتك العضوية؛\n• التسوق حسب ميزانيتك؛\n• ملء السلة ومعرفة المجموع الدقيق؛\n• الطلب والدفع وتتبع التوصيل.\n\nعمّ تبحث؟",
+  "Bissap, bouye (pain de singe), gingembre, kinkéliba : jus, boissons et tisanes naturels, sans colorant ni conservateur.": "بيساب، بوي (ثمرة الباوباب)، زنجبيل، كينكيليبا: عصائر ومشروبات وأعشاب طبيعية، دون ملونات ولا مواد حافظة.",
+  "Moringa, baobab, spiruline : *en poudre, au naturel.*": "مورينغا، باوباب، سبيرولينا: *مسحوقة، بشكل طبيعي.*",
+  "Poudres et compléments d'origine naturelle, à ajouter aux jus, plats et bouillies.": "مساحيق ومكملات من أصل طبيعي، تُضاف إلى العصائر والأطباق والعصائد.",
+  "Voir les compléments": "شاهد المكملات",
 };

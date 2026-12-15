@@ -1396,4 +1396,8 @@ export const IT: Record<string, string> = {
   "Baobab": "Baobab",
   "Kinkéliba": "Kinkéliba",
   "Bonjour, je suis Jamila, votre conseillère Bio-savane. Je suis votre guide d'achat en ligne, à l'écrit ou à la voix : maintenez le micro appuyé et parlez-moi, je vous réponds par écrit et à voix haute.\n\nJe vous aide à :\n• choisir vos produits bio ;\n• faire votre marché selon votre budget ;\n• remplir le panier et connaître le total exact ;\n• commander, payer et suivre la livraison.\n\nQue cherchez-vous ?": "Buongiorno, sono Jamila, la sua consulente Bio-savane. Sono la sua guida per gli acquisti online, per iscritto o a voce: tenga premuto il microfono e mi parli, le rispondo per iscritto e ad alta voce.\n\nPosso aiutarla a:\n• scegliere i suoi prodotti bio;\n• fare la spesa secondo il suo budget;\n• riempire il carrello e conoscere il totale esatto;\n• ordinare, pagare e seguire la consegna.\n\nCosa cerca?",
+  "Bissap, bouye (pain de singe), gingembre, kinkéliba : jus, boissons et tisanes naturels, sans colorant ni conservateur.": "Bissap, bouye (frutto del baobab), zenzero, kinkéliba: succhi, bevande e tisane naturali, senza coloranti né conservanti.",
+  "Moringa, baobab, spiruline : *en poudre, au naturel.*": "Moringa, baobab, spirulina: *in polvere, al naturale.*",
+  "Poudres et compléments d'origine naturelle, à ajouter aux jus, plats et bouillies.": "Polveri e integratori di origine naturale, da aggiungere a succhi, piatti e pappe.",
+  "Voir les compléments": "Vedi gli integratori",
 };

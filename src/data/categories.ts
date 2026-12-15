@@ -13,13 +13,6 @@ export const categories: Category[] = [
     accent: "navy",
   },
   {
-    slug: "fruits-legumes",
-    label: "Fruits & légumes bio",
-    navLabel: "Fruits & légumes",
-    description: "Fruits et légumes de saison, issus de producteurs locaux engagés dans l'agriculture biologique.",
-    accent: "rose",
-  },
-  {
     slug: "huiles-beurres",
     label: "Huiles & beurres végétaux",
     navLabel: "Huiles & beurres",
@@ -30,15 +23,8 @@ export const categories: Category[] = [
     slug: "jus-boissons",
     label: "Jus & boissons naturels",
     navLabel: "Jus & boissons",
-    description: "Bissap, bouye (pain de singe), gingembre, ditakh : des boissons naturelles, sans colorant ni conservateur.",
+    description: "Bissap, bouye (pain de singe), gingembre, kinkéliba : jus, boissons et tisanes naturels, sans colorant ni conservateur.",
     accent: "rose",
-  },
-  {
-    slug: "tisanes-plantes",
-    label: "Tisanes & plantes",
-    navLabel: "Tisanes",
-    description: "Kinkéliba, moringa, citronnelle, menthe : plantes séchées et infusions pour le bien-être au quotidien.",
-    accent: "navy",
   },
   {
     slug: "cosmetiques-naturels",

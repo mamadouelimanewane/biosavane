@@ -50,7 +50,7 @@ export function OrderReviewForm({ orderId, token, firstName, products }: { order
               </button>
             ))}
           </div>
-          <textarea name={`comment-${p.id}`} rows={2} maxLength={2000} placeholder={t("Votre avis en quelques mots (tenue, sillage, emballage…)")} className="mt-2 w-full rounded-lg border border-line px-3 py-2 text-sm" />
+          <textarea name={`comment-${p.id}`} rows={2} maxLength={2000} placeholder={t("Votre avis en quelques mots (goût, qualité, emballage…)")} className="mt-2 w-full rounded-lg border border-line px-3 py-2 text-sm" />
         </fieldset>
       ))}
       <label className="block text-sm font-medium text-navy">

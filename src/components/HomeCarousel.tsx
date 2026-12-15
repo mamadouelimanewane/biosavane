@@ -76,6 +76,9 @@ export function HomeCarousel({ slides }: { slides: Slide[] }) {
         {slides.map((s, i) => {
           const th = SLIDE_THEMES[s.theme] ?? SLIDE_THEMES.nuit;
           const current = i === index;
+          // Vidéo d'arrière-plan : toute la largeur, derrière le texte (voile sombre à gauche pour la lisibilité).
+          const bgVideo = !!(s.resolvedImage && s.image && isVideoUrl(s.resolvedImage));
+          const poster = bgVideo && s.resolvedImage!.startsWith("/") ? s.resolvedImage!.replace(/\.(mp4|webm|mov)$/i, ".jpg") : undefined;
           return (
             <div
               key={s.id}
@@ -87,7 +90,14 @@ export function HomeCarousel({ slides }: { slides: Slide[] }) {
               className={`absolute inset-0 transition-opacity duration-700 ease-out ${current ? "z-10 opacity-100" : "z-0 opacity-0"}`}
               style={{ background: `linear-gradient(120deg, ${th.from} 0%, ${th.to} 100%)`, color: th.text }}
             >
-              <div className="mx-auto grid h-full max-w-[1600px] grid-rows-[auto_1fr] lg:grid-cols-[0.92fr_1.08fr] lg:grid-rows-1">
+              {bgVideo && (
+                <>
+                  <video src={s.resolvedImage!} poster={poster} autoPlay muted loop playsInline preload={i === 0 ? "auto" : "metadata"} className="absolute inset-0 h-full w-full object-cover object-[65%_center]" aria-hidden="true" />
+                  <div aria-hidden="true" className="absolute inset-0" style={{ background: `linear-gradient(90deg, ${th.from}f0 0%, ${th.from}b3 38%, ${th.from}33 70%, transparent 100%)` }} />
+                  <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black/45 to-transparent" />
+                </>
+              )}
+              <div className="relative mx-auto grid h-full max-w-[1600px] grid-rows-[auto_1fr] lg:grid-cols-[0.92fr_1.08fr] lg:grid-rows-1">
                 <div className="relative z-10 flex flex-col justify-center px-6 pb-6 pt-10 sm:px-10 sm:pt-12 lg:px-16 lg:pb-16 xl:px-24">
                   {s.eyebrow && <p className="luxury-eyebrow" style={{ color: th.accent }}>{tr(s.eyebrow)}</p>}
                   {i === 0 ? (
@@ -112,7 +122,7 @@ export function HomeCarousel({ slides }: { slides: Slide[] }) {
                   </div>
                 </div>
                 <Link href={s.href} tabIndex={-1} aria-hidden className="group relative mx-4 mb-20 block min-h-[180px] overflow-hidden sm:mx-8 lg:mx-0 lg:mb-0 lg:min-h-full">
-                  {s.resolvedImage && s.image && isVideoUrl(s.resolvedImage) ? (
+                  {bgVideo ? null : s.resolvedImage && s.image && isVideoUrl(s.resolvedImage) ? (
                     // Vidéo envoyée dans le back-office : pleine largeur, lecture automatique sans son, en boucle.
                     <video src={s.resolvedImage} autoPlay muted loop playsInline preload={i === 0 ? "auto" : "metadata"} className="absolute inset-0 h-full w-full object-cover object-center" aria-hidden="true" />
                   ) : s.resolvedImage && s.image ? (
@@ -136,7 +146,7 @@ export function HomeCarousel({ slides }: { slides: Slide[] }) {
                   ) : (
                     <div className="absolute inset-0" style={{ background: `radial-gradient(circle at 60% 40%, ${th.accent}55, transparent 60%)` }} />
                   )}
-                  {s.image && <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />}
+                  {s.image && !bgVideo && <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />}
                 </Link>
               </div>
             </div>

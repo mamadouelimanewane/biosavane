@@ -35,7 +35,7 @@ export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
 const SITE_DESCRIPTION =
-  "Bio-savane — parfums, soins et cosmétiques inspirés des plus grandes maisons de parfumerie, à prix juste.";
+  "Bio-savane — produits biologiques et naturels du Sénégal : épicerie bio, huiles et beurres végétaux, jus naturels, tisanes et cosmétiques, livrés chez vous.";
 
 export async function generateMetadata(): Promise<Metadata> {
   const [t, locale, path] = await Promise.all([getT(), getLocale(), getBasePath()]);
@@ -43,7 +43,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     metadataBase: new URL(siteBaseUrl()),
     title: {
-      default: t("Bio-savane | Parfums inspirés des grandes maisons"),
+      default: t("Bio-savane | Produits biologiques et naturels du Sénégal"),
       template: "%s | Bio-savane",
     },
     description,

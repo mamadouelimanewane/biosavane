@@ -52,8 +52,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   // Identifiant identique au flux Meta `/api/meta/catalog` pour rapprocher fiche et article catalogue.
   const [category, reservation] = await Promise.all([getCategory(product.category), getReservationSettings()]);
   const related = (await getProductsByCategory(product.category)).filter((item) => item.id !== product.id).slice(0, 4);
-  // Parfums (hors parfums d'ambiance) : textes propres aux extraits ; autres produits : textes neutres.
-  const isPerfume = product.category.startsWith("parfum-") && product.category !== "parfum-ambiance";
+  // Bio-savane : aucun rayon parfum (textes neutres partout).
+  const isPerfume = false;
 
   return <main className="mx-auto max-w-[1440px] px-5 pb-20 pt-6 sm:px-8 lg:px-12">
     <MetaPixelEvent event="ViewContent" productId={product.id} value={startingPrice(product.regularPrice, product.volumes) ?? undefined} />
@@ -102,7 +102,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     </div>
 
     <ProductReviews productId={product.id}/>
-    {related.length > 0 && <section className="mt-20 border-t border-[#ece4cf] pt-10 sm:mt-28"><div className="mb-7 flex items-end justify-between gap-4"><div><p className="luxury-eyebrow">{t("Continuer la découverte")}</p><h2 className="mt-2 font-serif-display text-2xl text-navy sm:text-3xl">{t("Dans le même sillage")}</h2></div><Link href={`/collections/${product.category}`} className="editorial-link">{t("Toute la collection")} <ArrowRight size={14}/></Link></div><div className="grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-6">{related.map((item) => <ProductCard key={item.id} product={item}/>)}</div></section>}
+    {related.length > 0 && <section className="mt-20 border-t border-[#ece4cf] pt-10 sm:mt-28"><div className="mb-7 flex items-end justify-between gap-4"><div><p className="luxury-eyebrow">{t("Continuer la découverte")}</p><h2 className="mt-2 font-serif-display text-2xl text-navy sm:text-3xl">{t("Dans le même rayon")}</h2></div><Link href={`/collections/${product.category}`} className="editorial-link">{t("Toute la collection")} <ArrowRight size={14}/></Link></div><div className="grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-6">{related.map((item) => <ProductCard key={item.id} product={item}/>)}</div></section>}
     <Link href={`/collections/${product.category}`} className="mt-12 inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-navy/60 transition hover:text-navy"><ArrowLeft size={14}/> {t("Retour à la collection")}</Link>
   </main>;
 }

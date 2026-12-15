@@ -121,10 +121,10 @@ export default async function CgvPage() {
 
       <H id="produits">{t("3. Produits")}</H>
       <p className="mt-3">
-        {t("Les produits sont décrits avec le plus grand soin. Les photos, couleurs et flacons sont présentés à titre indicatif et peuvent légèrement différer du produit livré (conditionnement, série). Chaque fiche indique les formats proposés et, lorsqu'elle est disponible, la composition.")}
+        {t("Les produits sont décrits avec le plus grand soin. Les photos, couleurs et emballages sont présentés à titre indicatif et peuvent légèrement différer du produit livré (conditionnement, série). Chaque fiche indique les formats proposés et, lorsqu'elle est disponible, la composition.")}
       </p>
       <p className="mt-3">
-        {t("Lorsqu'une fiche indique qu'un parfum est « inspiré de » un parfum d'une autre marque, cette mention sert uniquement à décrire sa famille olfactive. Bio-savane n'est pas lié aux marques citées, qui restent la propriété de leurs titulaires.")}
+        {t("Les produits alimentaires portent une date de consommation et des conseils de conservation sur leur fiche ou leur emballage. Les produits frais (fruits, légumes, jus) se conservent au frais et se consomment rapidement après la livraison.")}
       </p>
       <p className="mt-3">{t("Les produits sont proposés dans la limite des stocks disponibles. Un format en rupture peut être réservé (article 9).")}</p>
 
@@ -203,12 +203,12 @@ export default async function CgvPage() {
 
       <H id="reception">{t("11. Réception et réclamations")}</H>
       <p className="mt-3">
-        {t("À la réception, le client vérifie que le colis est complet et que les flacons sont intacts et scellés. Tout produit manquant, cassé ou non conforme doit être signalé dans les 48 heures suivant la réception, sur WhatsApp, avec le numéro de commande et une photo. Bio-savane remplace alors le produit ou le rembourse.")}
+        {t("À la réception, le client vérifie que le colis est complet et que les emballages sont intacts et fermés. Tout produit manquant, cassé ou non conforme doit être signalé dans les 48 heures suivant la réception, sur WhatsApp, avec le numéro de commande et une photo. Bio-savane remplace alors le produit ou le rembourse.")}
       </p>
 
       <H id="retours">{t("12. Retours, échanges et remboursements")}</H>
       <p className="mt-3">
-        {t("Pour des raisons d'hygiène, un parfum ou un soin ouvert, descellé ou entamé ne peut être ni repris ni échangé, sauf défaut. Un produit non ouvert, dans son emballage d'origine scellé, peut être retourné ou échangé dans les 7 jours suivant sa réception : il suffit de nous prévenir sur WhatsApp. Le retour se fait chez votre conseiller ou au dépôt Bio-savane ; les frais de retour sont à la charge du client, sauf produit défectueux ou erreur de notre part.")}
+        {t("Pour des raisons d'hygiène et de sécurité alimentaire, un produit ouvert ou entamé, ainsi que les produits frais (fruits, légumes, jus), ne peuvent être ni repris ni échangés, sauf défaut. Un produit non ouvert, dans son emballage d'origine scellé, peut être retourné ou échangé dans les 7 jours suivant sa réception : il suffit de nous prévenir sur WhatsApp. Le retour se fait chez votre conseiller ou au dépôt Bio-savane ; les frais de retour sont à la charge du client, sauf produit défectueux ou erreur de notre part.")}
       </p>
       <p className="mt-3">
         {t("Le remboursement est fait après réception et vérification du produit, par le moyen de paiement utilisé (ou en espèces pour un paiement à la livraison), dans un délai de 14 jours. Les frais de livraison initiaux ne sont remboursés qu'en cas de produit défectueux, non conforme ou d'erreur de notre part.")}

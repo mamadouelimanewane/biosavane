@@ -3,7 +3,7 @@ import { MediaView } from "@/components/MediaView";
 import type { CSSProperties } from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { Dna, Gift, LayoutGrid, MessageCircle, ShoppingBag, Sparkles } from "lucide-react";
+import { Gift, LayoutGrid, MessageCircle, ShoppingBag, Sparkles } from "lucide-react";
 import { getConsultantShop, shopWhatsAppLink } from "@/lib/shop/consultant-shop";
 import { priceLabel } from "@/lib/share-text";
 import { translator, type T } from "@/lib/i18n/translate";
@@ -49,7 +49,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const description =
     (shop.consultant.bio ? shop.consultant.bio.replace(/\s+/g, " ").slice(0, 160) : "") ||
     shop.consultant.tagline ||
-    t("La boutique de {v0}, conseiller·e Bio-savane à {v1} : conseil parfum, commande sur WhatsApp et livraison.", { v0: first, v1: shop.consultant.city });
+    t("La boutique de {v0}, conseiller·e Bio-savane à {v1} : conseil, commande sur WhatsApp et livraison de produits bio.", { v0: first, v1: shop.consultant.city });
   const title = shop.consultant.shopName ?? t("La boutique de {v0}", { v0: first });
   return {
     title,
@@ -110,25 +110,24 @@ export default async function ConsultantShopPage({ params, searchParams }: Props
   // Liens vers le site : version de la même langue (/ar/…, /en/…).
   const site = lang === "fr" ? "" : `/${lang}`;
   const origin = (await getSiteUrl().catch(() => "")).replace(/\/$/, "");
-  const wa = shopWhatsAppLink(c.whatsapp, t("Bonjour {v0}, je visite votre boutique Bio-savane ({v1}) : j'aimerais un conseil parfum.", { v0: first, v1: `${origin}/c/${c.slug}` }));
+  const wa = shopWhatsAppLink(c.whatsapp, t("Bonjour {v0}, je visite votre boutique Bio-savane ({v1}) : j'aimerais un conseil.", { v0: first, v1: `${origin}/c/${c.slug}` }));
   const waProduct = (name: string) =>
     shopWhatsAppLink(c.whatsapp, t("Bonjour {v0}, je souhaite commander {v1} (vu sur votre boutique Bio-savane). Est-il disponible ?", { v0: first, v1: name }));
 
   const myReviews = reviews.filter((r) => r.mine);
   const star = products[0];
   const tint = (i: number) => theme.tints[i % theme.tints.length];
-  const tagline = c.tagline || t("L'art du parfum d'exception, conseillé avec soin.");
+  const tagline = c.tagline || t("Le meilleur du bio et du naturel, conseillé avec soin.");
 
   const services = [
-    { href: `${site}/parfum-adn${ref}`, title: t("Parfum ADN"), text: t("Quelques questions, et trois parfums faits pour vous."), icon: Dna },
-    { href: `${site}/collections${ref}`, title: t("Tout le catalogue"), text: t("Extraits de parfum, formats voyage, coffrets, soins."), icon: LayoutGrid },
-    { href: `${site}/skin-advisor${ref}`, title: t("Diagnostic beauté"), text: t("Une routine de soins adaptée à votre peau."), icon: Sparkles },
+    { href: `${site}/collections${ref}`, title: t("Tout le catalogue"), text: t("Épicerie bio, huiles, jus naturels, tisanes, cosmétiques."), icon: LayoutGrid },
+    { href: `${site}/coffrets-decouverte${ref}`, title: t("Coffrets"), text: t("Des assortiments bio à découvrir ou à offrir."), icon: Sparkles },
     { href: `${site}/carte-cadeau${ref}`, title: t("Offrir"), text: t("Carte cadeau et coffrets, livrés avec votre message."), icon: Gift },
   ];
 
   const steps = [
     { n: "01", title: t("Choisissez"), text: t("Parcourez les coups de cœur de {v0} ou le catalogue, ou demandez conseil.", { v0: first }) },
-    { n: "02", title: t("Échangez avec {v0}", { v0: first }), text: t("Votre parfum, le format et la livraison se confirment sur WhatsApp.") },
+    { n: "02", title: t("Échangez avec {v0}", { v0: first }), text: t("Vos produits, les quantités et la livraison se confirment sur WhatsApp.") },
     { n: "03", title: t("Recevez et payez"), text: t("Livraison à domicile ou retrait. Wave, Orange Money ou à la livraison.") },
   ];
 
@@ -201,7 +200,7 @@ export default async function ConsultantShopPage({ params, searchParams }: Props
       <header className="sh-line border-b">
         <div className="mx-auto flex max-w-[1240px] items-center justify-between gap-4 px-4 py-4 sm:px-6">
           <nav aria-label={t("Menu")} className="hidden flex-1 gap-7 text-[13px] uppercase tracking-[0.12em] lg:flex">
-            {show("products") && <a href="#coups-de-coeur" className="sh-link">{t("Parfums")}</a>}
+            {show("products") && <a href="#coups-de-coeur" className="sh-link">{t("Produits")}</a>}
             {show("services") && <a href="#univers" className="sh-link">{t("Conseil")}</a>}
             {show("steps") && <a href="#commander" className="sh-link">{t("Commander")}</a>}
             {show("reviews") && reviews.length > 0 && <a href="#avis" className="sh-link">{t("Avis")}</a>}
@@ -236,7 +235,6 @@ export default async function ConsultantShopPage({ params, searchParams }: Props
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <Link href={`${site}/collections${ref}`} className="sh-btn sh-btn-primary"><LayoutGrid size={18} aria-hidden="true" /> {t("Tout le catalogue")}</Link>
               {waButton(t("Échanger avec {v0}", { v0: first }))}
-              <Link href={`${site}/parfum-adn${ref}`} className="sh-btn sh-btn-light">{t("Trouver mon parfum")}</Link>
             </div>
           </div>
           {c.bio && <p className="sh-muted mx-auto mt-8 max-w-2xl whitespace-pre-line text-center text-base leading-relaxed sm:text-[17px]">{c.bio}</p>}
@@ -249,7 +247,7 @@ export default async function ConsultantShopPage({ params, searchParams }: Props
           <h1 className="sh-display mt-4 text-[clamp(42px,8vw,84px)] leading-[0.98]">{c.name}</h1>
           <p className="sh-display sh-acc mt-4 text-xl italic sm:text-2xl">{tagline}</p>
           <p className="sh-muted mx-auto mt-5 max-w-[38rem] whitespace-pre-line text-base leading-relaxed sm:text-[17px]">
-            {c.bio || `${c.shopName ? t("{v0}, boutique Bio-savane à {v1}.", { v0: c.shopName, v1: c.city }) : t("Conseiller·e Bio-savane à {v0}.", { v0: c.city })} ${t("Dites-moi ce que vous aimez porter : je vous guide vers le parfum qui vous ressemble, et je vous le fais livrer.")}`}
+            {c.bio || `${c.shopName ? t("{v0}, boutique Bio-savane à {v1}.", { v0: c.shopName, v1: c.city }) : t("Conseiller·e Bio-savane à {v0}.", { v0: c.city })} ${t("Dites-moi ce dont vous avez besoin : je vous conseille les bons produits bio et je vous les fais livrer.")}`}
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link href={`${site}/collections${ref}`} className="sh-btn sh-btn-primary"><LayoutGrid size={18} aria-hidden="true" /> {t("Tout le catalogue")}</Link>
@@ -302,7 +300,7 @@ export default async function ConsultantShopPage({ params, searchParams }: Props
         <section id="coups-de-coeur" aria-label={t("Coups de cœur")} className="mx-auto max-w-[1240px] px-4 pb-16 pt-16 sm:px-6 sm:pt-20">
           <p className="sh-eyebrow text-center">{shop.chosen ? t("Sélection personnelle") : t("Les plus demandés")}</p>
           <h2 className="sh-display mt-3 text-center text-[clamp(32px,5vw,48px)] leading-tight">
-            {shop.chosen ? t("Les coups de cœur de {v0}", { v0: first }) : t("Les parfums du moment")}
+            {shop.chosen ? t("Les coups de cœur de {v0}", { v0: first }) : t("Les produits du moment")}
           </h2>
           {products.length > 0 ? (
             <div className="sh-grid-products mt-10 sm:mt-12">
@@ -392,7 +390,7 @@ export default async function ConsultantShopPage({ params, searchParams }: Props
         <div className="mx-auto flex max-w-[1240px] flex-wrap justify-between gap-10 px-4 pb-8 pt-14 sm:px-6">
           <div className="flex-[1_1_260px]">
             <div className="sh-wordmark text-2xl" style={{ paddingLeft: 0 }}>Bio-savane</div>
-            <p className="mt-3 max-w-xs text-sm leading-relaxed">{t("Parfums et soins de la Maison Bio-savane, conseillés et livrés par votre conseiller.")}</p>
+            <p className="mt-3 max-w-xs text-sm leading-relaxed">{t("Produits biologiques et naturels Bio-savane, conseillés et livrés par votre conseiller.")}</p>
           </div>
           <div className="flex-[1_1_200px] text-sm leading-8">
             <p className="text-[11px] uppercase tracking-[0.24em]">{c.shopName ? t("La boutique") : t("Votre conseiller")}</p>

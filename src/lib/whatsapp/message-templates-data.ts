@@ -101,7 +101,7 @@ export const WA_MESSAGES: Record<MessageKey, MessageDef> = {
     label: "Rappel 45 jours après l'achat",
     when: "Chaque soir, pour les achats d'il y a 45 jours (sauf nouvelle commande depuis).",
     vars: { prenom: "Prénom du client", produit: "Produit acheté", lien: "Lien pour recommander", signature: "Revendeur ou « L'équipe Bio-savane »" },
-    text: "Bonjour {prenom} 🌸\nCela fait environ 45 jours que vous avez pris *{produit}*. Votre flacon est bientôt fini ?\nOn vous le prépare : {lien}\nOu répondez simplement à ce message pour commander.\n{signature}",
+    text: "Bonjour {prenom} 🌸\nCela fait environ 45 jours que vous avez pris *{produit}*. Votre produit est bientôt fini ?\nOn vous le prépare : {lien}\nOu répondez simplement à ce message pour commander.\n{signature}",
   },
   anniversaire: {
     group: "Relances clients",
@@ -136,7 +136,7 @@ export const WA_MESSAGES: Record<MessageKey, MessageDef> = {
     label: "Carte cadeau reçue",
     when: "Une carte cadeau payée est envoyée à la personne qui la reçoit.",
     vars: { prenom: "Prénom du destinataire", expediteur: "Qui l'offre", montant: "Montant de la carte", occasion: "Occasion (Tabaski, mariage…)", message: "Message de l'expéditeur", code: "Code à utiliser", lien: "Lien pour choisir" },
-    text: "🎁 Bonjour {prenom}, {expediteur} vous offre une carte cadeau Bio-savane de {montant}{occasion} !\n{message}\nVotre code : *{code}*. Choisissez vos parfums et soins, livrés chez vous : {lien}",
+    text: "🎁 Bonjour {prenom}, {expediteur} vous offre une carte cadeau Bio-savane de {montant}{occasion} !\n{message}\nVotre code : *{code}*. Choisissez vos produits bio, livrés chez vous : {lien}",
   },
   carte_cadeau_acheteur: {
     group: "Cadeaux et abonnements",

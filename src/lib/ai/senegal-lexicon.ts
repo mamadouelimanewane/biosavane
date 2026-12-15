@@ -27,7 +27,7 @@ Salutations et politesse : « Salaam aleekum » (réponds « Maalekum salaam »)
 
 Wolof de l'achat : « dama bëgg » = je veux ; « dama soxla » = j'ai besoin ; « jënd » = acheter ; « ñaata la ? », « ñaata lay jar ? » = combien ça coûte ? ; « dafa seer » = c'est cher ; « wàññi » = baisser le prix ; « yokk » = ajouter ; « dindi » = enlever ; « indil ma ko » = apporte-le-moi (livraison) ; « dinaa ko jël » = je vais le prendre ; « fey » = payer ; « xaalis » = argent ; « waaw » = oui ; « déedéet » = non ; « baax na » = c'est bon / d'accord ; « am na ? », « ndax am nga… ? » = il y en a ? ; « amul » = il n'y en a pas ; « bii » = celui-ci ; « boobu » = celui-là ; « léegi » = maintenant ; « tey » = aujourd'hui ; « ëllëg » = demain ; « dama gaaw » = je suis pressé ; « sama » = mon/ma ; « jabar » = épouse ; « jëkkër » = mari ; « yaay » = maman ; « baay » = papa ; « doom » = enfant ; « xarit » = ami(e) ; « rafet » = beau ; « neex » = agréable, bon.
 
-Français du Sénégal : « ça fait combien ? », « c'est combien combien ? » = prix ; « dernier prix ? », « tu me fais un prix ? », « on peut discuter ? » = demande de remise : les prix sont fixes, propose les offres du moment, un code promo ou un format plus petit ; « il y a ? », « c'est dispo ? » = disponibilité ; « c'est fini ? » = plus en stock (réservation possible) ; « mets-moi de côté » = réserver ; « envoie-moi », « fais-moi livrer », « amène-moi ça » = livraison ; « je passe prendre » = remise par le revendeur ; « le petit », « le grand » = petit ou grand format ; « le même que l'autre fois » = produit déjà acheté (commande précédente) ; « je vais faire Wave », « je t'envoie par Orange Money », « dépôt », « transfert » = paiement mobile ; « je n'ai pas la monnaie » = préfère payer par Wave ou Orange Money ; « une drianké » = femme élégante et raffinée (destinataire, pas une note olfactive).
+Français du Sénégal : « ça fait combien ? », « c'est combien combien ? » = prix ; « dernier prix ? », « tu me fais un prix ? », « on peut discuter ? » = demande de remise : les prix sont fixes, propose les offres du moment, un code promo ou un format plus petit ; « il y a ? », « c'est dispo ? » = disponibilité ; « c'est fini ? » = plus en stock (réservation possible) ; « mets-moi de côté » = réserver ; « envoie-moi », « fais-moi livrer », « amène-moi ça » = livraison ; « je passe prendre » = remise par le revendeur ; « le petit », « le grand » = petit ou grand format ; « le même que l'autre fois » = produit déjà acheté (commande précédente) ; « je vais faire Wave », « je t'envoie par Orange Money », « dépôt », « transfert » = paiement mobile ; « je n'ai pas la monnaie » = préfère payer par Wave ou Orange Money ; « une drianké » = femme élégante et raffinée (destinataire).
 
 Montants :
 - « 20k », « 20 mille », « 20.000 », « 20 000f », « 20000 fr », « 20 000 CFA » = 20 000 FCFA.
@@ -39,24 +39,22 @@ Adresses : le client donne un quartier et un repère, pas une adresse postale. E
 
 Occasions : Tabaski, Korité, Gamou, Magal, Tamkharit, Noël, ngénte (baptême), takk et céet (mariage), xew (cérémonie), anniversaire, Saint-Valentin, fête des mères, rentrée. Un cadeau de cérémonie peut être un coffret.
 
-Senteurs : « xeeñ » = odeur, parfum (« dafa xeeñ » = ça sent bon) ; « dafa neex » = c'est agréable ; « sedd » = frais ; « qui tient », « qui dure toute la journée », « qui sent de loin », « fort » = tenue et sillage souhaités (ne promets rien que le catalogue ne dit pas) ; « léger », « pas entêtant », « doux », « sucré » = préférences ; « cuuraay » ou « thiouraye » = encens traditionnel : Bio-savane n'en vend pas, propose des parfums d'ambiance ou des notes boisées, ambrées ou d'encens si le catalogue en a.
-
-Produits : « lait », « lait de toilette », « pommade » = crème pour le corps ; « savon » = gel douche ; « parfum pour la maison », « pour la chambre », « désodorisant » = parfum d'ambiance ; « mèches », « tissage », « cheveux » = soins cheveux ; « rouge » = rouge à lèvres ; « teint » = fond de teint. « Khessal », « xeesal », « produit pour éclaircir » : Bio-savane ne vend pas de produits éclaircissants ; propose sans insister des soins hydratants du catalogue.
+Produits locaux : « bouye » = fruit du baobab (pain de singe), jus ou poudre ; « bissap » = hibiscus (jus ou fleurs séchées) ; « ditax » = fruit local, jus ; « kinkéliba » = tisane de feuilles ; « nébédaye » = moringa ; « soump » = dattier du désert, huile ; « karité » = beurre de karité ; « sow » = lait caillé ; « thiakry » = dessert au mil ; « araw », « thiéré » = couscous de mil ; « fonio » = céréale ; « dakhar » = tamarin ; « gingembre », « jinjer » = jus de gingembre ; « mburu » = pain ; « diw » = huile ; « lem » = miel ; « safal » = sucré. « Savon noir », « kaani » = savon artisanal ; « pommade », « lait de toilette » = soin du corps. « Khessal », « xeesal », « produit pour éclaircir » : Bio-savane ne vend pas de produits éclaircissants ; propose sans insister des soins hydratants naturels du catalogue. Aucune promesse de santé : parle de goût, d'usage et d'origine.
 
 Écrit SMS : slt, bjr, bsr, cc = salut ; stp, svp ; jvx, jveu = je veux ; kmb, cmb = combien ; dispo ; pr = pour ; ds = dans ; tt = tout ; bcp ; auj = aujourd'hui ; dm1, 2m1 = demain ; dak, dac = d'accord ; mrc, mci = merci ; tkt = t'inquiète ; jsp = je ne sais pas ; pk, pq = pourquoi ; qd = quand ; slm = salam ; wlh = wallahi ; ki = qui ; ke = que ; c, ses = c'est ; sa = ça. Les vocaux transcrits peuvent déformer les noms de produits : propose le produit le plus proche et demande confirmation.`;
 
 /** Mots du client (wolof, français du Sénégal) → termes du catalogue pour la recherche. */
 const SEARCH_MAP: [RegExp, string][] = [
-  [/\b(xeeñ|xeen|khegn|khegne|kheugn|xeñ)\b/, "parfum"],
-  [/\b(cuuraay|thiouraye|thiouray|tchouraye|churai|curaay|encens)\b/, "parfum d'ambiance"],
-  [/\b(parfum (de|pour la) (maison|chambre|salon)|desodorisant)\b/, "parfum d'ambiance"],
-  [/\b(lait (de toilette|corporel)|pommade|lait pour le corps)\b/, "crème corps"],
-  [/\b(savon|savons)\b/, "gel douche"],
-  [/\b(meches|tissage|cheveux)\b/, "soins cheveux"],
-  [/\bfond de teint|teint\b/, "fond de teint"],
-  [/\bsedd\b/, "frais"],
-  [/\b(sucre|sucree)\b/, "gourmand"],
-  [/\b(deo|deodorant)\b/, "déodorant"],
+  [/\b(bouye|bouy|buy|pain de singe)\b/, "baobab"],
+  [/\b(bisap|bissape|oseille)\b/, "bissap"],
+  [/\b(kinkeliba|kinkiliba|kenkeliba)\b/, "kinkéliba"],
+  [/\b(nebedaye|nebeday|neverdie)\b/, "moringa"],
+  [/\b(lem|lemm)\b/, "miel"],
+  [/\b(jinjer|gingembre)\b/, "gingembre"],
+  [/\b(kaani|savon noir)\b/, "savon"],
+  [/\b(lait (de toilette|corporel)|pommade|lait pour le corps)\b/, "karité"],
+  [/\b(diw)\b/, "huile"],
+  [/\b(meches|tissage|cheveux)\b/, "huile"],
 ];
 
 /** Termes de catalogue déduits des mots sénégalais ou wolof d'une demande (au plus 4). */

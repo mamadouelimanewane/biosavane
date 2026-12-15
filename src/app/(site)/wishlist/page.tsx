@@ -30,11 +30,8 @@ export default function WishlistPage() {
       {items.length === 0 ? (
         <div className="mt-12 text-center">
           <p className="text-sm text-navy/60">{t("Aucun produit dans vos favoris pour le moment.")}</p>
-          <Link href="/" className="mt-4 inline-block text-sm font-semibold text-rose-dark">
-            {t("Découvrir les parfums →")}
-          </Link>
-          <Link href="/parfum-adn" className="mt-2 block text-sm text-navy/50 hover:underline">
-            {t("Ou faire le quiz signature")}
+          <Link href="/collections" className="mt-4 inline-block text-sm font-semibold text-rose-dark">
+            {t("Découvrir la gamme →")}
           </Link>
         </div>
       ) : (

@@ -26,12 +26,12 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
   title: t("Devenir consultant·e Bio-savane"),
   description:
-    t("Rejoignez le réseau Bio-savane, boutique de produits biologiques et naturels : parfums, beauté, bien-être et maison, avec votre propre vitrine en ligne."),
+    t("Rejoignez le réseau Bio-savane, boutique de produits biologiques et naturels : épicerie bio, huiles, boissons, tisanes et cosmétiques naturels, avec votre propre vitrine en ligne."),
 };
 }
 
 const perks = [
-  ["Toute la gamme Bio-savane", "Parfums, beauté, nutrition, entretien de la maison : un catalogue complet à proposer."],
+  ["Toute la gamme Bio-savane", "Épicerie bio, huiles et beurres, jus naturels, tisanes, cosmétiques : un catalogue complet à proposer."],
   ["Votre vitrine personnelle", "Un lien /c/votre-nom qui attribue automatiquement vos ventes."],
   ["Commissions & parrainage", "Gagnez sur vos ventes et sur celles de votre équipe."],
   ["Formation & outils", "Scripts WhatsApp, kit marketing et accompagnement de l'équipe Bio-savane."],

@@ -32,7 +32,7 @@ type Result = {
   categories: { slug: string; label: string; count: number }[];
 };
 
-const TRENDING = ["Sauvage", "Baccarat Rouge 540", "One Million", "Black Opium", "La Vie est Belle", "Oud Wood", "Coco Mademoiselle", "Aventus"];
+const TRENDING = ["Miel", "Karité", "Bissap", "Bouye", "Moringa", "Kinkéliba", "Fonio", "Savon noir"];
 const RECENT_KEY = "biosavane-recent-searches";
 
 function readRecent(): string[] {
@@ -190,8 +190,9 @@ function SearchPanel({ initial, close, categories }: { initial: string; close: (
     }
   }
 
-  const perfumeCats = categories.filter((c) => c.slug.startsWith("parfum-")).slice(0, 4);
-  const otherCats = categories.filter((c) => !c.slug.startsWith("parfum-")).slice(0, 6);
+  // Rayons mis en avant (tuiles) puis les autres (liste).
+  const perfumeCats = categories.slice(0, 4);
+  const otherCats = categories.slice(4, 10);
 
   return (
     <div className="fixed inset-0 z-[60]" role="dialog" aria-modal="true" aria-label={tr("Rechercher dans le catalogue")}>
@@ -210,10 +211,10 @@ function SearchPanel({ initial, close, categories }: { initial: string; close: (
             enterKeyHint="search"
             autoComplete="off"
             spellCheck={false}
-            aria-label={tr("Rechercher un parfum")}
+            aria-label={tr("Rechercher un produit")}
             aria-controls="search-results"
             aria-activedescendant={active >= 0 ? `sr-${active}` : undefined}
-            placeholder={tr("Un parfum, une marque, un code…")}
+            placeholder={tr("Miel, karité, bissap, moringa…")}
             className="min-w-0 flex-1 bg-transparent font-serif-display text-xl text-[#1b2e14] outline-none placeholder:text-navy/35 sm:text-[28px] [&::-webkit-search-cancel-button]:hidden"
           />
           {query && (
@@ -257,7 +258,7 @@ function SearchPanel({ initial, close, categories }: { initial: string; close: (
                   ))}
                 </div>
                 <p className="mt-6 text-sm leading-6 text-navy/60">
-                  {tr("Cherchez par nom, par grand parfum (« Sauvage », « Dior »), par code produit (« 001M », « BSF016 ») ou par note (« vanille », « oud »). Les fautes de frappe sont tolérées.")}
+                  {tr("Cherchez par nom de produit (« miel », « bissap »), par ingrédient (« karité », « moringa ») ou par usage (« peau sèche »). Les fautes de frappe sont tolérées.")}
                 </p>
               </div>
               <div>
@@ -283,8 +284,8 @@ function SearchPanel({ initial, close, categories }: { initial: string; close: (
             </div>
           ) : result && result.total === 0 && !loading ? (
             <div className="py-10 text-center">
-              <p className="font-serif-display text-2xl text-navy">{tr("Aucun parfum pour «")} {query} »</p>
-              <p className="mx-auto mt-2 max-w-md text-sm text-navy/60">{tr("Essayez le nom d'un grand parfum, une marque, un code produit ou une note olfactive.")}</p>
+              <p className="font-serif-display text-2xl text-navy">{tr("Aucun produit pour «")} {query} »</p>
+              <p className="mx-auto mt-2 max-w-md text-sm text-navy/60">{tr("Essayez le nom d'un produit, d'un ingrédient ou d'un usage.")}</p>
               <div className="mt-5 flex flex-wrap justify-center gap-2">
                 {TRENDING.slice(0, 5).map((t) => (
                   <button key={t} type="button" onClick={() => setQuery(t)} className="rounded-full border border-[#ece4cf] bg-white px-4 py-2 text-sm text-navy hover:bg-[#f1eee2]">{t}</button>
@@ -300,7 +301,7 @@ function SearchPanel({ initial, close, categories }: { initial: string; close: (
                   </p>
                 )}
                 <div className="mb-2 flex items-center justify-between">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#8a5a2b]">{tr("Parfums")}{result ? ` · ${result.total}` : ""}</p>
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#8a5a2b]">{tr("Produits")}{result ? ` · ${result.total}` : ""}</p>
                   {showAll && result!.total > products.length && (
                     <button type="button" onClick={() => goResults(result?.corrected ?? query)} className="flex items-center gap-1 text-xs font-semibold text-navy hover:text-[#8a5a2b]">
                       {tr("Tout voir")} <ArrowRight size={13} />
@@ -312,7 +313,7 @@ function SearchPanel({ initial, close, categories }: { initial: string; close: (
                     {[0, 1, 2, 3].map((i) => <li key={i} className="h-[76px] animate-pulse rounded-xl bg-[#f1eee2]" />)}
                   </ul>
                 ) : (
-                  <ul className="flex flex-col" role="listbox" aria-label={tr("Parfums suggérés")}>
+                  <ul className="flex flex-col" role="listbox" aria-label={tr("Produits suggérés")}>
                     {products.map((p, i) => (
                       <li key={p.slug} id={`sr-${i}`} role="option" aria-selected={active === i}>
                         <Link

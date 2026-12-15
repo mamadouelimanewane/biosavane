@@ -37,7 +37,7 @@ export default async function CarteRecuePage({ params }: { params: Promise<{ cod
           <p className="text-sm text-navy/75">{t("Choisissez vos produits, puis saisissez ce code au panier (champ « Code promo »). La livraison est comprise.")}</p>
           <div className="flex flex-col gap-3 sm:flex-row sm:justify-center">
             <Link href="/collections" className="rounded-full bg-navy px-6 py-3 font-semibold text-white hover:bg-navy-light">{t("Choisir mes cadeaux")}</Link>
-            <Link href="/parfum-adn" className="rounded-full border border-line px-6 py-3 font-semibold text-navy hover:bg-cream">{t("Trouver mon parfum")}</Link>
+            <Link href="/collections" className="rounded-full border border-line px-6 py-3 font-semibold text-navy hover:bg-cream">{t("Découvrir la gamme")}</Link>
           </div>
         </div>
       )}

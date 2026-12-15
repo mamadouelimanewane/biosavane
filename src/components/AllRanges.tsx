@@ -22,7 +22,7 @@ export async function AllRanges() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="luxury-eyebrow">{t("Parfums, soins, maison, bien-être")}</p>
+            <p className="luxury-eyebrow">{t("Épicerie, huiles, boissons, soins")}</p>
             <h2 id="all-ranges" className="mt-2 font-serif-display text-3xl font-medium text-navy">{t("Toutes nos gammes")}</h2>
           </div>
           <p className="text-xs text-navy/60">{t("Bio-savane, boutique de produits biologiques et naturels")}</p>

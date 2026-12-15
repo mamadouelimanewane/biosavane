@@ -15,7 +15,7 @@ export async function Footer({ categories }: { categories: Category[] }) {
               <BrandLogo height={104} />
             </Link>
             <p className="mt-3 text-sm leading-relaxed">
-              {t("Parfums et cosmétiques inspirés des grandes maisons, à prix juste. Une collection signée Bio-savane.")}
+              {t("Produits biologiques et naturels du Sénégal, issus de producteurs locaux. Une sélection signée Bio-savane.")}
             </p>
           </div>
 
@@ -72,7 +72,7 @@ export async function Footer({ categories }: { categories: Category[] }) {
               {t("Newsletter")}
             </h4>
             <p className="mb-3 text-sm">
-              {t("Une lettre ponctuelle autour du parfum, des nouveautés et des gestes qui font la différence.")}
+              {t("Une lettre ponctuelle : nouveautés, produits de saison, recettes et conseils bien-être.")}
             </p>
             <NewsletterForm />
           </div>

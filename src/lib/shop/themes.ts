@@ -110,7 +110,7 @@ export const SHOP_THEMES: ShopTheme[] = [
     tints: ["#F8E1E7", "#FBEAEE", "#F3D5DC", "#FBEAEE"],
   }),
   t({
-    id: "arcenciel", name: "Arc-en-ciel", mood: "Joyeux et coloré : une couleur par parfum",
+    id: "arcenciel", name: "Arc-en-ciel", mood: "Joyeux et coloré : une couleur par produit",
     bg: "#FFFCF7", surface: "#FFFFFF", ink: "#1F2340", muted: "#4B5070", line: "#EFE9DF", soft: "#F4EFE6",
     accents: ["#6A3FA0", "#2756A5", "#B23A2A"],
     dark: "#1F2340", darkInk: "#FFFCF7", darkAccent: "#FFD27A", footer: "#1F2340", footerInk: "#E6E3F0",
@@ -233,7 +233,7 @@ export type ShopTypo = (typeof SHOP_TYPOS)[number]["id"];
 
 /** Sections que le revendeur peut masquer. */
 export const SHOP_SECTIONS = [
-  { id: "services", label: "Services (Parfum ADN, catalogue, offrir…)" },
+  { id: "services", label: "Services (catalogue, coffrets, offrir…)" },
   { id: "products", label: "Mes coups de cœur" },
   { id: "steps", label: "Comment commander" },
   { id: "reviews", label: "Avis clients" },

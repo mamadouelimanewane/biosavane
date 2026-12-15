@@ -62,7 +62,7 @@ le Partenaire : {nom}, titulaire de la pièce d'identité {piece}, demeurant {ad
 
 ## Préambule
 
-Bio-savane est boutique de produits biologiques et naturels au Sénégal. Elle commercialise les parfums, soins, produits de maquillage, d'entretien et de bien-être Bio-savane par son site et par un réseau de partenaires indépendants.
+Bio-savane est boutique de produits biologiques et naturels au Sénégal. Elle commercialise des produits d'épicerie bio, des huiles et beurres végétaux, des jus naturels, des tisanes et des cosmétiques naturels par son site et par un réseau de partenaires indépendants.
 
 Le Partenaire souhaite rejoindre ce réseau pour vendre ces produits à sa clientèle et, selon son rang, animer une équipe. Les parties ont donc convenu de ce qui suit.
 
@@ -132,7 +132,7 @@ Un versement peut attendre qu'un montant minimal soit atteint. Le Partenaire sui
 ## Article 10 — Engagements du Partenaire
 
 1. Présenter les produits de manière loyale, sans allégation de santé ou d'efficacité non prévue par la fiche produit.
-2. Présenter les parfums comme des créations « inspirées de » grandes marques, jamais comme des produits de ces marques.
+2. Respecter les conseils de conservation et les dates de consommation des produits alimentaires.
 3. Respecter les clients : informations exactes, suivi des commandes, transmission rapide des réclamations à Bio-savane.
 4. Ne pas revendre les produits sur d'autres plateformes ou boutiques sans accord écrit de Bio-savane.
 5. Respecter les lois en vigueur au Sénégal.

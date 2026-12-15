@@ -20,7 +20,7 @@ const STOP = "\n\n(Répondez STOP pour ne plus recevoir ces messages.)";
 const firstName = (name: string | null | undefined) => (name ?? "").trim().split(/\s+/)[0] || "";
 
 export function relance45Text(o: { firstName: string; product: string; link: string; reseller: string | null }): string {
-  return `Bonjour${o.firstName ? ` ${o.firstName}` : ""} 🌸\nCela fait environ 45 jours que vous avez pris *${o.product}*. Votre flacon est bientôt fini ?\nOn vous le prépare : ${o.link}\nOu répondez simplement à ce message pour commander.${o.reseller ? `\n${o.reseller}, votre conseiller·e Bio-savane` : "\nL'équipe Bio-savane"}${STOP}`;
+  return `Bonjour${o.firstName ? ` ${o.firstName}` : ""} 🌸\nCela fait environ 45 jours que vous avez pris *${o.product}*. Votre produit est bientôt fini ?\nOn vous le prépare : ${o.link}\nOu répondez simplement à ce message pour commander.${o.reseller ? `\n${o.reseller}, votre conseiller·e Bio-savane` : "\nL'équipe Bio-savane"}${STOP}`;
 }
 
 export function birthdayText(o: { firstName: string; code: string; days: number; origin: string }): string {
@@ -73,7 +73,7 @@ async function reminder45(origin: string, now: Date, budget: { left: number }): 
       templateLanguage: "fr",
       templateVars: [
         cleanTemplateVar(firstName(o.customerName), 60, "Client"),
-        cleanTemplateVar(`Cela fait environ 45 jours que vous avez choisi ${item.productName} : votre flacon est-il bientôt fini ?`, 220),
+        cleanTemplateVar(`Cela fait environ 45 jours que vous avez choisi ${item.productName} : il est peut-être bientôt fini ?`, 220),
         link,
         cleanTemplateVar(sig, 80),
       ],

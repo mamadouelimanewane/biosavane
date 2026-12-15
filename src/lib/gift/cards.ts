@@ -57,7 +57,7 @@ export async function sendGiftCard(id: string): Promise<boolean> {
     code: card.code,
     lien,
   };
-  const original = `🎁 Bonjour ${vars.prenom}, ${vars.expediteur} vous offre une carte cadeau Bio-savane de ${vars.montant}${vars.occasion} !${vars.message ? `\n${vars.message}` : ""}${card.voiceUrl ? "\n🎙️ Un message vocal vous attend sur la carte." : ""}\nVotre code : *${card.code}*. Choisissez vos parfums et soins, livrés chez vous : ${lien}`;
+  const original = `🎁 Bonjour ${vars.prenom}, ${vars.expediteur} vous offre une carte cadeau Bio-savane de ${vars.montant}${vars.occasion} !${vars.message ? `\n${vars.message}` : ""}${card.voiceUrl ? "\n🎙️ Un message vocal vous attend sur la carte." : ""}\nVotre code : *${card.code}*. Choisissez vos produits bio, livrés chez vous : ${lien}`;
   const sent = await sendWhatsApp({
     to: card.recipientPhone,
     text: await messageText("carte_cadeau", vars, original),
@@ -71,7 +71,7 @@ export async function sendGiftCard(id: string): Promise<boolean> {
       cleanTemplateVar(vars.expediteur, 80, "Un proche"),
       cleanTemplateVar(vars.montant, 40),
       card.code,
-      cleanTemplateVar(card.message || "Profitez de nos parfums et soins livrés chez vous", 180),
+      cleanTemplateVar(card.message || "Profitez de nos produits bio livrés chez vous", 180),
       lien,
     ],
   });

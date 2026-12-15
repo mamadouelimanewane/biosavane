@@ -43,8 +43,8 @@ export async function productOfTheDay(now = new Date()): Promise<Pick | null> {
 export function fallbackStatusText(p: Pick): string {
   return [
     `✨ ${p.name}${p.inspiredBy ? `, inspiré de ${p.inspiredBy}${p.inspiredBrand ? ` (${p.inspiredBrand})` : ""}` : ""}`,
-    p.family ? `Famille ${p.family.toLowerCase()} : un sillage qui ne passe pas inaperçu.` : "Un sillage qui ne passe pas inaperçu.",
-    p.price ? `À partir de ${p.price.toLocaleString("fr-FR")} FCFA, extrait de parfum concentré.` : "Extrait de parfum concentré.",
+    p.family ? `${p.family} : 100 % naturel, du Sénégal.` : "100 % naturel, du Sénégal.",
+    p.price ? `À partir de ${p.price.toLocaleString("fr-FR")} FCFA, livré chez vous.` : "Livré chez vous.",
     "Commandez ici 👇",
   ].join("\n");
 }
@@ -53,7 +53,7 @@ async function statusText(p: Pick): Promise<string> {
   if (!geminiConfigured()) return fallbackStatusText(p);
   try {
     const reply = await generateContent({
-      system: "Tu écris des statuts WhatsApp de vente pour des revendeurs de parfums au Sénégal. Ton chaleureux, 4 lignes maximum, 2 emojis au plus, pas de hashtag, pas de lien, prix en FCFA. Les parfums sont « inspirés de », jamais « le même ».",
+      system: "Tu écris des statuts WhatsApp de vente pour des revendeurs de produits biologiques et naturels au Sénégal. Ton chaleureux, 4 lignes maximum, 2 emojis au plus, pas de hashtag, pas de lien, prix en FCFA. Aucune allégation de santé ou de guérison.",
       contents: [{ role: "user", parts: [{ text: `Statut du jour pour : ${p.name}${p.inspiredBy ? `, inspiré de ${p.inspiredBy} ${p.inspiredBrand ?? ""}` : ""}${p.family ? `, famille ${p.family}` : ""}${p.price ? `, à partir de ${p.price} FCFA` : ""}. Termine par un appel à commander.` }] }],
       maxOutputTokens: 400,
       thinking: "minimal",

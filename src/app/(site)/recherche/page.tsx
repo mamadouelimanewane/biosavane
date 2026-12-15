@@ -21,7 +21,7 @@ const SORTS = [
   { id: "prix-desc", label: "Prix décroissant" },
 ] as const;
 
-const SUGGESTIONS = ["Sauvage", "Baccarat Rouge 540", "One Million", "Black Opium", "La Vie est Belle", "Oud Wood"];
+const SUGGESTIONS = ["Miel", "Karité", "Bissap", "Moringa", "Baobab", "Kinkéliba"];
 
 export default async function SearchPage({ searchParams }: { searchParams: Promise<{ q?: string; cat?: string; tri?: string; marque?: string }> }) {
   const t = await getT();
@@ -63,7 +63,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
         <>
           <div className="mt-6 flex flex-wrap items-baseline justify-between gap-3">
             <h1 className="font-serif-display text-2xl text-navy sm:text-3xl">
-              {hits.length > 1 ? t("{n} parfums pour « {q} »", { n: hits.length, q: r.query }) : t("{n} parfum pour « {q} »", { n: hits.length, q: r.query })}
+              {hits.length > 1 ? t("{n} produits pour « {q} »", { n: hits.length, q: r.query }) : t("{n} produit pour « {q} »", { n: hits.length, q: r.query })}
             </h1>
             <div className="flex flex-wrap gap-1.5 text-sm">
               {SORTS.map((s) => (
@@ -99,8 +99,8 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
 
           {products.length === 0 ? (
             <div className="mt-12 rounded-3xl border border-[#ece4cf] bg-white px-6 py-12 text-center">
-              <p className="font-serif-display text-2xl text-navy">{t("Aucun parfum trouvé")}</p>
-              <p className="mx-auto mt-2 max-w-md text-sm text-navy/60">{t("Essayez le nom d'un grand parfum (« Sauvage »), une marque (« Dior »), une note (« vanille ») ou un code produit (« 001M »).")}</p>
+              <p className="font-serif-display text-2xl text-navy">{t("Aucun produit trouvé")}</p>
+              <p className="mx-auto mt-2 max-w-md text-sm text-navy/60">{t("Essayez le nom d'un produit (« miel »), d'un ingrédient (« karité ») ou d'un usage (« peau sèche »).")}</p>
               <div className="mt-5 flex flex-wrap justify-center gap-2">{SUGGESTIONS.map((s) => <Link key={s} href={`/recherche?q=${encodeURIComponent(s)}`} className={chip(false)}>{t(s)}</Link>)}</div>
             </div>
           ) : (

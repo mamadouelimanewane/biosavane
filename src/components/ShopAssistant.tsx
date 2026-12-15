@@ -15,10 +15,10 @@ import { whatsappLink } from "@/lib/contact";
 
 const SUGGESTIONS = [
   "Comment acheter en ligne ?",
-  "Un parfum frais pour homme",
+  "Un produit pour une peau sèche",
   "Fais-moi un panier de 30 000 FCFA",
   "Je veux commander mon panier",
-  "Un parfum comme Baccarat Rouge 540",
+  "Que faire avec le moringa ?",
   "Un cadeau pour une femme qui aime la vanille",
   "Combien coûte la livraison ?",
   "Suivre ma commande",
@@ -27,7 +27,7 @@ const SUGGESTIONS = [
 
 const STORAGE_BASE = "biosavane_conseil_v1";
 const WELCOME =
-  "Bonjour, je suis Jamila, votre conseillère Bio-savane. Je suis votre guide d'achat en ligne, à l'écrit ou à la voix : maintenez le micro appuyé et parlez-moi, je vous réponds par écrit et à voix haute.\n\nJe vous aide à :\n• choisir un parfum ou un soin ;\n• faire votre marché selon votre budget ;\n• remplir le panier et connaître le total exact ;\n• commander, payer et suivre la livraison.\n\nQue cherchez-vous ?";
+  "Bonjour, je suis Jamila, votre conseillère Bio-savane. Je suis votre guide d'achat en ligne, à l'écrit ou à la voix : maintenez le micro appuyé et parlez-moi, je vous réponds par écrit et à voix haute.\n\nJe vous aide à :\n• choisir vos produits bio ;\n• faire votre marché selon votre budget ;\n• remplir le panier et connaître le total exact ;\n• commander, payer et suivre la livraison.\n\nQue cherchez-vous ?";
 
 const VOICE_PREFIX = "[vocal] ";
 /** Un court silence : sert à autoriser le son sur téléphone au moment où l'on touche le micro. */

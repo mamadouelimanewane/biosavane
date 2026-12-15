@@ -79,7 +79,7 @@ export function ReplaceItem({ orderId, item, mode, paid, reservation = false }: 
           </div>
           <label className="mt-2 flex items-center gap-2 rounded-lg border border-line px-3 py-2">
             <Search size={15} className="text-navy/50" />
-            <input autoFocus value={q} onChange={(e) => { setQ(e.target.value); setPick(null); }} placeholder={t("Nom du parfum, code produit…")} className="w-full bg-transparent text-sm outline-none" />
+            <input autoFocus value={q} onChange={(e) => { setQ(e.target.value); setPick(null); }} placeholder={t("Nom du produit, code produit…")} className="w-full bg-transparent text-sm outline-none" />
           </label>
           {searching && <p className="mt-2 text-xs text-navy/60">{t("Recherche…")}</p>}
           {!pick && results.length > 0 && (

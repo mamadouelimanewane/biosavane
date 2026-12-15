@@ -12,6 +12,12 @@ const CATEGORY_SHAPE: Record<string, "perfume" | "jar" | "bottle" | "tube" | "bo
   "complement-alimentaire": "bottle",
   "parfum-ambiance": "candle",
   "autres-produits": "box",
+  "epicerie-bio": "box",
+  "fruits-legumes": "box",
+  "huiles-beurres": "bottle",
+  "jus-boissons": "bottle",
+  "tisanes-plantes": "box",
+  "cosmetiques-naturels": "jar",
 };
 
 export function ProductBottle({
@@ -30,7 +36,7 @@ export function ProductBottle({
   id?: string;
 }) {
   const t = useT();
-  const shape = CATEGORY_SHAPE[category] ?? "perfume";
+  const shape = CATEGORY_SHAPE[category] ?? "jar";
   const safeId = (id || `${category}-${number ?? "item"}-${colorFrom}-${colorTo}`).replace(/[^a-zA-Z0-9_-]/g, "");
   const gradId = `grad-${safeId}`;
 
@@ -39,7 +45,7 @@ export function ProductBottle({
       viewBox="0 0 200 260"
       className={className}
       role="img"
-      aria-label={number ? t("Flacon Bio-savane n°{number}", { number }) : t("Produit Bio-savane")}
+      aria-label={t("Produit Bio-savane")}
     >
       <defs>
         <linearGradient id={gradId} x1="0" y1="0" x2="1" y2="1">

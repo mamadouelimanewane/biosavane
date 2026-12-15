@@ -22,7 +22,7 @@ export function ReferralCard({ code, usedAt, rewardPoints }: ReferralCardProps) 
 
   const shareWhatsApp = () => {
     const text = encodeURIComponent(
-      `🌸 Découvre Bio-savane — des parfums premium à prix juste !\nUtilise mon lien et obtiens une remise exclusive : ${shareUrl}`
+      `🌿 Découvre Bio-savane — des produits bio et naturels du Sénégal !\nUtilise mon lien et obtiens une remise exclusive : ${shareUrl}`
     );
     window.open(`https://wa.me/?text=${text}`, "_blank");
   };

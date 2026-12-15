@@ -75,7 +75,7 @@ export function buildCopilotPlan(input: CopilotInput): CopilotAction[] {
       title: `🎂 Anniversaire de ${b.name}`,
       detail: "Souhaitez-lui un bon anniversaire, avec une idée cadeau.",
       phone: intl(b.phone),
-      message: `Joyeux anniversaire ${first(b.name)} ! 🎉🎂 Je vous souhaite une très belle journée, pleine de joie. Pour l'occasion, faites-vous plaisir avec un parfum ou un soin Bio-savane : je vous conseille avec plaisir 🌸 ${shop}\n${me}, Bio-savane`,
+      message: `Joyeux anniversaire ${first(b.name)} ! 🎉🎂 Je vous souhaite une très belle journée, pleine de joie. Pour l'occasion, faites-vous plaisir avec un coffret ou un soin naturel Bio-savane : je vous conseille avec plaisir 🌸 ${shop}\n${me}, Bio-savane`,
     });
   }
 
@@ -90,7 +90,7 @@ export function buildCopilotPlan(input: CopilotInput): CopilotAction[] {
       title: `🛒 Panier de ${c.name || "un client"} (${fcfa(c.total)})`,
       detail: `${list(prods)} — laissé il y a ${Math.max(1, days(now, c.updatedAt))} jour(s).`,
       phone: intl(c.phone),
-      message: `Bonjour${c.name ? ` ${first(c.name)}` : ""} 🌸, c'est ${me} de Bio-savane. J'ai vu que vous aviez choisi ${list(prods) || "quelques produits"}. Avez-vous une question sur un parfum, la livraison ou le paiement ? Je peux finaliser la commande avec vous ici, en 2 minutes 😊 ${shop}`,
+      message: `Bonjour${c.name ? ` ${first(c.name)}` : ""} 🌸, c'est ${me} de Bio-savane. J'ai vu que vous aviez choisi ${list(prods) || "quelques produits"}. Avez-vous une question sur un produit, la livraison ou le paiement ? Je peux finaliser la commande avec vous ici, en 2 minutes 😊 ${shop}`,
     });
   }
 
@@ -109,7 +109,7 @@ export function buildCopilotPlan(input: CopilotInput): CopilotAction[] {
   for (const { o, age } of due) {
     const key = `relance:${o.id}`;
     if (!ok(key, o.phone)) continue;
-    const prod = o.products[0] ?? "votre parfum";
+    const prod = o.products[0] ?? "vos produits";
     const link = o.productSlug ? `${origin}/produits/${o.productSlug}${ref}` : shop;
     push({
       type: "relance",
@@ -139,7 +139,7 @@ export function buildCopilotPlan(input: CopilotInput): CopilotAction[] {
         phone: intl(filleul.f.whatsapp),
         message: never
           ? `Salut ${first(filleul.f.name)} 👋 c'est ${me}. Comment ça se passe chez Bio-savane ? Pour ta première vente, le plus simple : publie le produit du jour en statut (Mon marketing › Partager) et envoie le lien à 5 proches. On en parle 10 minutes aujourd'hui ? 💪`
-          : `Salut ${first(filleul.f.name)} 👋 c'est ${me}. Ça fait un moment, tout va bien ? Pense à relancer tes clients d'il y a 1 à 2 mois : ils arrivent souvent au bout de leur parfum. Je peux t'aider si tu veux 😊`,
+          : `Salut ${first(filleul.f.name)} 👋 c'est ${me}. Ça fait un moment, tout va bien ? Pense à relancer tes clients d'il y a 1 à 2 mois : ils arrivent souvent au bout de leurs produits. Je peux t'aider si tu veux 😊`,
       });
     }
   }
@@ -155,7 +155,7 @@ export function buildCopilotPlan(input: CopilotInput): CopilotAction[] {
       title: `📣 Publier ${input.product.name} en statut`,
       detail: "Visuel prêt dans Mon marketing (avec votre QR code).",
       phone: null,
-      message: `✨ ${input.product.name} est disponible chez moi ! Extrait de parfum concentré, livré chez vous. Commandez ici 👇 ${origin}/produits/${input.product.slug}${ref}`,
+      message: `✨ ${input.product.name} est disponible chez moi ! 100 % naturel, livré chez vous. Commandez ici 👇 ${origin}/produits/${input.product.slug}${ref}`,
     });
   }
   return plan;

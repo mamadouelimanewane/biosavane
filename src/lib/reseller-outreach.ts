@@ -53,7 +53,7 @@ export const TEMPLATES: Record<OutreachKind, { title: string; body: string }> = 
   RAPPEL: {
     title: "{prenom}, on ne vous a pas vu ce mois-ci",
     body:
-      "Bonjour {prenom},\n\nSur les {jours} derniers jours, votre boutique a eu {visiteurs} visite(s) et {ventes} vente(s). Les produits Bio-savane sont disponibles à Dakar : partagez dès aujourd'hui 2 ou 3 parfums à vos contacts depuis « Produits disponibles », votre lien de boutique fait le reste.\n\nVotre boutique : {boutique}\n\nBesoin d'aide ? Répondez à ce message.",
+      "Bonjour {prenom},\n\nSur les {jours} derniers jours, votre boutique a eu {visiteurs} visite(s) et {ventes} vente(s). Les produits Bio-savane sont disponibles à Dakar : partagez dès aujourd'hui 2 ou 3 produits à vos contacts depuis « Produits disponibles », votre lien de boutique fait le reste.\n\nVotre boutique : {boutique}\n\nBesoin d'aide ? Répondez à ce message.",
   },
   AVERTISSEMENT: {
     title: "{prenom}, votre activité Bio-savane est à l'arrêt",

@@ -5,7 +5,7 @@ import { getBlogPosts } from "@/lib/db-content";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
-  return { title: t("Le journal Bio-savane"), description: t("Conseils parfum, beauté et bien-être : les articles du journal Bio-savane.") };
+  return { title: t("Le journal Bio-savane"), description: t("Conseils bio, recettes et bien-être : les articles du journal Bio-savane.") };
 }
 
 export const dynamic = "force-dynamic";

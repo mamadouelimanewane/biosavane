@@ -25,7 +25,7 @@ test("partage : un produit, plusieurs produits, TikTok ; liens avec le code du r
   assert.match(many, /• A — 1\s000 FCFA : https:\/\/j\.sn\/produits\/a\?utm_source=whatsapp[^\n]*\n• B : https:\/\/j\.sn\/produits\/b\?utm_source=whatsapp/);
   const tiktok = shareMessage([{ slug: "a", name: "A" }], "https://j.sn", "awa", "tiktok");
   assert.match(tiktok, /https:\/\/j\.sn\/c\/awa/);
-  assert.match(tiktok, /#Bio-savane/);
+  assert.match(tiktok, /#Biosavane/);
   assert.equal(shareMessage([], "x", null), "");
   assert.equal(productLink("o", "s", null), "o/produits/s");
 });
@@ -136,7 +136,7 @@ test("partage Instagram : liste des produits, renvoi au lien de la bio, hashtags
   const t = shareMessage([{ slug: "a", name: "Aqua", price: 1000 }, { slug: "b", name: "Rose" }], "https://j.sn", "awa", "instagram");
   assert.match(t, /^Aqua — 1\s000 FCFA\nRose\n/);
   assert.match(t, /lien dans ma bio : j\.sn\/c\/awa/);
-  assert.match(t, /#skincare/);
+  assert.match(t, /#Naturel/);
 });
 
 test("prix « à partir de » : la recharge 15 ml ne sert pas de prix d'appel", async () => {

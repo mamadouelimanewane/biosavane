@@ -11,7 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
   title: t("Toute la gamme"),
   description:
-    t("Parfums, soins visage et corps, maquillage, nutrition, maison : toute la gamme Bio-savane distribuée au Sénégal par Bio-savane."),
+    t("Épicerie bio, fruits et légumes, huiles et beurres, jus naturels, tisanes, cosmétiques : toute la gamme Bio-savane, livrée partout au Sénégal."),
 };
 }
 
@@ -31,7 +31,7 @@ export default async function CollectionsIndexPage() {
           <p className="luxury-eyebrow">{t("Produits biologiques et naturels")}</p>
           <h1 className="mt-3 font-serif-display text-3xl font-medium text-navy sm:text-5xl">{t("Toute la gamme")}</h1>
           <p className="mt-4 max-w-2xl text-sm leading-7 text-navy/60">
-            {t("Parfums, beauté, bien-être, nutrition et maison : retrouvez l'ensemble des produits, disponibles au Sénégal avec Bio-savane.")}
+            {t("Épicerie bio, huiles, boissons, tisanes et cosmétiques naturels : retrouvez l'ensemble des produits, disponibles au Sénégal avec Bio-savane.")}
           </p>
         </div>
       </section>

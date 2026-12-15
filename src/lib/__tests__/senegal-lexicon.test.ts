@@ -5,13 +5,13 @@ import { shopSystemPrompt } from "../ai/shop-assistant";
 import { whatsappSystemPrompt } from "../ai/whatsapp-sales";
 
 test("vocabulaire sénégalais → mots du catalogue", () => {
-  assert.deepEqual(senegalSearchTerms("Dama bëgg xeeñ bu neex pour sama jabar"), ["parfum"]);
-  assert.deepEqual(senegalSearchTerms("am nga thiouraye ?"), ["parfum d'ambiance"]);
-  assert.deepEqual(senegalSearchTerms("un parfum pour la chambre"), ["parfum d'ambiance"]);
-  assert.deepEqual(senegalSearchTerms("lait de toilette et savon"), ["crème corps", "gel douche"]);
-  assert.deepEqual(senegalSearchTerms("un produit pour mes mèches"), ["soins cheveux"]);
-  assert.deepEqual(senegalSearchTerms("un truc sucré"), ["gourmand"]);
-  assert.deepEqual(senegalSearchTerms("un parfum comme Baccarat Rouge 540"), []);
+  assert.deepEqual(senegalSearchTerms("Dama bëgg bouye bu neex pour sama jabar"), ["baobab"]);
+  assert.deepEqual(senegalSearchTerms("am nga kinkeliba ?"), ["kinkéliba"]);
+  assert.deepEqual(senegalSearchTerms("du nebedaye en poudre"), ["moringa"]);
+  assert.deepEqual(senegalSearchTerms("lait de toilette et kaani"), ["savon", "karité"]);
+  assert.deepEqual(senegalSearchTerms("un produit pour mes mèches"), ["huile"]);
+  assert.deepEqual(senegalSearchTerms("un jus de jinjer"), ["gingembre"]);
+  assert.deepEqual(senegalSearchTerms("un panier petit-déjeuner"), []);
 });
 
 test("demande de produit éclaircissant repérée", () => {

@@ -30,8 +30,8 @@ export async function BioRayons() {
               )}
               <span className="absolute inset-0 bg-gradient-to-t from-[#1b2e14]/85 via-[#1b2e14]/15 to-transparent" />
               <span className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-6">
-                <span className={`block font-serif-display ${i === 0 ? "text-3xl" : "text-xl"}`}>{c.label}</span>
-                {i === 0 && <span className="mt-2 block max-w-md text-sm leading-6 text-white/80">{c.description}</span>}
+                <span className={`block font-serif-display ${i === 0 ? "text-3xl" : "text-xl"}`}>{t(c.label)}</span>
+                {i === 0 && <span className="mt-2 block max-w-md text-sm leading-6 text-white/80">{t(c.description)}</span>}
                 <span className="mt-3 inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#e9b030]">{t("Découvrir")} <ArrowRight size={13}/></span>
               </span>
             </Link>

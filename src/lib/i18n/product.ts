@@ -3,6 +3,7 @@ import type { Locale } from "./config";
 import { familyIt, noteIt } from "./notes-it";
 import { familyAr, noteAr } from "./notes-ar";
 import { familyEn, noteEn } from "./notes-en";
+import { demoText } from "./demo-products";
 
 /** Phrases types des fiches importées du catalogue fournisseur, traduites quand aucun texte italien n'est saisi. */
 const GENERIC: [RegExp, string][] = [
@@ -47,10 +48,13 @@ export function genericEn(text: string): string {
 export function localizeProduct<P extends Product>(p: P, locale: Locale): P {
   if (locale === "ar" || locale === "en") {
     // Pas encore de texte arabe ou anglais saisi en base : phrases types, notes et famille traduites, sinon le français.
-    const [generic, note, family] = locale === "ar" ? [genericAr, noteAr, familyAr] : [genericEn, noteEn, familyEn];
+    const [base, note, family] = locale === "ar" ? [genericAr, noteAr, familyAr] : [genericEn, noteEn, familyEn];
+    // Anglais : produits de démonstration Bio-savane traduits (nom et textes).
+    const generic = (s: string) => (locale === "en" ? demoText(s, "en") : undefined) ?? base(s);
     const notes = (l?: string[]) => (l ? l.map(note) : l);
     return {
       ...p,
+      name: locale === "en" ? demoText(p.name, "en") ?? p.name : p.name,
       shortDescription: generic(p.shortDescription),
       longDescription: p.longDescription.map(generic),
       family: p.family ? family(p.family) : p.family,
@@ -63,8 +67,9 @@ export function localizeProduct<P extends Product>(p: P, locale: Locale): P {
   const notes = (l?: string[]) => (l ? l.map(noteIt) : l);
   return {
     ...p,
-    shortDescription: p.shortDescriptionIt?.trim() ? p.shortDescriptionIt : genericIt(p.shortDescription),
-    longDescription: p.longDescriptionIt?.length ? p.longDescriptionIt : p.longDescription.map(genericIt),
+    name: demoText(p.name, "it") ?? p.name,
+    shortDescription: p.shortDescriptionIt?.trim() ? p.shortDescriptionIt : demoText(p.shortDescription, "it") ?? genericIt(p.shortDescription),
+    longDescription: p.longDescriptionIt?.length ? p.longDescriptionIt : p.longDescription.map((s) => demoText(s, "it") ?? genericIt(s)),
     family: p.family ? familyIt(p.family) : p.family,
     topNotes: notes(p.topNotes),
     heartNotes: notes(p.heartNotes),

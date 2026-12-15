@@ -19,7 +19,7 @@ const SUGGESTIONS = [
   "Fais-moi un panier de 30 000 FCFA",
   "Je veux commander mon panier",
   "Que faire avec le moringa ?",
-  "Un cadeau pour une femme qui aime la vanille",
+  "Un coffret cadeau pour ma mère",
   "Combien coûte la livraison ?",
   "Suivre ma commande",
   "Comment réserver un produit en commande ?",
@@ -445,7 +445,7 @@ export function ShopAssistant({ shop }: { shop?: ShopAssistantShop } = {}) {
                   <button
                     key={s}
                     type="button"
-                    onClick={() => send(s)}
+                    onClick={() => send(tr(s))}
                     className="rounded-full border border-conseil/25 bg-white px-3 py-1.5 text-left text-xs text-navy transition hover:border-conseil hover:text-conseil"
                   >
                     {tr(s)}

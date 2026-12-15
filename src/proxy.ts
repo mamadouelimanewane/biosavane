@@ -4,7 +4,7 @@ import { INVITE_COOKIE, INVITE_MAX_AGE, inviteCode } from "@/lib/invite-lock";
 import { guardRequest, guardResponse } from "@/lib/bot-guard-store";
 import { clientIpFromHeaders } from "@/lib/rate-limit";
 import { legacyRedirect } from "@/lib/domain-redirect";
-import { LOCALE_COOKIE, LOCALE_HEADER, PATH_HEADER, isLocale, isLocalizablePath, localizeHref, splitLocale } from "@/lib/i18n/config";
+import { ARABIC_ENABLED, LOCALE_COOKIE, LOCALE_HEADER, PATH_HEADER, isActiveLocale, isLocalizablePath, localizeHref, splitLocale } from "@/lib/i18n/config";
 
 const LOCALE_MAX_AGE = 60 * 60 * 24 * 365;
 
@@ -74,9 +74,17 @@ const handler = auth(async (req) => {
   const localizable = isLocalizablePath(basePath);
   const cookieLang = req.cookies.get(LOCALE_COOKIE)?.value;
   const langParam = searchParams.get("lang");
+  // Version arabe fermée : /ar/… mène à la même page en français (et oublie le choix « arabe »).
+  if (locale === "ar" && !ARABIC_ENABLED) {
+    const url = req.nextUrl.clone();
+    url.pathname = basePath;
+    const res = NextResponse.redirect(url, 307);
+    if (cookieLang === "ar") res.cookies.delete(LOCALE_COOKIE);
+    return res;
+  }
   if (req.method === "GET" && localizable) {
     // Retour au français demandé (sélecteur FR) : on mémorise et on nettoie l'adresse.
-    if (isLocale(langParam)) {
+    if (isActiveLocale(langParam)) {
       const url = req.nextUrl.clone();
       url.searchParams.delete("lang");
       url.pathname = localizeHref(basePath, langParam);
@@ -85,7 +93,7 @@ const handler = auth(async (req) => {
       return res;
     }
     // Visiteur qui a choisi l'italien ou l'arabe : les adresses françaises le mènent à sa langue.
-    if (locale === "fr" && isLocale(cookieLang) && cookieLang !== "fr") {
+    if (locale === "fr" && isActiveLocale(cookieLang) && cookieLang !== "fr") {
       const url = req.nextUrl.clone();
       url.pathname = localizeHref(pathname, cookieLang);
       return NextResponse.redirect(url, 307);

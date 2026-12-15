@@ -8,6 +8,7 @@ import { getConsultantShop, shopWhatsAppLink } from "@/lib/shop/consultant-shop"
 import { priceLabel } from "@/lib/share-text";
 import { translator, type T } from "@/lib/i18n/translate";
 import { shopLanguageForNumber } from "@/lib/phone-country";
+import { ARABIC_ENABLED } from "@/lib/i18n/config";
 import { priceFormatter } from "@/lib/currency";
 import { getRateFor } from "@/lib/fx";
 import { getSiteUrl } from "@/lib/site-url";
@@ -27,7 +28,7 @@ type ShopLang = "fr" | "ar" | "en";
  * anglais pour un numéro gambien (+220, prix en dalasi), français sinon ; le visiteur peut changer avec ?lang=fr|ar|en.
  */
 function shopLang(whatsapp: string, asked?: string): ShopLang {
-  if (asked === "fr" || asked === "ar" || asked === "en") return asked;
+  if (asked === "fr" || asked === "en" || (asked === "ar" && ARABIC_ENABLED)) return asked;
   return shopLanguageForNumber(whatsapp) ?? "fr";
 }
 
@@ -35,7 +36,7 @@ function shopLang(whatsapp: string, asked?: string): ShopLang {
 const SWITCH: { lang: ShopLang; label: string }[] = [
   { lang: "fr", label: "FR" },
   { lang: "en", label: "English" },
-  { lang: "ar", label: "العربية" },
+  ...(ARABIC_ENABLED ? [{ lang: "ar" as const, label: "العربية" }] : []),
 ];
 
 export const dynamic = "force-dynamic";

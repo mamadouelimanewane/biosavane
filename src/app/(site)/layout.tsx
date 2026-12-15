@@ -1,5 +1,5 @@
 import { getBasePath, getLocale, getT } from "@/lib/i18n/server";
-import { localizeHref, dirOf } from "@/lib/i18n/config";
+import { localizeHref, dirOf, ARABIC_ENABLED } from "@/lib/i18n/config";
 import { LocaleProvider } from "@/components/i18n/LocaleProvider";
 import { getRateFor } from "@/lib/fx";
 import { siteWhatsAppFor } from "@/lib/site-whatsapp";
@@ -50,7 +50,7 @@ export async function generateMetadata(): Promise<Metadata> {
     // Même page en français, en italien et en arabe (référencement).
     alternates: {
       canonical: localizeHref(path, locale),
-      languages: { fr: path, it: localizeHref(path, "it"), ar: localizeHref(path, "ar"), en: localizeHref(path, "en"), "x-default": path },
+      languages: { fr: path, it: localizeHref(path, "it"), ...(ARABIC_ENABLED ? { ar: localizeHref(path, "ar") } : {}), en: localizeHref(path, "en"), "x-default": path },
     },
     openGraph: {
       type: "website",

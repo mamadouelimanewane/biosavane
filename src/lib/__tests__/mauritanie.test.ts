@@ -61,7 +61,10 @@ test("Gambie : numéro +220, dalasi, langue proposée selon le numéro", async (
   assert.equal(looksGambian("770 12 34"), true);
   assert.equal(looksGambian("77 123 45 67"), false);
   assert.equal(languageForPhone("+220 770 12 34"), "en");
-  assert.equal(languageForPhone("+222 46 12 34 56"), "ar");
+  // Version arabe fermée sur Bio-savane : rien n'est proposé aux numéros mauritaniens.
+  const { ARABIC_ENABLED } = await import("../i18n/config");
+  assert.equal(languageForPhone("+222 46 12 34 56"), ARABIC_ENABLED ? "ar" : null);
+  assert.equal(shopLanguageForNumber("+222 46 12 34 56"), ARABIC_ENABLED ? "ar" : null);
   assert.equal(languageForPhone("77 123 45 67"), null);
   assert.equal(shopLanguageForNumber("+220 770 12 34"), "en");
   assert.equal(shopLanguageForNumber("770 12 34"), null);

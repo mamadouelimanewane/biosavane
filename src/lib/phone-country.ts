@@ -1,3 +1,4 @@
+import { ARABIC_ENABLED } from "@/lib/i18n/config";
 /** Chiffres d'un numéro au format international (sans +, sans 00 ni espaces). */
 const intlDigits = (phone: string | null | undefined) => (phone ?? "").replace(/\D/g, "").replace(/^00/, "");
 
@@ -29,10 +30,10 @@ export function looksGambian(phone: string | null | undefined): boolean {
 
 /** Langue à proposer au client d'après son numéro : arabe (Mauritanie), anglais (Gambie), ou rien. */
 export function languageForPhone(phone: string | null | undefined): "ar" | "en" | null {
-  return looksMauritanian(phone) ? "ar" : looksGambian(phone) ? "en" : null;
+  return looksMauritanian(phone) ? (ARABIC_ENABLED ? "ar" : null) : looksGambian(phone) ? "en" : null;
 }
 
 /** Langue de la boutique d'un revendeur d'après son numéro WhatsApp (indicatif explicite seulement). */
 export function shopLanguageForNumber(whatsapp: string | null | undefined): "ar" | "en" | null {
-  return isMauritanianNumber(whatsapp) ? "ar" : isGambianNumber(whatsapp) ? "en" : null;
+  return isMauritanianNumber(whatsapp) ? (ARABIC_ENABLED ? "ar" : null) : isGambianNumber(whatsapp) ? "en" : null;
 }

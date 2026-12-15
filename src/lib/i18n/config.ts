@@ -23,6 +23,16 @@ export const PATH_HEADER = "x-biosavane-path";
 
 export const isLocale = (v: unknown): v is Locale => v === "fr" || v === "it" || v === "ar" || v === "en";
 
+/**
+ * Version arabe désactivée pour Bio-savane : /ar/… renvoie vers la page française, plus de bouton « ع »,
+ * plus de proposition d'arabe aux numéros mauritaniens. Les traductions (ar.ts) restent : passer à true pour la rouvrir.
+ */
+export const ARABIC_ENABLED = false;
+/** Langues proposées aux visiteurs. */
+export const ACTIVE_LOCALES: readonly Locale[] = LOCALES.filter((l) => l !== "ar" || ARABIC_ENABLED);
+/** Langue reconnue ET proposée (cookie, ?lang=). */
+export const isActiveLocale = (v: unknown): v is Locale => isLocale(v) && (v !== "ar" || ARABIC_ENABLED);
+
 /** Langues dont les prix sont convertis depuis le FCFA (le paiement reste en FCFA). */
 export const convertsPrices = (l: Locale) => l === "ar" || l === "en";
 

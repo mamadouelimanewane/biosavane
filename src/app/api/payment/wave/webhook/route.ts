@@ -1,0 +1,69 @@
+import { NextRequest, NextResponse } from "next/server";
+import { verifyWaveSignature } from "@/lib/payment/wave-signature";
+import { settleWavePayment } from "@/lib/payment/settle-wave";
+import { markOrderPaid } from "@/lib/payment/mark-paid";
+import { alertPaymentFailed } from "@/lib/whatsapp/alerts";
+
+/**
+ * Webhook Wave Checkout
+ * Configurer l'URL dans le dashboard Wave :
+ *   https://votre-domaine/api/payment/wave/webhook
+ *
+ * Signature : header Wave-Signature (HMAC-SHA256 du body avec WAVE_WEBHOOK_SECRET)
+ */
+export async function POST(req: NextRequest) {
+  const raw = await req.text();
+  const secret = process.env.WAVE_WEBHOOK_SECRET;
+
+  // Fail closed : sans secret configuré, on refuse tout webhook.
+  if (!secret) {
+    return NextResponse.json({ error: "webhook non configuré" }, { status: 503 });
+  }
+  const header = req.headers.get("wave-signature") || "";
+  if (!verifyWaveSignature(raw, header, secret)) {
+    return NextResponse.json({ error: "invalid signature" }, { status: 401 });
+  }
+
+  let payload: {
+    type?: string;
+    data?: {
+      id?: string;
+      client_reference?: string;
+      checkout_status?: string;
+      amount?: string | number;
+      currency?: string;
+    };
+  };
+
+  try {
+    payload = JSON.parse(raw);
+  } catch {
+    return NextResponse.json({ error: "invalid json" }, { status: 400 });
+  }
+
+  const type = payload.type || "";
+  const data = payload.data || {};
+  const orderId = data.client_reference;
+  const status = data.checkout_status || type;
+
+  if (
+    orderId &&
+    (status === "complete" ||
+      status === "checkout.session.completed" ||
+      type === "checkout.session.completed")
+  ) {
+    if (data.currency && data.currency !== "XOF") {
+      return NextResponse.json({ error: "currency mismatch" }, { status: 400 });
+    }
+    // Revérifié chez Wave (session enregistrée à la création) ; à défaut, le message signé fait foi.
+    const settled = await settleWavePayment(orderId).catch(() => "unknown" as const);
+    if (settled === "unknown") {
+      const amount = data.amount != null ? Number(data.amount) : undefined;
+      await markOrderPaid(orderId, { method: "WAVE", externalRef: data.id, amount });
+    }
+  } else if (orderId && /payment_failed|failed|expired/i.test(`${status} ${type}`)) {
+    alertPaymentFailed(orderId, "Wave");
+  }
+
+  return NextResponse.json({ received: true });
+}

@@ -1,0 +1,122 @@
+"use server";
+
+import { createHash, randomBytes } from "node:crypto";
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
+import bcrypt from "bcryptjs";
+import { prisma } from "@/lib/prisma";
+import { rateLimit, clientIpFromHeaders } from "@/lib/rate-limit";
+import { canonicalizePhone } from "@/lib/phone";
+import { createResetLink, notifyAdminsOfResetRequest, userByPhone } from "@/lib/password-reset-link";
+import { isWhatsAppReady, sendWhatsApp } from "@/lib/whatsapp";
+import { META_AUTO_TEMPLATES, cleanTemplateVar } from "@/lib/whatsapp/auto-templates";
+
+const hashToken = (token: string) => createHash("sha256").update(token).digest("hex");
+const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" })[char] ?? char);
+
+export async function requestPasswordReset(formData: FormData) {
+  const requestHeaders = await headers();
+  const limited = await rateLimit(`password-reset:${clientIpFromHeaders(requestHeaders)}`, { limit: 5, windowMs: 10 * 60_000 });
+  if (!limited.ok) redirect("/admin/forgot-password?sent=1");
+
+  const identifier = String(formData.get("email") ?? "").trim();
+  // Numéro de téléphone : le lien part sur le WhatsApp du compte (jamais vers un autre numéro).
+  if (!identifier.includes("@") && identifier.replace(/\D/g, "").length >= 9) {
+    await sendResetByWhatsApp(identifier);
+    redirect("/admin/forgot-password?sent=wa");
+  }
+  const email = identifier.toLowerCase();
+  const apiKey = process.env.RESEND_API_KEY;
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "");
+  const from = process.env.EMAIL_FROM;
+  if (email && email.length <= 254 && apiKey && siteUrl && from) {
+    const user = await prisma.user.findFirst({ where: { email: { equals: email, mode: "insensitive" } }, select: { id: true, email: true, name: true } });
+    if (user) {
+      const recent = await prisma.passwordResetToken.findFirst({ where: { userId: user.id, createdAt: { gte: new Date(Date.now() - 2 * 60_000) } }, select: { id: true } });
+      if (!recent) {
+        const token = randomBytes(32).toString("base64url");
+        await prisma.passwordResetToken.deleteMany({ where: { userId: user.id } });
+        await prisma.passwordResetToken.create({ data: { tokenHash: hashToken(token), userId: user.id, expiresAt: new Date(Date.now() + 60 * 60 * 1000) } });
+        const url = `${siteUrl.replace(/\/$/, "")}/admin/reset-password?token=${encodeURIComponent(token)}`;
+        try {
+          const response = await fetch("https://api.resend.com/emails", {
+            method: "POST",
+            headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+            body: JSON.stringify({
+              from,
+              to: [user.email],
+              subject: "Réinitialiser votre mot de passe Bio-savane",
+              html: `<p>Bonjour ${escapeHtml(user.name)},</p><p>Utilisez le lien sécurisé ci-dessous dans l’heure :</p><p><a href="${url}">Réinitialiser mon mot de passe</a></p><p>Si vous n’êtes pas à l’origine de cette demande, ignorez ce message.</p>`,
+            }),
+          });
+          if (!response.ok) console.error("Password reset email delivery failed", response.status);
+        } catch (error) {
+          console.error("Password reset email delivery failed", error);
+        }
+      }
+    }
+  } else {
+    console.error("Password reset email unavailable: configure RESEND_API_KEY, EMAIL_FROM and NEXT_PUBLIC_SITE_URL.");
+  }
+  redirect("/admin/forgot-password?sent=1");
+}
+
+async function sendResetByWhatsApp(raw: string) {
+  const user = await userByPhone(raw);
+  if (!user) return;
+  // Toujours prévenir l'équipe : si le message WhatsApp n'arrive pas, elle envoie un lien d'accès à la main.
+  await notifyAdminsOfResetRequest(user);
+  if (!(await isWhatsAppReady())) return;
+  const url = await createResetLink(user.id, 24);
+  if (!url) return;
+  const first = user.name.split(/\s+/)[0] || "Membre";
+  await sendWhatsApp({
+    to: canonicalizePhone(user.whatsapp),
+    kind: "reseller",
+    recipientName: user.name,
+    text: `Bonjour ${first}, voici votre lien Bio-savane pour choisir un nouveau mot de passe (valable 24 h). Si vous n'avez rien demandé, ignorez ce message.`,
+    cta: { label: "Choisir mon mot de passe", url },
+    template: META_AUTO_TEMPLATES.ALERTE_CONSULTANT,
+    templateLanguage: "fr",
+    templateVars: [
+      cleanTemplateVar(first, 60, "Membre"),
+      "Réinitialisation de votre mot de passe",
+      "Utilisez ce lien valable 24 heures pour choisir votre nouveau mot de passe",
+      url,
+    ],
+  });
+}
+
+/** État d'un lien (sans le consommer) : pour prévenir avant que la personne tape son mot de passe. */
+export async function resetLinkState(token: string): Promise<"ok" | "invalid"> {
+  if (!token) return "invalid";
+  const record = await prisma.passwordResetToken.findUnique({ where: { tokenHash: hashToken(token) }, select: { expiresAt: true } });
+  return record && record.expiresAt > new Date() ? "ok" : "invalid";
+}
+
+export async function completePasswordReset(formData: FormData) {
+  const token = String(formData.get("token") ?? "");
+  const password = String(formData.get("password") ?? "");
+  const confirmation = String(formData.get("confirmation") ?? "");
+  if (password.length < 8 || password.length > 128 || password !== confirmation) {
+    redirect(`/admin/reset-password?token=${encodeURIComponent(token)}&error=1`);
+  }
+
+  const record = await prisma.passwordResetToken.findUnique({ where: { tokenHash: hashToken(token) }, include: { user: { select: { email: true, phone: true, name: true } } } });
+  if (!record || record.expiresAt <= new Date()) redirect("/admin/reset-password?error=expired");
+  const passwordHash = await bcrypt.hash(password, 12);
+  // L'identifiant utilisé à la prochaine connexion peut être l'e-mail ou le téléphone : on
+  // efface le compteur de tentatives pour les deux, selon ce que le compte possède.
+  const identifiants = [record.user.email?.toLowerCase(), record.user.phone].filter((v): v is string => !!v);
+  const completed = await prisma.$transaction(async (tx) => {
+    const consumed = await tx.passwordResetToken.deleteMany({ where: { id: record.id, expiresAt: { gt: new Date() } } });
+    if (consumed.count !== 1) return false;
+    await tx.user.update({ where: { id: record.userId }, data: { passwordHash } });
+    await tx.passwordResetToken.deleteMany({ where: { userId: record.userId } });
+    if (identifiants.length) await tx.loginAttempt.deleteMany({ where: { identifiant: { in: identifiants } } });
+    await tx.activityLog.create({ data: { userId: record.userId, userName: record.user.name, action: "Réinitialisation du mot de passe", entity: "User", entityId: record.userId } });
+    return true;
+  });
+  if (!completed) redirect("/admin/reset-password?error=expired");
+  redirect("/admin/login?reset=1");
+}

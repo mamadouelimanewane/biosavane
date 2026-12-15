@@ -1,0 +1,249 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fdfcf7;
+  --foreground: #1b2e14;
+  --ink: #1b2e14;
+  --wine: #1f5a1c;
+  --champagne: #e9b030;
+  --taupe: #6f7a5e;
+  --paper: #fdfcf7;
+  --rule: #ece4cf;
+  --navy: #1f5a1c;
+  --navy-light: #2d7a28;
+  --rose: #e9b030;
+  --rose-light: #f5d27a;
+  --rose-dark: #8a5a2b;
+  --cream: #fbf8ef;
+  --line: #ece4cf;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-ink: var(--ink);
+  --color-wine: var(--wine);
+  --color-champagne: var(--champagne);
+  --color-taupe: var(--taupe);
+  --color-paper: var(--paper);
+  --color-navy: var(--navy);
+  /* Assistants IA (boutique et back-office) : vert émeraude, distinct du vert WhatsApp. */
+  --color-ia: #0f7a52;
+  --color-ia-dark: #0a5c3d;
+  --color-ia-light: #e7f5ee;
+  --color-ia-accent: #bdebd3;
+  /* Conseillère du site : cuivre de la marque, pour ne pas la confondre avec WhatsApp (vert). */
+  --color-conseil: #8a5a2b;
+  --color-conseil-dark: #6b4320;
+  --color-conseil-light: #f6efe3;
+  --color-conseil-accent: #f5d27a;
+  --color-navy-light: var(--navy-light);
+  --color-rose: var(--rose);
+  --color-rose-light: var(--rose-light);
+  --color-rose-dark: var(--rose-dark);
+  --color-cream: var(--cream);
+  --color-line: var(--line);
+  --font-serif: var(--font-playfair);
+  --font-sans: var(--font-poppins);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-poppins), Arial, Helvetica, sans-serif;
+}
+
+.font-serif-display {
+  font-family: var(--font-playfair), Georgia, serif;
+}
+
+/* Site en arabe (/ar) : polices qui ont les lettres arabes (Playfair et Poppins ne les ont pas). Les chiffres et les noms
+   latins (Bio-savane, Chogan, Sauvage…) gardent leur police grâce à l'ordre de la liste. */
+html[lang="ar"] body {
+  font-family: var(--font-poppins), "Noto Sans Arabic", "Segoe UI", "SF Arabic", "Geeza Pro", Tahoma, Arial, sans-serif;
+  line-height: 1.7;
+}
+html[lang="ar"] .font-serif-display {
+  font-family: var(--font-playfair), "Noto Naskh Arabic", "Amiri", "Geeza Pro", "Times New Roman", serif;
+  letter-spacing: 0;
+}
+/* Noms de produits, formats et prix en lettres latines (« Mystère Parfum homme 30 % », « 30 ml ») : chaque texte garde
+   son propre sens de lecture au lieu d'être réordonné à l'arabe. Les titres restent alignés à droite (début de ligne arabe). */
+html[lang="ar"] :is(h1, h2, h3, h4, p):not(.text-center) {
+  unicode-bidi: plaintext;
+  text-align: right;
+}
+html[lang="ar"] :is(h1, h2, h3, h4, p).text-center,
+html[lang="ar"] :is(span, a, strong, small, label, button, td, th, dd, dt) {
+  unicode-bidi: plaintext;
+}
+/* Les petites capitales espacées n'ont pas de sens en arabe. */
+html[lang="ar"] [class*="tracking-["],
+html[lang="ar"] .uppercase {
+  letter-spacing: 0 !important;
+}
+
+
+::selection {
+  background: var(--rose-light);
+  color: var(--navy);
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+  animation: fade-in 0.4s ease-out both;
+}
+
+.luxury-eyebrow {
+  color: var(--taupe);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .22em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.nav-luxury-link {
+  position: relative;
+  padding: 22px 0;
+  color: rgb(36 25 21 / .74);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  transition: color .2s ease;
+}
+
+.nav-luxury-link::after {
+  position: absolute;
+  right: 0;
+  bottom: 14px;
+  left: 0;
+  height: 1px;
+  background: var(--taupe);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .25s ease;
+}
+
+.nav-luxury-link:hover { color: #1b2e14; }
+.nav-luxury-link:hover::after { transform: scaleX(1); }
+
+.editorial-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  border-bottom: 1px solid #c9b8a7;
+  padding-bottom: .5rem;
+  color: var(--ink);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  transition: color .2s ease, border-color .2s ease;
+}
+
+.editorial-link:hover { border-color: var(--wine); color: var(--wine); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+/*
+ * Back-office : lisibilité d'abord.
+ * Fond plus soutenu pour détacher les cartes, bordures visibles, accent rosé assombri
+ * (contraste ≥ 4,5:1 sur blanc) et texte de base à 15 px. Le site public n'est pas concerné.
+ */
+.admin-ui {
+  --cream: #f1eee2;
+  --line: #d9d2b8;
+  --rose-dark: #7a5224;
+  --navy: #1d4a1a;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.admin-ui main .bg-white {
+  box-shadow: 0 1px 2px rgb(29 74 26 / 0.06), 0 4px 14px -6px rgb(29 74 26 / 0.08);
+}
+.admin-ui input:not([type="checkbox"]):not([type="radio"]),
+.admin-ui select,
+.admin-ui textarea {
+  font-size: 15px;
+}
+.admin-ui :focus-visible {
+  outline: 2px solid #7a5224;
+  outline-offset: 2px;
+}
+
+/* Recherche plein écran */
+@keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
+@keyframes slideDown { from { opacity: 0; transform: translateY(-10px) } to { opacity: 1; transform: none } }
+@media (prefers-reduced-motion: reduce) { [class*="animate-[slideDown"], [class*="animate-[fadeIn"] { animation: none !important } }
+
+/* ---------- Back-office sur téléphone ---------- */
+/* Les colonnes de grille et de flex ne s'élargissent plus au-delà de l'écran (texte ou formulaire long). */
+.admin-ui main .grid > *,
+.admin-ui main .flex > :not(svg) { min-width: 0; }
+.admin-ui main select,
+.admin-ui main input:not([type="checkbox"]):not([type="radio"]),
+.admin-ui main textarea { max-width: 100%; }
+
+/* Tableaux : sur téléphone, chaque ligne devient une carte (libellé de colonne à gauche, valeur à droite).
+   Les libellés sont recopiés de l'en-tête par <AutoTableLabels />. Exception : class « keep-table ». */
+@media (max-width: 639px) {
+  .admin-ui main table:not(.keep-table) { display: block; width: 100%; min-width: 0 !important; }
+  .admin-ui main table:not(.keep-table) thead { display: none; }
+  .admin-ui main table:not(.keep-table) tbody,
+  .admin-ui main table:not(.keep-table) tfoot { display: block; }
+  .admin-ui main table:not(.keep-table) tr { display: block; padding: 0.75rem 1rem; border-top: 1px solid var(--line, #ece4cf); }
+  .admin-ui main table:not(.keep-table) tbody tr:first-child { border-top: 0; }
+  .admin-ui main table:not(.keep-table) td,
+  .admin-ui main table:not(.keep-table) th { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; padding: 0.3rem 0 !important; text-align: right; white-space: normal; border: 0; min-width: 0 !important; max-width: 100%; overflow-wrap: anywhere; }
+  .admin-ui main table:not(.keep-table) td > * { min-width: 0; }
+  .admin-ui main table:not(.keep-table) td[data-label]::before {
+    content: attr(data-label);
+    flex: 0 0 auto;
+    max-width: 45%;
+    text-align: left;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: rgb(29 47 79 / 0.6);
+  }
+  /* Première cellule (nom, produit…) : titre de la carte, sans libellé. */
+  .admin-ui main table:not(.keep-table) td:first-child { display: block; text-align: left; font-size: 0.95rem; }
+  .admin-ui main table:not(.keep-table) td:first-child::before { display: none; }
+  .admin-ui main table:not(.keep-table) td[colspan] { display: block; text-align: center; }
+  .admin-ui main table:not(.keep-table) td[colspan]::before { display: none; }
+  .admin-ui main table:not(.keep-table) td:empty { display: none; }
+  .admin-ui main .overflow-x-auto:has(> table:not(.keep-table)) { overflow-x: visible; }
+}
+
+/* ---------- Menu latéral repliable (ordinateur) ---------- */
+/* Replié : seules les icônes restent (le libellé s'affiche au survol). Sur téléphone, le menu reste complet. */
+.side-mini { display: none; }
+@media (min-width: 1024px) {
+  .admin-ui aside[data-collapsed="true"] .side-label,
+  .admin-ui aside[data-collapsed="true"] .side-full { display: none; }
+  .admin-ui aside[data-collapsed="true"] .side-mini { display: flex; }
+  .admin-ui aside[data-collapsed="true"] .side-link { justify-content: center; padding-left: 0; padding-right: 0; position: relative; }
+  .admin-ui aside[data-collapsed="true"] .side-badge { position: absolute; top: 2px; right: 6px; height: 1rem; min-width: 1rem; font-size: 10px; }
+}

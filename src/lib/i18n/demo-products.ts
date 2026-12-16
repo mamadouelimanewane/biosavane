@@ -3,6 +3,8 @@
  * Clé : le texte français exact (nom, description courte ou paragraphe). Un produit modifié dans l'admin
  * n'a plus de correspondance : il s'affiche alors en français (ou avec le texte italien saisi).
  */
+import { SUPPLIER_TEXTS } from "./supplier-products";
+
 type Pair = { en: string; it: string };
 
 export const DEMO_TEXTS: Record<string, Pair> = {
@@ -129,5 +131,5 @@ export const DEMO_TEXTS: Record<string, Pair> = {
 
 /** Texte de démonstration traduit, ou undefined si le texte n'en fait pas partie. */
 export function demoText(text: string, locale: "en" | "it"): string | undefined {
-  return DEMO_TEXTS[text]?.[locale];
+  return DEMO_TEXTS[text]?.[locale] ?? SUPPLIER_TEXTS[text]?.[locale];
 }

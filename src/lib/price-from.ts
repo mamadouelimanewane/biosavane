@@ -5,8 +5,8 @@
  */
 type Vol = { label?: unknown; price?: unknown };
 
-/** Plus petit format vendu (ml). */
-export const MIN_SOLD_ML = 25;
+/** Plus petit format vendu (ml). Bio-savane vend tous les formats (baume à lèvres 20 ml, huile essentielle 10 ml…). */
+export const MIN_SOLD_ML = 0;
 
 const mlOf = (label: unknown) => {
   if (typeof label !== "string") return null;

@@ -46,8 +46,13 @@ export async function getCategoriesWithProducts(): Promise<Category[]> {
 }
 
 export async function getCategory(slug: string): Promise<Category | undefined> {
-  const c = await prisma.category.findUnique({ where: { slug } });
-  if (!c) return undefined;
+  const c = await prisma.category.findUnique({ where: { slug } }).catch(() => null);
+  if (!c) {
+    // Rayons pas encore enregistrés en base : même repli que la liste (rayons livrés avec le code).
+    const rows = await prisma.category.count().catch(() => 0);
+    const fallback = rows === 0 ? staticCategories.find((x) => x.slug === slug) : undefined;
+    return fallback ? (await localize([fallback]))[0] : undefined;
+  }
   const [one] = await localize([
     {
       slug: c.slug as CategorySlug,

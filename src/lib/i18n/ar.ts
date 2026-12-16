@@ -647,6 +647,7 @@ export const AR: Record<string, string> = {
   "Moyens de paiement acceptés :": "وسائل الدفع المقبولة:",
   "N° de commande": "رقم الطلب",
   "N° de fiche": "رقم البطاقة",
+  "Réf.": "مرجع",
   "Navigation principale": "التنقل الرئيسي",
   "naviguer": "للتنقل",
   "Ne le communiquez qu'au moment de recevoir votre commande.": "لا تُعطه إلا عند استلام طلبك.",

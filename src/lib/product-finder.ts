@@ -6,7 +6,7 @@
  */
 export interface FindableProduct {
   name: string;
-  choganCode?: string | null;
+  supplierCode?: string | null;
   inspiredBy?: string | null;
   inspiredBrand?: string | null;
   shortDescription?: string | null;
@@ -32,10 +32,10 @@ function wordHit(w: string, hay: string, tokens: string[]): boolean {
 }
 
 function score(p: FindableProduct, q: string): number {
-  const code = normText(p.choganCode ?? "");
+  const code = normText(p.supplierCode ?? "");
   const name = normText(p.name);
   const words = q.split(" ");
-  const hay = normText([p.name, p.choganCode, p.inspiredBy, p.inspiredBrand, p.categoryLabel, p.family, p.shortDescription].filter(Boolean).join(" "));
+  const hay = normText([p.name, p.supplierCode, p.inspiredBy, p.inspiredBrand, p.categoryLabel, p.family, p.shortDescription].filter(Boolean).join(" "));
   if (code && (code === q || codeKey(code) === codeKey(q))) return 100;
   const tokens = hay.split(/[^a-z0-9]+/).filter(Boolean);
   // « aquasoul » = « Aqua Soul » : on compare aussi sans les espaces.

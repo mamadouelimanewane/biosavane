@@ -204,7 +204,7 @@ export async function getKwingoConnection(opts: { forceRefresh?: boolean } = {})
           supabaseUrl: (parsed.supabaseUrl || envCfg.supabaseUrl).replace(/\/+$/, ""),
           email: parsed.email || null,
           companyId: parsed.companyId || envCfg.companyId || "c7c500e4-0a75-40ca-afd6-74acf07da6f9",
-          companyName: parsed.companyName || "Bio-savane Luxury",
+          companyName: parsed.companyName || "Bio-savane",
           embedUrl: (parsed.embedUrl || envCfg.embedUrl || "").replace(/\/+$/, ""),
           accessToken: token,
         };
@@ -352,7 +352,7 @@ export async function connectKwingoAccount(input: {
 
   // 2. Vérifie le token auprès de l'API KwingoChat et détecte automatiquement le company_id de Bio-savane Luxury
   let companyId = (input.companyId ?? "").trim() || null;
-  let companyName = "Bio-savane Luxury";
+  let companyName = "Bio-savane";
 
   const headers: Record<string, string> = {
     Authorization: `Bearer ${accessToken}`,
@@ -360,7 +360,7 @@ export async function connectKwingoAccount(input: {
   };
   if (companyId) headers["X-Company-Id"] = companyId;
 
-  // Si l'utilisateur est SuperAdmin sur KwingoChat, cherche d'abord l'entreprise "Bio-savane Luxury" dans /supervision/companies
+  // Si l'utilisateur est SuperAdmin sur KwingoChat, cherche d'abord l'entreprise "Bio-savane" dans /supervision/companies
   if (!companyId) {
     const supRes = await fetch(`${apiUrl}/supervision/companies`, {
       method: "GET",
@@ -372,10 +372,10 @@ export async function connectKwingoAccount(input: {
         data?: { id?: string; name?: string }[];
       } | null;
       const list = Array.isArray(supJson?.data) ? supJson.data : [];
-      const jamaalComp = list.find((c) => /biosavane/i.test(c.name ?? ""));
-      if (jamaalComp?.id) {
-        companyId = jamaalComp.id;
-        companyName = jamaalComp.name || "Bio-savane Luxury";
+      const biosavaneComp = list.find((c) => /biosavane/i.test(c.name ?? ""));
+      if (biosavaneComp?.id) {
+        companyId = biosavaneComp.id;
+        companyName = biosavaneComp.name || "Bio-savane";
         headers["X-Company-Id"] = companyId;
       }
     }
@@ -430,7 +430,7 @@ export async function connectKwingoAccount(input: {
     apiUrl,
     supabaseUrl,
     supabaseAnonKey,
-    email: resolvedEmail || "Bio-savane Luxury",
+    email: resolvedEmail || "Bio-savane",
     accessToken,
     refreshToken,
     expiresAt,

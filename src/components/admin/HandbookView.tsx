@@ -51,7 +51,7 @@ export function HandbookView({ rows, refSlug, origin }: HandbookViewProps) {
       if (r.salePrice != null) formats.set(r.slug, [...(formats.get(r.slug) ?? []), { label: r.format, price: r.salePrice }]);
       // Prix d'appel : le plus petit flacon, pas la recharge (lib/price-from).
       const price = startingPrice(null, formats.get(r.slug) ?? []);
-      out.set(r.slug, { slug: r.slug, name: r.name, price, choganCode: r.productCode, inspiredBy: r.inspiredBy, multiFormat: !!prev });
+      out.set(r.slug, { slug: r.slug, name: r.name, price, supplierCode: r.productCode, inspiredBy: r.inspiredBy, multiFormat: !!prev });
     }
     return [...out.values()].slice(0, MAX_SHARE);
   }, [rows, selectedKeys]);

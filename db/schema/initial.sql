@@ -15,7 +15,7 @@ CREATE TYPE public."CouponType" AS ENUM (
 
 CREATE TYPE public."DeliveryMode" AS ENUM (
     'RETRAIT_CONSULTANT',
-    'LIVRAISON_JAMAAL'
+    'LIVRAISON_DIRECTE'
 );
 
 CREATE TYPE public."GoodsCreditStatus" AS ENUM (
@@ -200,16 +200,6 @@ CREATE TABLE public."Challenge" (
     active boolean DEFAULT true NOT NULL,
     "awardedAt" timestamp(3) without time zone,
     "createdAt" timestamp(3) without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL
-);
-
-CREATE TABLE public."ChoganPriceChange" (
-    id text NOT NULL,
-    "productId" text NOT NULL,
-    name text NOT NULL,
-    "oldPublic" integer,
-    "newPublic" integer NOT NULL,
-    "detectedAt" timestamp(3) without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL,
-    seen boolean DEFAULT false NOT NULL
 );
 
 CREATE TABLE public."CommissionEntry" (
@@ -791,11 +781,10 @@ CREATE TABLE public."Product" (
     "lowStockThreshold" integer DEFAULT 5 NOT NULL,
     stock integer DEFAULT 0 NOT NULL,
     "publicPrice" integer,
-    "choganCode" text,
+    "supplierCode" text,
     "inspiredBy" text,
     "inspiredBrand" text,
     gallery text[] DEFAULT '{}'::text[] NOT NULL,
-    "choganCheckedAt" timestamp(3) without time zone,
     "shortDescriptionIt" text,
     "longDescriptionIt" text[] DEFAULT ARRAY[]::text[] NOT NULL
 );
@@ -1090,9 +1079,6 @@ ALTER TABLE ONLY public."Category"
 ALTER TABLE ONLY public."Challenge"
     ADD CONSTRAINT "Challenge_pkey" PRIMARY KEY (id);
 
-ALTER TABLE ONLY public."ChoganPriceChange"
-    ADD CONSTRAINT "ChoganPriceChange_pkey" PRIMARY KEY (id);
-
 ALTER TABLE ONLY public."CommissionEntry"
     ADD CONSTRAINT "CommissionEntry_pkey" PRIMARY KEY (id);
 
@@ -1309,8 +1295,6 @@ CREATE UNIQUE INDEX "Category_slug_key" ON public."Category" USING btree (slug);
 
 CREATE INDEX "Challenge_active_endsAt_idx" ON public."Challenge" USING btree (active, "endsAt");
 
-CREATE INDEX "ChoganPriceChange_detectedAt_idx" ON public."ChoganPriceChange" USING btree ("detectedAt");
-
 CREATE INDEX "CommissionEntry_consultantId_status_idx" ON public."CommissionEntry" USING btree ("consultantId", status);
 
 CREATE UNIQUE INDEX "CommissionEntry_orderId_consultantId_level_key" ON public."CommissionEntry" USING btree ("orderId", "consultantId", level);
@@ -1425,7 +1409,7 @@ CREATE UNIQUE INDEX "ProductVariant_productId_volumeLabel_key" ON public."Produc
 
 CREATE INDEX "Product_category_idx" ON public."Product" USING btree (category);
 
-CREATE INDEX "Product_choganCode_idx" ON public."Product" USING btree ("choganCode");
+CREATE INDEX "Product_supplierCode_idx" ON public."Product" USING btree ("supplierCode");
 
 CREATE UNIQUE INDEX "Product_slug_key" ON public."Product" USING btree (slug);
 

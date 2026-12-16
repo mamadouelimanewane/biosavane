@@ -62,7 +62,7 @@ body {
 }
 
 /* Site en arabe (/ar) : polices qui ont les lettres arabes (Playfair et Poppins ne les ont pas). Les chiffres et les noms
-   latins (Bio-savane, Chogan, Sauvage…) gardent leur police grâce à l'ordre de la liste. */
+   latins (Bio-savane, Dakar…) gardent leur police grâce à l'ordre de la liste. */
 html[lang="ar"] body {
   font-family: var(--font-poppins), "Noto Sans Arabic", "Segoe UI", "SF Arabic", "Geeza Pro", Tahoma, Arial, sans-serif;
   line-height: 1.7;

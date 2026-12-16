@@ -107,7 +107,7 @@ export function arrivalMessage(o: {
   const text =
     `Bonjour ${o.customerName}, bonne nouvelle : votre ${o.product} réservé chez Bio-savane est arrivé ! ` +
     `Reste à régler : ${price(balance)}. Payez en ligne ici : ${baseUrl.replace(/\/$/, "")}/commande/${o.id}` +
-    (o.deliveryMode === "LIVRAISON_JAMAAL" ? " ou à la livraison." : ", ou au retrait.") +
+    (o.deliveryMode === "LIVRAISON_DIRECTE" ? " ou à la livraison." : ", ou au retrait.") +
     " Merci de votre confiance.";
   const digits = (o.customerPhone ?? "").replace(/\D/g, "").replace(/^00/, "");
   const phone = digits.length === 9 ? `221${digits}` : digits;

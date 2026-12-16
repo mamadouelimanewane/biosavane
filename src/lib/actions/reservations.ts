@@ -78,7 +78,7 @@ export async function reservationArrivedAction(orderId: string): Promise<Reserva
           stockState: "RESERVE",
           // Statut selon le paiement : acompte seul → « En attente », soldée → « Confirmée ».
           status: statusForPayment(paymentStage(order)),
-          ...(order.deliveryMode === "LIVRAISON_JAMAAL" ? { deliveryStatus: "A_PREPARER" } : {}),
+          ...(order.deliveryMode === "LIVRAISON_DIRECTE" ? { deliveryStatus: "A_PREPARER" } : {}),
         },
       });
       if (!claim.count) throw new StockError("réservation déjà traitée");
@@ -90,7 +90,7 @@ export async function reservationArrivedAction(orderId: string): Promise<Reserva
       }
       const now = statusForPayment(paymentStage(order));
       if (now !== order.status) await tx.orderStatusHistory.create({ data: { orderId, status: now } });
-      if (order.deliveryMode === "LIVRAISON_JAMAAL") await tx.deliveryEvent.create({ data: { orderId, status: "A_PREPARER", note: "Réservation : produit arrivé" } });
+      if (order.deliveryMode === "LIVRAISON_DIRECTE") await tx.deliveryEvent.create({ data: { orderId, status: "A_PREPARER", note: "Réservation : produit arrivé" } });
     });
   } catch (e) {
     const msg = e instanceof StockError ? e.message : "Opération impossible.";

@@ -88,7 +88,7 @@ export default async function OrderInvoicePage({
           <div className="text-right">
             <p className="font-semibold uppercase tracking-wider text-navy/65">Mode de livraison :</p>
             <p className="mt-1 font-medium text-navy">
-              {order.deliveryMode === "LIVRAISON_JAMAAL"
+              {order.deliveryMode === "LIVRAISON_DIRECTE"
                 ? "Livraison directe Bio-savane"
                 : "Retrait / Remise Consultant"}
             </p>

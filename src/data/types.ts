@@ -49,7 +49,7 @@ export interface Product {
   id: string;
   number?: number;
   /** Code produit Bio-savane (ex. 001M, 060, BSF016). */
-  choganCode?: string;
+  supplierCode?: string;
   /** Parfum de grande marque dont s'inspire la fragrance, et sa marque. */
   inspiredBy?: string;
   inspiredBrand?: string;

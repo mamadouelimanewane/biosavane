@@ -114,7 +114,7 @@ export async function backofficeSearch(viewer: Viewer, query: string, opts: { fu
     corrected: catalog?.corrected ?? null,
     total: catalog?.total ?? 0,
     products: hits.map(({ doc }) => ({
-      id: doc.id, slug: doc.slug, name: doc.name, code: doc.choganCode, number: doc.number, inspiredBy: doc.inspiredBy, inspiredBrand: doc.inspiredBrand,
+      id: doc.id, slug: doc.slug, name: doc.name, code: doc.supplierCode, number: doc.number, inspiredBy: doc.inspiredBy, inspiredBrand: doc.inspiredBrand,
       category: doc.categoryLabel, categorySlug: doc.category, price: doc.price, photo: doc.photo, colorFrom: doc.colorFrom, colorTo: doc.colorTo,
       stock: stockOf.get(doc.id) ?? null, href: productHref(doc.slug, doc.id),
     })),

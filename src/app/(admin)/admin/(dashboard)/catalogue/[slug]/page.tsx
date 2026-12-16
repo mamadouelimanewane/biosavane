@@ -17,7 +17,7 @@ export default async function CatalogueProductPage({ params }: { params: Promise
   const { slug } = await params;
   const product = await prisma.product.findUnique({
     where: { slug },
-    select: { slug: true, name: true, photo: true, gallery: true, choganCode: true, inspiredBy: true, inspiredBrand: true, category: true, family: true, topNotes: true, heartNotes: true, baseNotes: true, shortDescription: true, longDescription: true, regularPrice: true, volumes: true },
+    select: { slug: true, name: true, photo: true, gallery: true, supplierCode: true, inspiredBy: true, inspiredBrand: true, category: true, family: true, topNotes: true, heartNotes: true, baseNotes: true, shortDescription: true, longDescription: true, regularPrice: true, volumes: true },
   });
   if (!product) notFound();
   const me = await getReseller();
@@ -63,7 +63,7 @@ export default async function CatalogueProductPage({ params }: { params: Promise
             </div>
           )}
           <div className="rounded-2xl border border-line bg-white p-5">
-            <p className="text-xs font-semibold uppercase tracking-wider text-navy/60">{[category?.label ?? product.category, product.choganCode && `Code ${product.choganCode}`].filter(Boolean).join(" · ")}</p>
+            <p className="text-xs font-semibold uppercase tracking-wider text-navy/60">{[category?.label ?? product.category, product.supplierCode && `Code ${product.supplierCode}`].filter(Boolean).join(" · ")}</p>
             <h1 className="mt-1 font-serif-display text-2xl font-semibold text-navy">{product.name}</h1>
             {product.inspiredBy && <p className="mt-1 text-sm text-rose-dark">Inspiré de {product.inspiredBy}{product.inspiredBrand ? ` (${product.inspiredBrand})` : ""}</p>}
             {price != null && (
@@ -113,7 +113,7 @@ export default async function CatalogueProductPage({ params }: { params: Promise
             <Link href={`/admin/mon-marketing?produits=${product.slug}#partager`} className="rounded-full border border-line px-3.5 py-1.5 text-sm font-semibold text-navy hover:bg-cream">+ Ajouter d&apos;autres produits</Link>
           </div>
           <div className="mt-5">
-            <ShareStudio items={[{ slug: product.slug, name: product.name, price, choganCode: product.choganCode, inspiredBy: product.inspiredBy }]} origin={links.origin} refSlug={me?.slug ?? null} />
+            <ShareStudio items={[{ slug: product.slug, name: product.name, price, supplierCode: product.supplierCode, inspiredBy: product.inspiredBy }]} origin={links.origin} refSlug={me?.slug ?? null} />
           </div>
         </section>
       </div>

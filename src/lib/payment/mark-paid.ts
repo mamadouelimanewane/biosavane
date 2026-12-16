@@ -167,14 +167,14 @@ export async function markDepositPaid(orderId: string, externalRef: string | nul
 
 /** Commande d'un revendeur payée en ligne par son client : livraison à préparer, notification au revendeur. */
 async function afterPayLinkPaid(order: { id: string; consultantId: string | null; deliveryMode: string; deliveryStatus: string | null; isReservation: boolean; customerName: string; total: number; installmentCount: number }) {
-  if (order.deliveryMode === "LIVRAISON_JAMAAL" && !order.deliveryStatus && !order.isReservation) {
+  if (order.deliveryMode === "LIVRAISON_DIRECTE" && !order.deliveryStatus && !order.isReservation) {
     await prisma.order.update({
       where: { id: order.id },
       data: { deliveryStatus: "A_PREPARER", deliveryEvents: { create: { status: "A_PREPARER", note: "Paiement en ligne reçu : livraison à préparer" } } },
     });
     safeRevalidate("/admin/livraisons");
   }
-  if (order.deliveryMode === "LIVRAISON_JAMAAL" && !order.isReservation) {
+  if (order.deliveryMode === "LIVRAISON_DIRECTE" && !order.isReservation) {
     // Payée : la livraison peut partir (attribution automatique si elle est activée).
     scheduleAutoAssign(order.id);
   }

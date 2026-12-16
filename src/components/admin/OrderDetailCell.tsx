@@ -7,7 +7,7 @@ export interface OrderItemDetail {
   price: number;
   quantity: number;
   product?: {
-    choganCode?: string | null;
+    supplierCode?: string | null;
     name?: string | null;
     inspiredBy?: string | null;
     inspiredBrand?: string | null;
@@ -30,7 +30,7 @@ export function OrderDetailCell({ items }: { items: OrderItemDetail[] }) {
   return (
     <div className="flex flex-col gap-1.5 py-1 min-w-[240px] max-w-sm">
       {items.map((it, idx) => {
-        const code = it.product?.choganCode;
+        const code = it.product?.supplierCode;
         const inspired = it.product?.inspiredBy;
         const brand = it.product?.inspiredBrand;
         return (

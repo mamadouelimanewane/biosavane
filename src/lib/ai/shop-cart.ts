@@ -150,7 +150,7 @@ export async function resolveProductRef(ref: string): Promise<string | null> {
   const byId = await prisma.product.findUnique({ where: { id: r }, select: { id: true } });
   if (byId) return byId.id;
   const other = await prisma.product.findFirst({
-    where: { OR: [{ slug: r }, { choganCode: { equals: r, mode: "insensitive" } }, { name: { equals: r, mode: "insensitive" } }] },
+    where: { OR: [{ slug: r }, { supplierCode: { equals: r, mode: "insensitive" } }, { name: { equals: r, mode: "insensitive" } }] },
     select: { id: true },
   });
   return other?.id ?? null;

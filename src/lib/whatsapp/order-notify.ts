@@ -55,12 +55,12 @@ export function orderMessage(
     case "CONFIRMEE":
       return { text: `Bonne nouvelle ${first} : votre commande n° ${ref(o.id)} est confirmée et en préparation.`, cta: track };
     case "EXPEDIEE":
-      return { text: `Votre commande Bio-savane n° ${ref(o.id)} est expédiée ${o.deliveryMode === "LIVRAISON_JAMAAL" ? "et arrive bientôt" : "chez votre revendeur, qui vous la remettra"}.`, cta: track };
+      return { text: `Votre commande Bio-savane n° ${ref(o.id)} est expédiée ${o.deliveryMode === "LIVRAISON_DIRECTE" ? "et arrive bientôt" : "chez votre revendeur, qui vous la remettra"}.`, cta: track };
     case "ANNULEE":
       return { text: `Votre commande Bio-savane n° ${ref(o.id)} a été annulée. Si c'est une erreur ou pour en repasser une, répondez simplement à ce message.` };
     case "LIVREE":
       // Les livraisons Bio-savane ont déjà leur message de fin (moteur de livraison).
-      if (o.deliveryMode === "LIVRAISON_JAMAAL") return null;
+      if (o.deliveryMode === "LIVRAISON_DIRECTE") return null;
       return { text: `Votre commande Bio-savane n° ${ref(o.id)} vous a été remise. Merci ${first}, et à très vite !` };
   }
 }
@@ -85,7 +85,7 @@ export function orderMessageVars(
     case "CONFIRMEE":
       return { key: "suivi_confirmee", vars: base };
     case "EXPEDIEE":
-      return { key: "suivi_expediee", vars: { ...base, livraison: o.deliveryMode === "LIVRAISON_JAMAAL" ? "et arrive bientôt" : "chez votre revendeur, qui vous la remettra" } };
+      return { key: "suivi_expediee", vars: { ...base, livraison: o.deliveryMode === "LIVRAISON_DIRECTE" ? "et arrive bientôt" : "chez votre revendeur, qui vous la remettra" } };
     case "ANNULEE":
       return { key: "suivi_annulee", vars: base };
     case "LIVREE":

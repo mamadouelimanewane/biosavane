@@ -1,6 +1,6 @@
 /**
  * Interrupteurs des automatisations (table Setting) : assistant de commande WhatsApp, relances,
- * demandes d'avis, résumé du soir, veille des prix fournisseur. Tout est activé par défaut.
+ * demandes d'avis, résumé du soir, kit du matin. Tout est activé par défaut.
  */
 import { prisma } from "./prisma";
 
@@ -11,7 +11,6 @@ export const AUTOMATIONS = {
   cart: { key: "auto_panier", label: "Relance des paniers abandonnés", help: "Un rappel, quelques heures après un panier commencé sans commande." },
   reviews: { key: "auto_avis", label: "Demande d'avis après livraison", help: "Lien pour noter le produit et ajouter une photo, 2 jours après la livraison." },
   summary: { key: "auto_resume_soir", label: "Résumé du soir sur WhatsApp (équipe)", help: "Ventes, encaissements, ruptures, livraisons, revendeurs inactifs." },
-  choganWatch: { key: "auto_veille_chogan", label: "Mise à jour automatique du catalogue fournisseur", help: "Chaque jour : nouveaux prix fournisseur appliqués (prix de vente recalculé) et nouveaux produits importés. Récapitulatif à l'équipe sur WhatsApp." },
   orderTracking: { key: "auto_suivi_commande", label: "Suivi de commande sur WhatsApp (clients)", help: "Commande reçue avec bouton « Payer », paiement reçu, confirmée, expédiée, annulée, remise." },
   staffWhatsApp: { key: "auto_whatsapp_equipe", label: "Assistant WhatsApp des revendeurs, de l'équipe et des livreurs", help: "Un revendeur, un admin ou un livreur qui écrit au numéro Bio-savane est reconnu et servi par son assistant." },
   alerts: { key: "auto_alertes_whatsapp", label: "Alertes WhatsApp (revendeurs et équipe)", help: "Commission créditée, retrait versé, nouveau filleul, défi presque atteint ; avis négatif, retour, paiement échoué." },

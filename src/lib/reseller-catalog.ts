@@ -15,7 +15,7 @@ export type ResellerProduct = {
   name: string;
   photo: string | null;
   price: number | null;
-  choganCode: string | null;
+  supplierCode: string | null;
   inspiredBy: string | null;
   inspiredBrand: string | null;
   category: string;
@@ -33,7 +33,7 @@ export { startingPrice };
 export async function resellerCatalog(): Promise<ResellerProduct[]> {
   const [rows, categories] = await Promise.all([
     prisma.product.findMany({
-      select: { id: true, slug: true, name: true, photo: true, regularPrice: true, volumes: true, choganCode: true, inspiredBy: true, inspiredBrand: true, category: true, family: true, shortDescription: true },
+      select: { id: true, slug: true, name: true, photo: true, regularPrice: true, volumes: true, supplierCode: true, inspiredBy: true, inspiredBrand: true, category: true, family: true, shortDescription: true },
       orderBy: { name: "asc" },
     }),
     getCategories(),
@@ -45,7 +45,7 @@ export async function resellerCatalog(): Promise<ResellerProduct[]> {
     name: r.name,
     photo: r.photo,
     price: startingPrice(r.regularPrice, r.volumes),
-    choganCode: r.choganCode,
+    supplierCode: r.supplierCode,
     inspiredBy: r.inspiredBy,
     inspiredBrand: r.inspiredBrand,
     category: r.category,

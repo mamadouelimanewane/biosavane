@@ -55,7 +55,7 @@ export async function getStockRows(): Promise<StockRow[]> {
     prisma.product.findMany({
       orderBy: { name: "asc" },
       select: {
-        id: true, name: true, slug: true, category: true, choganCode: true, inspiredBy: true, inspiredBrand: true, stock: true, lowStockThreshold: true,
+        id: true, name: true, slug: true, category: true, supplierCode: true, inspiredBy: true, inspiredBrand: true, stock: true, lowStockThreshold: true,
         regularPrice: true, publicPrice: true, volumes: true,
         variants: { select: { id: true, volumeLabel: true, code: true, stock: true, lowStockThreshold: true }, orderBy: { id: "asc" } },
       },
@@ -76,7 +76,7 @@ export async function getStockRows(): Promise<StockRow[]> {
   for (const p of products) {
     const volumes = (Array.isArray(p.volumes) ? p.volumes : []) as Volume[];
     const base = {
-      productId: p.id, name: p.name, productCode: p.choganCode, inspiredBy: p.inspiredBy, inspiredBrand: p.inspiredBrand, slug: p.slug, category: p.category, categoryLabel: labels.get(p.category) ?? p.category };
+      productId: p.id, name: p.name, productCode: p.supplierCode, inspiredBy: p.inspiredBy, inspiredBrand: p.inspiredBrand, slug: p.slug, category: p.category, categoryLabel: labels.get(p.category) ?? p.category };
     const push = (variantId: string | null, format: string, code: string | null, stock: number, threshold: number, salePrice: number | null, unitCost: number | null) => {
       const sold30 = soldBy.get(`${p.id}:${variantId ?? ""}`) ?? 0;
       rows.push({
@@ -98,10 +98,10 @@ export async function getStockRows(): Promise<StockRow[]> {
     if (p.variants.length) {
       for (const v of p.variants) {
         const vol = volumes.find((x) => x.label === v.volumeLabel);
-        push(v.id, v.volumeLabel, v.code ?? vol?.code ?? null, v.stock, v.lowStockThreshold, vol?.price ?? null, cost(vol?.publicPrice ?? (v.code === p.choganCode ? p.publicPrice : null)));
+        push(v.id, v.volumeLabel, v.code ?? vol?.code ?? null, v.stock, v.lowStockThreshold, vol?.price ?? null, cost(vol?.publicPrice ?? (v.code === p.supplierCode ? p.publicPrice : null)));
       }
     } else {
-      push(null, "Format unique", p.choganCode, p.stock, p.lowStockThreshold, p.regularPrice, cost(p.publicPrice));
+      push(null, "Format unique", p.supplierCode, p.stock, p.lowStockThreshold, p.regularPrice, cost(p.publicPrice));
     }
   }
   return rows;
@@ -130,12 +130,12 @@ export async function findByCode(raw: string) {
   const variants = await prisma.productVariant.findMany({ where: { code: { equals: code, mode: "insensitive" } }, select: { id: true, productId: true, volumeLabel: true, product: { select: { name: true } } } });
   if (variants.length === 1) return { productId: variants[0].productId, variantId: variants[0].id, label: variants[0].volumeLabel, name: variants[0].product.name };
   const products = await prisma.product.findMany({
-    where: { OR: [{ choganCode: { equals: code, mode: "insensitive" } }, ...(/^\d+$/.test(code) ? [{ number: Number(code) }] : [])] },
-    select: { id: true, name: true, choganCode: true, variants: { select: { id: true, volumeLabel: true, code: true }, orderBy: { id: "asc" } } },
+    where: { OR: [{ supplierCode: { equals: code, mode: "insensitive" } }, ...(/^\d+$/.test(code) ? [{ number: Number(code) }] : [])] },
+    select: { id: true, name: true, supplierCode: true, variants: { select: { id: true, volumeLabel: true, code: true }, orderBy: { id: "asc" } } },
   });
   if (products.length !== 1) return null;
   const p = products[0];
   if (!p.variants.length) return { productId: p.id, variantId: null, label: "Format unique", name: p.name };
-  const main = p.variants.find((v) => v.code && v.code === p.choganCode) ?? p.variants[0];
+  const main = p.variants.find((v) => v.code && v.code === p.supplierCode) ?? p.variants[0];
   return { productId: p.id, variantId: main.id, label: main.volumeLabel, name: p.name };
 }

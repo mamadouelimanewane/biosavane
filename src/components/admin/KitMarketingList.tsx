@@ -8,7 +8,7 @@ import { priceLabel } from "@/lib/share-text";
 import { ShareStudio } from "./ShareStudio";
 import { useCatalogSearch } from "./useCatalogSearch";
 
-export type KitProduct = { id: string; slug: string; name: string; shortDescription: string | null; photo: string | null; price: number | null; choganCode?: string | null; inspiredBy?: string | null; inspiredBrand?: string | null; categoryLabel?: string | null; family?: string | null; multiFormat?: boolean };
+export type KitProduct = { id: string; slug: string; name: string; shortDescription: string | null; photo: string | null; price: number | null; supplierCode?: string | null; inspiredBy?: string | null; inspiredBrand?: string | null; categoryLabel?: string | null; family?: string | null; multiFormat?: boolean };
 
 const MAX = 10;
 
@@ -58,7 +58,7 @@ export function KitMarketingList({ products, origin, refSlug }: { products: KitP
               </button>
               <div className="p-4">
                 <h2 className="font-semibold text-navy">{p.name}</h2>
-                <p className="text-xs text-navy/60">{[p.choganCode, p.inspiredBy ? `inspiré de ${p.inspiredBy}` : null].filter(Boolean).join(" · ")}</p>
+                <p className="text-xs text-navy/60">{[p.supplierCode, p.inspiredBy ? `inspiré de ${p.inspiredBy}` : null].filter(Boolean).join(" · ")}</p>
                 {p.price ? <p className="mt-1 text-sm font-semibold text-navy">{priceLabel(p.price, p.multiFormat).replace(/^à/, "À")}</p> : null}
                 <div className="mt-3 flex flex-col gap-2">
                   <button type="button" onClick={() => shareOne(p.slug)} className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#25D366] px-3 py-2.5 text-xs font-semibold text-white hover:opacity-90">

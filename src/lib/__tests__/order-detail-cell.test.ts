@@ -9,14 +9,14 @@ test("OrderDetailCell – article complet avec infos produit", () => {
     price: 14800,
     quantity: 2,
     product: {
-      choganCode: "024",
+      supplierCode: "024",
       name: "Extrait de Parfum N°024",
       inspiredBy: "Black Opium",
       inspiredBrand: "Yves Saint Laurent",
     },
   };
 
-  assert.equal(item.product?.choganCode, "024");
+  assert.equal(item.product?.supplierCode, "024");
   assert.equal(item.productName, "Extrait de Parfum N°024");
   assert.equal(item.product?.inspiredBy, "Black Opium");
   assert.equal(item.product?.inspiredBrand, "Yves Saint Laurent");

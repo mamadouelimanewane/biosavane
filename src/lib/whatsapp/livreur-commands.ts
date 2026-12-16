@@ -36,7 +36,7 @@ export const LIVREUR_HELP =
 export async function runLivreurCommand(livreurId: string, text: string, location: { lat: number; lng: number } | null): Promise<string> {
   const cmd = parseLivreurCommand(text);
   const active = await prisma.order.findMany({
-    where: { livreurId, deliveryMode: "LIVRAISON_JAMAAL", status: { not: "ANNULEE" }, deliveryStatus: { in: ["ASSIGNEE", "RECUPEREE", "EN_ROUTE"] } },
+    where: { livreurId, deliveryMode: "LIVRAISON_DIRECTE", status: { not: "ANNULEE" }, deliveryStatus: { in: ["ASSIGNEE", "RECUPEREE", "EN_ROUTE"] } },
     orderBy: { createdAt: "asc" },
     select: { id: true, customerName: true, deliveryContactName: true, deliveryContactPhone: true, customerPhone: true, address: true, deliveryPlace: true, deliveryLat: true, deliveryLng: true, deliveryStatus: true, deliveryCode: true, total: true, paymentStatus: true },
   });

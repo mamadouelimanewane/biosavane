@@ -17,7 +17,7 @@ before(async () => {
   m = { prisma: (await import("../prisma")).prisma, track: await import("../livreur-tracking"), engine: await import("../delivery-engine"), tour: await import("../tour/tour") };
   await m.prisma.livreur.create({ data: { id: `${T}-l`, name: "Livreur GPS", phone: "221770000999" } });
   for (const [id, st, lat] of [["a", "EN_ROUTE", DEST.lat], ["b", "RECUPEREE", DEST.lat + 0.02]] as const)
-    await m.prisma.order.create({ data: { id: `${T}-${id}`, customerName: `Client ${id}`, total: 1000, deliveryMode: "LIVRAISON_JAMAAL", deliveryStatus: st, livreurId: `${T}-l`, deliveryLat: lat, deliveryLng: DEST.lng, deliveryCode: "1234" } });
+    await m.prisma.order.create({ data: { id: `${T}-${id}`, customerName: `Client ${id}`, total: 1000, deliveryMode: "LIVRAISON_DIRECTE", deliveryStatus: st, livreurId: `${T}-l`, deliveryLat: lat, deliveryLng: DEST.lng, deliveryCode: "1234" } });
 });
 after(async () => {
   if (!enabled) return;
@@ -57,7 +57,7 @@ test("trace GPS, alerte d'arrivée unique, preuve de remise et tournée", { skip
 test("paiement à la livraison : commande payée, espèces au débit, part du livreur créditée", { skip: !enabled }, async () => {
   const L = `${T}-l`;
   const id = `${T}-cod`;
-  await m.prisma.order.create({ data: { id, customerName: "Client COD", total: 20000, paymentMethod: "A_LA_LIVRAISON", deliveryMode: "LIVRAISON_JAMAAL", deliveryStatus: "EN_ROUTE", livreurId: L, livreurShare: 1400, deliveryLat: DEST.lat, deliveryLng: DEST.lng, deliveryCode: "5678", status: "EXPEDIEE" } });
+  await m.prisma.order.create({ data: { id, customerName: "Client COD", total: 20000, paymentMethod: "A_LA_LIVRAISON", deliveryMode: "LIVRAISON_DIRECTE", deliveryStatus: "EN_ROUTE", livreurId: L, livreurShare: 1400, deliveryLat: DEST.lat, deliveryLng: DEST.lng, deliveryCode: "5678", status: "EXPEDIEE" } });
   await m.engine.advanceDelivery(id, "LIVREE", { kind: "livreur", livreurId: L }, { ...near(20), code: "5678" });
   const o = await m.prisma.order.findUniqueOrThrow({ where: { id } });
   assert.equal(o.paymentStatus, "PAYE");

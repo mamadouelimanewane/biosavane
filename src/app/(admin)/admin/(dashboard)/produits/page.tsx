@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ChoganSyncStatus } from "@/components/admin/ChoganSyncStatus";
 import { Suspense } from "react";
 import { prisma } from "@/lib/prisma";
 import { formatPrice } from "@/lib/currency";
@@ -33,7 +32,7 @@ export default async function AdminProductsPage({
       ...(ranking ? { id: { in: ranking.ids } } : {}),
       ...(cat ? { category: cat } : {}),
     },
-    select: { id: true, name: true, category: true, choganCode: true, number: true, inspiredBy: true, inspiredBrand: true, regularPrice: true, stock: true, lowStockThreshold: true, createdAt: true },
+    select: { id: true, name: true, category: true, supplierCode: true, number: true, inspiredBy: true, inspiredBrand: true, regularPrice: true, stock: true, lowStockThreshold: true, createdAt: true },
     orderBy: { createdAt: "desc" },
   });
   if (ranking) {
@@ -67,24 +66,6 @@ export default async function AdminProductsPage({
           Produits ({filtered.length.toLocaleString("fr-FR")})
         </h1>
         <div className="flex flex-wrap gap-2">
-          <Link
-            href="/admin/produits/chogan"
-            className="rounded-full bg-navy px-4 py-2 text-sm font-semibold text-white hover:bg-navy-light"
-          >
-            Importer depuis Bio-savane
-          </Link>
-          <Link
-            href="/admin/produits/listino"
-            className="rounded-full border border-line px-4 py-2 text-sm font-semibold text-navy hover:bg-cream"
-          >
-            Listino Bio-savane
-          </Link>
-          <Link
-            href="/admin/produits/import"
-            className="rounded-full border border-line px-4 py-2 text-sm font-semibold text-navy hover:bg-cream"
-          >
-            Importer Excel
-          </Link>
           <a
             href="/api/export/produits"
             className="rounded-full border border-line px-4 py-2 text-sm font-semibold text-navy hover:bg-cream"
@@ -105,8 +86,6 @@ export default async function AdminProductsPage({
           </Link>
         </div>
       </div>
-
-      <div className="mt-4"><ChoganSyncStatus /></div>
 
       <form className="mt-4 flex flex-wrap items-center gap-3" action="/admin/produits">
         <Suspense>
@@ -173,7 +152,7 @@ export default async function AdminProductsPage({
               const st = stockOf.get(p.id) ?? { total: p.stock, formats: 1, rupture: 0, bas: 0, status: p.stock <= 0 ? "rupture" : p.stock <= p.lowStockThreshold ? "bas" : "ok" };
               return (
                 <tr key={p.id} className="border-t border-line">
-                  <td className="whitespace-nowrap px-4 py-3 text-navy/85"><span className="font-semibold text-navy">{p.choganCode ?? "—"}</span>{p.number ? <span className="block text-xs text-navy/65">Fiche {p.number}</span> : null}</td>
+                  <td className="whitespace-nowrap px-4 py-3 text-navy/85"><span className="font-semibold text-navy">{p.supplierCode ?? "—"}</span>{p.number ? <span className="block text-xs text-navy/65">Fiche {p.number}</span> : null}</td>
                   <td className="px-4 py-3 font-medium text-navy">
                     {p.name}
                     {(p.inspiredBy || p.inspiredBrand) && (
@@ -188,7 +167,7 @@ export default async function AdminProductsPage({
                   </td>
                   <td className="whitespace-nowrap px-4 py-3">
                     <Link
-                      href={`/admin/stocks?q=${encodeURIComponent(p.choganCode ?? p.name)}`}
+                      href={`/admin/stocks?q=${encodeURIComponent(p.supplierCode ?? p.name)}`}
                       title="Voir le détail par format"
                       className={`rounded-full px-2.5 py-1 text-xs font-semibold ${
                         st.status === "rupture" ? "bg-red-100 text-red-700" : st.status === "bas" ? "bg-amber-100 text-amber-800" : "bg-emerald-100 text-emerald-700"

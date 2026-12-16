@@ -53,7 +53,7 @@ test("Suivi de commande : bouton Payer à la création (sauf commande prise sur 
   assert.deepEqual(created!.cta, { label: "Payer ma commande", url: "https://j.sn/commande/cmabcdef2rq1yxqf" });
   assert.equal(orderMessage("CREEE", { ...o, channel: "WHATSAPP" }, "https://j.sn"), null);
   assert.equal(orderMessage("CREEE", { ...o, paymentStatus: "PAYE" }, "https://j.sn")!.cta!.label, "Suivre ma commande");
-  assert.equal(orderMessage("LIVREE", { ...o, deliveryMode: "LIVRAISON_JAMAAL" }, "https://j.sn"), null);
+  assert.equal(orderMessage("LIVREE", { ...o, deliveryMode: "LIVRAISON_DIRECTE" }, "https://j.sn"), null);
   assert.ok(orderMessage("LIVREE", o, "https://j.sn"));
   assert.equal(orderMessage("ANNULEE", o, "https://j.sn")!.cta, undefined);
 });

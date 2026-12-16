@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const [product, t] = await Promise.all([loadProduct(slug), getT()]);
   if (!product) return { title: t("Produit introuvable"), robots: { index: false } };
-  const description = (product.inspiredBy ? `${t("Inspiré de")} ${product.inspiredBy}${product.inspiredBrand ? ` (${product.inspiredBrand})` : ""}. ` : "") + product.shortDescription.slice(0, 160);
+  const description = product.shortDescription.slice(0, 160);
   const priceText = product.regularPrice ? ` — ${product.regularPrice.toLocaleString("fr-FR")} FCFA` : "";
   const image = product.photo ?? "/logo/biosavane-logo.png";
   return {
@@ -52,35 +52,26 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   // Identifiant identique au flux Meta `/api/meta/catalog` pour rapprocher fiche et article catalogue.
   const [category, reservation] = await Promise.all([getCategory(product.category), getReservationSettings()]);
   const related = (await getProductsByCategory(product.category)).filter((item) => item.id !== product.id).slice(0, 4);
-  // Bio-savane : aucun rayon parfum (textes neutres partout).
-  const isPerfume = false;
 
   return <main className="mx-auto max-w-[1440px] px-5 pb-20 pt-6 sm:px-8 lg:px-12">
     <MetaPixelEvent event="ViewContent" productId={product.id} value={startingPrice(product.regularPrice, product.volumes) ?? undefined} />
-    <nav aria-label={t("Fil d’Ariane")} className="mb-7 flex items-center gap-2 text-[10px] uppercase tracking-[0.1em] text-navy/45"><Link href="/" className="transition hover:text-navy">{t("Accueil")}</Link><span>/</span><Link href={`/collections/${product.category}`} className="transition hover:text-navy">{category?.label || t("Parfums")}</Link><span>/</span><span className="max-w-48 truncate text-navy/75">{product.name}</span></nav>
+    <nav aria-label={t("Fil d’Ariane")} className="mb-7 flex items-center gap-2 text-[10px] uppercase tracking-[0.1em] text-navy/45"><Link href="/" className="transition hover:text-navy">{t("Accueil")}</Link><span>/</span><Link href={`/collections/${product.category}`} className="transition hover:text-navy">{category?.label || t("Produits")}</Link><span>/</span><span className="max-w-48 truncate text-navy/75">{product.name}</span></nav>
 
     <div className="grid gap-9 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 xl:gap-24">
       <div className="relative min-w-0 self-start bg-[#f1eee2] lg:sticky lg:top-28">
         {product.photo && product.gallery?.length ? <ProductGallery photos={[product.photo, ...product.gallery]} alt={product.name}/> : <div className="relative aspect-[4/4.5] w-full overflow-hidden"><ProductVisual product={product} fit="contain" className="h-full w-full p-5 sm:p-10 lg:p-14" sizes="(max-width: 1024px) 100vw, 54vw"/></div>}
-        <div className="absolute bottom-4 left-4 bg-[#fdfcf7]/90 px-3 py-2 text-[8px] uppercase tracking-[0.17em] text-navy/70 backdrop-blur sm:bottom-6 sm:left-6">{t("Bio-savane ·")} {isPerfume ? t("Extrait de parfum") : category?.label || t("Collection")}</div>
+        <div className="absolute bottom-4 left-4 bg-[#fdfcf7]/90 px-3 py-2 text-[8px] uppercase tracking-[0.17em] text-navy/70 backdrop-blur sm:bottom-6 sm:left-6">{t("Bio-savane ·")} {category?.label || t("Collection")}</div>
       </div>
 
       <div className="lg:py-6 xl:py-10">
         <div className="max-w-xl">
           <p className="luxury-eyebrow">{product.family || t("La collection Bio-savane")}</p>
           <h1 className="mt-3 font-serif-display text-3xl font-medium leading-tight tracking-[-0.02em] text-[#1b2e14] sm:text-4xl xl:text-5xl">{product.name}</h1>
-          {product.choganCode || product.number ? (
+          {product.supplierCode || product.number ? (
             <p className="mt-2 text-sm text-navy/65">
-              {product.choganCode ? <>{t("Code Bio-savane")} <span className="font-semibold text-navy">{product.choganCode}</span></> : null}
-              {product.choganCode && product.number ? " · " : null}
-              {product.number ? <>{t("N° de fiche")} {product.number}</> : null}
-            </p>
-          ) : null}
-          {product.inspiredBy ? (
-            <p className="mt-4 inline-flex flex-wrap items-baseline gap-x-1.5 rounded-full bg-[#f1eee2] px-4 py-2 text-sm text-[#1b2e14]">
-              <span className="text-navy/70">{t("Inspiré de")}</span>
-              <span className="font-semibold">{product.inspiredBy}</span>
-              {product.inspiredBrand ? <span className="text-navy/70">· {product.inspiredBrand}</span> : null}
+              {product.supplierCode ? <>{t("Code Bio-savane")} <span className="font-semibold text-navy">{product.supplierCode}</span></> : null}
+              {product.supplierCode && product.number ? " · " : null}
+              {product.number ? <>{t("Réf.")} {product.number}</> : null}
             </p>
           ) : null}
           {product.reviewCount > 0 && <div className="mt-3"><StarRating rating={product.rating} count={product.reviewCount}/></div>}
@@ -88,15 +79,14 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           <div className="my-7 border-t border-[#ece4cf]"/>
           <ProductPurchasePanel product={product} reservation={reservation}/>
           <div className="mt-3 flex flex-wrap items-center gap-3">
-            <OrderOnWhatsApp lines={[`${product.name}${product.choganCode ? ` (code ${product.choganCode})` : ""}${product.regularPrice ? ` — ${product.regularPrice.toLocaleString("fr-FR")} FCFA` : ""}`]} className="!py-2 text-xs"/>
+            <OrderOnWhatsApp lines={[`${product.name}${product.supplierCode ? ` (code ${product.supplierCode})` : ""}${product.regularPrice ? ` — ${product.regularPrice.toLocaleString("fr-FR")} FCFA` : ""}`]} className="!py-2 text-xs"/>
             <ShareWhatsApp name={product.name} slug={product.slug} price={product.regularPrice ?? null}/>
           </div>
           <p className="mt-2 text-[11px] text-navy/50">{t("Ajoutez au panier, ou commandez directement avec notre conseillère sur WhatsApp (vocal accepté).")}</p>
-          <div className="mt-6 grid grid-cols-2 gap-3 border-y border-[#ece4cf] py-4 text-[9px] uppercase tracking-[0.12em] text-navy/60"><span>{isPerfume ? t("Extrait concentré à 30 %") : t("Produit bio Bio-savane")}</span><span className="text-right">{t("Paiement Wave · Orange Money")}</span></div>
+          <div className="mt-6 grid grid-cols-2 gap-3 border-y border-[#ece4cf] py-4 text-[9px] uppercase tracking-[0.12em] text-navy/60"><span>{t("Produit bio Bio-savane")}</span><span className="text-right">{t("Paiement Wave · Orange Money")}</span></div>
 
-          {(product.topNotes?.length || product.heartNotes?.length || product.baseNotes?.length) ? <section className="mt-9"><p className="luxury-eyebrow">{t("Pyramide olfactive")}</p><div className="mt-4 grid grid-cols-3 gap-2 sm:gap-4">{[{ label: "Tête", notes: product.topNotes }, { label: "Cœur", notes: product.heartNotes }, { label: "Fond", notes: product.baseNotes }].map((level) => <div key={level.label} className="border-t border-[#c9a99e] pt-3"><p className="text-[8px] uppercase tracking-[0.2em] text-[#8a5a2b]">{t(level.label)}</p><p className="mt-2 text-[11px] leading-5 text-navy sm:text-xs">{level.notes?.join(", ") || "—"}</p></div>)}</div></section> : null}
 
-          <details className="group mt-8 border-y border-[#ece4cf] py-4"><summary className="flex cursor-pointer list-none items-center justify-between font-serif-display text-base text-navy">{isPerfume ? t("L’histoire de cette fragrance") : t("Composition, bienfaits et utilisation")} <span className="text-xl transition group-open:rotate-45">+</span></summary><div className="pt-4 text-sm leading-7 text-navy/65">{product.longDescription.map((paragraph, index) => <p key={index} className="mb-3 last:mb-0">{t(paragraph)}</p>)}</div></details>
+          <details className="group mt-8 border-y border-[#ece4cf] py-4"><summary className="flex cursor-pointer list-none items-center justify-between font-serif-display text-base text-navy">{t("Composition, bienfaits et utilisation")} <span className="text-xl transition group-open:rotate-45">+</span></summary><div className="pt-4 text-sm leading-7 text-navy/65">{product.longDescription.map((paragraph, index) => <p key={index} className="mb-3 last:mb-0">{t(paragraph)}</p>)}</div></details>
         </div>
       </div>
     </div>

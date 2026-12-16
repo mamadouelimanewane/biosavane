@@ -6,7 +6,7 @@ export async function notifyConsultantOfDelivery(orderId: string) {
     include: { consultant: { include: { user: true } } },
   });
   if (!order || !order.consultant?.user) return;
-  if (order.deliveryMode !== "LIVRAISON_JAMAAL") return;
+  if (order.deliveryMode !== "LIVRAISON_DIRECTE") return;
 
   await prisma.notification.create({
     data: {

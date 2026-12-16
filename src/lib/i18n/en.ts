@@ -646,6 +646,7 @@ export const EN: Record<string, string> = {
   "Moyens de paiement acceptés :": "Accepted payment methods:",
   "N° de commande": "Order no.",
   "N° de fiche": "Card no.",
+  "Réf.": "Ref.",
   "Navigation principale": "Main navigation",
   "naviguer": "navigate",
   "Ne le communiquez qu'au moment de recevoir votre commande.": "Only share it when you receive your order.",

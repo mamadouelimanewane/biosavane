@@ -8,7 +8,7 @@ export interface SearchDoc {
   id: string;
   slug: string;
   name: string;
-  choganCode: string | null;
+  supplierCode: string | null;
   number: number | null;
   inspiredBy: string | null;
   inspiredBrand: string | null;
@@ -139,8 +139,8 @@ export function prepare(docs: SearchDoc[]): Prepared[] {
     const inspired = normalize(doc.inspiredBy ?? "");
     return {
       doc,
-      code: normalize(doc.choganCode ?? "").replace(/ /g, ""),
-      codes: codeAliases(doc.choganCode),
+      code: normalize(doc.supplierCode ?? "").replace(/ /g, ""),
+      codes: codeAliases(doc.supplierCode),
       desc: [...new Set(words(doc.description ?? ""))],
       name: name.split(" ").filter(Boolean),
       inspired: inspired.split(" ").filter(Boolean),

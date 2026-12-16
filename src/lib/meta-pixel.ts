@@ -11,7 +11,7 @@ declare global {
     fbq?: Fbq;
     _fbq?: Fbq;
     /** Événements envoyés avant le chargement du pixel : rejoués dès qu'il est prêt. */
-    __jamaalMetaQueue?: unknown[][];
+    __biosavaneMetaQueue?: unknown[][];
   }
 }
 
@@ -20,5 +20,5 @@ export function trackMeta(event: MetaEvent, data: Record<string, unknown>, event
   if (typeof window === "undefined") return;
   const args = ["track", event, { currency: "XOF", content_type: "product", ...data }, ...(eventId ? [{ eventID: eventId }] : [])];
   if (window.fbq) window.fbq(...args);
-  else (window.__jamaalMetaQueue ??= []).push(args);
+  else (window.__biosavaneMetaQueue ??= []).push(args);
 }

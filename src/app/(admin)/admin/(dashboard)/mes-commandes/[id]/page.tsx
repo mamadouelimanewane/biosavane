@@ -117,14 +117,14 @@ export default async function MesCommandeDetailPage({
             <>
               <h2 className="text-sm font-semibold text-emerald-950">Paiement reçu en ligne ✓</h2>
               <p className="mt-1 text-sm text-emerald-950/85">
-                {order.customerName} a payé {formatPrice(order.total)}{order.paidAt ? ` le ${order.paidAt.toLocaleDateString("fr-FR")} à ${order.paidAt.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}` : ""}. Vos commissions sont enregistrées{order.deliveryMode === "LIVRAISON_JAMAAL" ? " et la livraison est en préparation" : ""}.
+                {order.customerName} a payé {formatPrice(order.total)}{order.paidAt ? ` le ${order.paidAt.toLocaleDateString("fr-FR")} à ${order.paidAt.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}` : ""}. Vos commissions sont enregistrées{order.deliveryMode === "LIVRAISON_DIRECTE" ? " et la livraison est en préparation" : ""}.
               </p>
             </>
           ) : (
             <>
               <h2 className="text-sm font-semibold text-sky-950">{justCreated ? "Commande enregistrée : envoyez le lien de paiement" : isInstallmentOrder(order) && order.installmentsPaid > 0 ? `${order.installmentsPaid}/${order.installmentCount} échéances réglées` : "Lien de paiement en attente"}</h2>
               <p className="mt-1 text-sm text-sky-950/85">
-                Votre client paie {formatPrice(order.total)} en ligne (Wave ou Orange Money){isInstallmentOrder(order) ? ` en ${order.installmentCount} fois (${planLabel(order.total, order.installmentCount)})` : ""} avec ce lien{isInstallmentOrder(order) ? ", qui sert aussi aux échéances suivantes" : ""}. Dès le paiement, la commande{order.deliveryMode === "LIVRAISON_JAMAAL" ? " part en livraison" : " est confirmée"}, vos commissions sont enregistrées et vous êtes prévenu·e.
+                Votre client paie {formatPrice(order.total)} en ligne (Wave ou Orange Money){isInstallmentOrder(order) ? ` en ${order.installmentCount} fois (${planLabel(order.total, order.installmentCount)})` : ""} avec ce lien{isInstallmentOrder(order) ? ", qui sert aussi aux échéances suivantes" : ""}. Dès le paiement, la commande{order.deliveryMode === "LIVRAISON_DIRECTE" ? " part en livraison" : " est confirmée"}, vos commissions sont enregistrées et vous êtes prévenu·e.
               </p>
               <p className="mt-3 break-all rounded-lg bg-white px-3 py-2 font-mono text-xs text-navy">{payLink}</p>
               <div className="mt-3 flex flex-wrap gap-2">
@@ -142,7 +142,7 @@ export default async function MesCommandeDetailPage({
         </div>
       )}
 
-      {order.deliveryMode === "LIVRAISON_JAMAAL" && (
+      {order.deliveryMode === "LIVRAISON_DIRECTE" && (
         <div className="mt-6 rounded-2xl border border-line bg-white p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-sm font-semibold text-navy">Livraison Bio-savane</h2>

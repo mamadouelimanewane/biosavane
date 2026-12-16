@@ -257,6 +257,8 @@ export function KwingoInboxWindow({
   );
 
   useEffect(() => {
+    // Chargement de la boîte depuis le serveur (système externe) : l'indicateur de chargement est voulu.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     void loadInbox(false);
   }, [loadInbox]);
 

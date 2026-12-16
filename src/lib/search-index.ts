@@ -13,7 +13,7 @@ async function load() {
   const [rows, categories] = await Promise.all([
     prisma.product.findMany({
       select: {
-        id: true, slug: true, name: true, choganCode: true, number: true, inspiredBy: true, inspiredBrand: true,
+        id: true, slug: true, name: true, supplierCode: true, number: true, inspiredBy: true, inspiredBrand: true,
         category: true, family: true, topNotes: true, heartNotes: true, baseNotes: true, regularPrice: true,
         volumes: true, testerPrice: true, photo: true, colorFrom: true, colorTo: true, reviewCount: true, badge: true,
         shortDescription: true, longDescription: true, variants: { select: { volumeLabel: true } },
@@ -28,7 +28,7 @@ async function load() {
       id: r.id,
       slug: r.slug,
       name: r.name,
-      choganCode: r.choganCode,
+      supplierCode: r.supplierCode,
       number: r.number,
       inspiredBy: r.inspiredBy,
       inspiredBrand: r.inspiredBrand,

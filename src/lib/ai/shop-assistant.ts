@@ -236,7 +236,7 @@ async function searchProducts(args: Args) {
           // Même nom que le paramètre des outils du panier, pour que l'IA le recopie tel quel.
           produitId: doc.id,
           nom: doc.name,
-          code: doc.choganCode,
+          code: doc.supplierCode,
           inspireDe: doc.inspiredBy ? `${doc.inspiredBy}${doc.inspiredBrand ? ` (${doc.inspiredBrand})` : ""}` : null,
           collection: doc.categoryLabel,
           famille: doc.family,
@@ -348,7 +348,7 @@ async function trackOrder(args: Args) {
     statut: ORDER_STATUS_LABELS[o.status] ?? o.status,
     paiement: PAYMENT_LABELS[o.paymentStatus] ?? o.paymentStatus,
     livraison:
-      o.deliveryMode === "LIVRAISON_JAMAAL"
+      o.deliveryMode === "LIVRAISON_DIRECTE"
         ? (o.deliveryStatus ? DELIVERY_LABELS[o.deliveryStatus as DeliveryStatus] ?? o.deliveryStatus : "Livraison à domicile prévue")
         : "Remise par votre conseiller Bio-savane",
     reservation: o.isReservation ? RESERVATION_LABELS[o.reservationStatus as ReservationStatus] ?? o.reservationStatus : null,

@@ -647,6 +647,7 @@ export const IT: Record<string, string> = {
   "Moyens de paiement acceptés :": "Metodi di pagamento accettati:",
   "N° de commande": "N° d'ordine",
   "N° de fiche": "N° scheda",
+  "Réf.": "Rif.",
   "Navigation principale": "Navigazione principale",
   "naviguer": "navigare",
   "Ne le communiquez qu'au moment de recevoir votre commande.": "Comunicalo solo al momento di ricevere il tuo ordine.",

@@ -41,5 +41,5 @@ test("règle du mot de passe", () => {
   assert.match(passwordProblem("abc12")!, /8 caractères/);
   assert.match(passwordProblem("abcdefgh")!, /une lettre et un chiffre/);
   assert.match(passwordProblem("12345678")!, /une lettre et un chiffre/);
-  assert.equal(passwordProblem("Jamaal2026"), null);
+  assert.equal(passwordProblem("Savane2026x"), null);
 });

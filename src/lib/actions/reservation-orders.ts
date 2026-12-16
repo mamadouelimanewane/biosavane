@@ -20,6 +20,6 @@ export async function markReservationsOrderedAction(asOf: string): Promise<Reser
   await logActivity(session, `Commande fournisseur passée pour les réservations : ${batch.units} article(s), ${batch.lines.length} ligne(s)`, "Reservation");
   revalidatePath("/admin/reservations/a-commander");
   revalidatePath("/admin/reservations");
-  revalidatePath("/admin/stocks/commande-chogan");
+  revalidatePath("/admin/stocks/commande-fournisseur");
   return { ok: true, message: `Commande enregistrée : ${batch.units} article(s). Le compteur est remis à zéro.` };
 }

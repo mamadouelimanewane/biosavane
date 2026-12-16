@@ -61,7 +61,6 @@ const MACHINE_PATHS = [
   "/api/whatsapp/webhook",
   "/api/payment/",
   "/api/cron/",
-  "/api/chogan-relay",
   "/api/auth/",
   "/api/whatsapp/catalogue", // a sa propre protection (clé ou robot Meta)
   "/api/meta/catalog", // flux produits lu par Meta Commerce (informations publiques), quel que soit son robot

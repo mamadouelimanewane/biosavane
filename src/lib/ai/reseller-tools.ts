@@ -145,8 +145,8 @@ export const RESELLER_TOOLS: Record<string, ResellerToolDef> = {
         ? await Promise.all(
             wanted.map((q) =>
               prisma.product.findFirst({
-                where: { OR: [{ choganCode: { equals: q, mode: "insensitive" } }, { name: { contains: q, mode: "insensitive" } }, { inspiredBy: { contains: q, mode: "insensitive" } }] },
-                select: { name: true, slug: true, regularPrice: true, choganCode: true },
+                where: { OR: [{ supplierCode: { equals: q, mode: "insensitive" } }, { name: { contains: q, mode: "insensitive" } }, { inspiredBy: { contains: q, mode: "insensitive" } }] },
+                select: { name: true, slug: true, regularPrice: true, supplierCode: true },
               })
             )
           )
@@ -158,7 +158,7 @@ export const RESELLER_TOOLS: Record<string, ResellerToolDef> = {
         maBoutique: me?.slug ? `${origin}/c/${me.slug}` : "pas encore de lien personnel : à créer dans Mon marketing (/admin/mon-marketing)",
         lienRecrutement: me?.slug ? `${origin}/devenir-consultant${ref}` : null,
         catalogue: `${origin}/collections${ref}`,
-        produits: products.map((p, i) => (p ? { recherche: wanted[i], nom: p.name, code: p.choganCode, prix: p.regularPrice, lien: `${origin}/produits/${p.slug}${ref}` } : { recherche: wanted[i], introuvable: true })),
+        produits: products.map((p, i) => (p ? { recherche: wanted[i], nom: p.name, code: p.supplierCode, prix: p.regularPrice, lien: `${origin}/produits/${p.slug}${ref}` } : { recherche: wanted[i], introuvable: true })),
         codesPromo: codes
           .filter((c) => (!c.expiresAt || c.expiresAt.getTime() > now) && (!c.usageLimit || c.usedCount < c.usageLimit))
           .map((c) => ({ code: c.code, remise: `${c.discountPct} %`, utilisations: c.usedCount, limite: c.usageLimit || null, expire: c.expiresAt?.toISOString().slice(0, 10) ?? null })),

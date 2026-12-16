@@ -44,9 +44,9 @@ test("prix de départ : le plus petit format, sinon le prix du produit", () => {
 
 test("recherche revendeur : catégorie et famille trouvent les parfums, pluriel toléré", () => {
   const products = [
-    { name: "Aqua Soul", choganCode: "021M", categoryLabel: "Parfums homme", family: "Aquatique" },
-    { name: "Rose Velours", choganCode: "102F", categoryLabel: "Parfums femme", family: "Florale" },
-    { name: "Gel douche", choganCode: "GD1", categoryLabel: "Gels douche" },
+    { name: "Aqua Soul", supplierCode: "021M", categoryLabel: "Parfums homme", family: "Aquatique" },
+    { name: "Rose Velours", supplierCode: "102F", categoryLabel: "Parfums femme", family: "Florale" },
+    { name: "Gel douche", supplierCode: "GD1", categoryLabel: "Gels douche" },
   ];
   assert.deepEqual(findProducts(products, "parfum femme").map((p) => p.name), ["Rose Velours"]);
   assert.deepEqual(findProducts(products, "parfums").map((p) => p.name), ["Aqua Soul", "Rose Velours"]);
@@ -79,7 +79,7 @@ test("messages modifiables : variables remplies, espaces nettoyés, variables in
 });
 
 test("textes d'origine des messages modifiables = textes réellement envoyés (aucun changement tant que l'admin n'édite pas)", () => {
-  const base = { id: "cmabc123xyz9", customerName: "Awa Diop", total: 25000, paymentStatus: "EN_ATTENTE", channel: "SITE", deliveryMode: "LIVRAISON_JAMAAL", depositAmount: 10000, reservationDelay: "10 jours" };
+  const base = { id: "cmabc123xyz9", customerName: "Awa Diop", total: 25000, paymentStatus: "EN_ATTENTE", channel: "SITE", deliveryMode: "LIVRAISON_DIRECTE", depositAmount: 10000, reservationDelay: "10 jours" };
   const cases: [OrderEvent, Partial<typeof base> & { isReservation?: boolean }][] = [
     ["CREEE", {}],
     ["CREEE", { paymentStatus: "PAYE" }],

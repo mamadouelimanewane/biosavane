@@ -1,9 +1,7 @@
 import { Product, CategorySlug } from "./types";
-import choganRaw from "./chogan-catalog.json";
-
-// Catalogue 100 % Bio-savane (voir scripts/import-chogan.mjs). Il alimente le seed de la base ;
-// le site lit ensuite les produits en base (modifiables depuis le back-office).
-export const products: Product[] = choganRaw as Product[];
+// Catalogue livré avec le code : vide. Les produits se créent depuis le back-office (Admin › Produits)
+// et le site les lit en base.
+export const products: Product[] = [];
 
 export function getProductsByCategory(category: CategorySlug | string): Product[] {
   return products.filter((p) => p.category === category);

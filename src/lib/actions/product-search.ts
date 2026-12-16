@@ -8,7 +8,7 @@ import { isUnsoldFormat, sellableVolumes } from "@/lib/price-from";
 export interface ProductSearchResult {
   id: string;
   name: string;
-  choganCode: string | null;
+  supplierCode: string | null;
   number: number | null;
   category: string;
   regularPrice: number | null;
@@ -41,18 +41,18 @@ export async function searchProductsForOrder(query: string): Promise<ProductSear
   const ranked = await searchCatalog(q, 15).catch(() => null);
   const ids = ranked?.hits.map((h) => h.doc.id) ?? [];
   const rows = ids.length
-    ? await prisma.product.findMany({ where: { id: { in: ids } }, select: { id: true, name: true, choganCode: true, number: true, category: true, regularPrice: true, volumes: true, photo: true, stock: true, variants: { select: { volumeLabel: true, code: true, stock: true } } } })
+    ? await prisma.product.findMany({ where: { id: { in: ids } }, select: { id: true, name: true, supplierCode: true, number: true, category: true, regularPrice: true, volumes: true, photo: true, stock: true, variants: { select: { volumeLabel: true, code: true, stock: true } } } })
     : await prisma.product.findMany({
-        where: { OR: [{ name: { contains: q, mode: "insensitive" } }, { choganCode: { startsWith: q, mode: "insensitive" } }, ...(/^\d+$/.test(q) ? [{ number: Number(q) }] : [])] },
+        where: { OR: [{ name: { contains: q, mode: "insensitive" } }, { supplierCode: { startsWith: q, mode: "insensitive" } }, ...(/^\d+$/.test(q) ? [{ number: Number(q) }] : [])] },
         take: 15,
-        select: { id: true, name: true, choganCode: true, number: true, category: true, regularPrice: true, volumes: true, photo: true, stock: true, variants: { select: { volumeLabel: true, code: true, stock: true } } },
+        select: { id: true, name: true, supplierCode: true, number: true, category: true, regularPrice: true, volumes: true, photo: true, stock: true, variants: { select: { volumeLabel: true, code: true, stock: true } } },
       });
   const order = new Map(ids.map((id, i) => [id, i]));
   rows.sort((a, b) => (order.get(a.id) ?? 99) - (order.get(b.id) ?? 99));
   return rows.map((r) => ({
     id: r.id,
     name: r.name,
-    choganCode: r.choganCode,
+    supplierCode: r.supplierCode,
     number: r.number,
     category: r.category,
     regularPrice: r.regularPrice,

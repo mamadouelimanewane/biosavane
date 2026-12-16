@@ -3,14 +3,14 @@
  * et que Bio-savane n'a pas encore commandé chez son fournisseur, regroupé par produit et par format.
  *
  * Le compteur se remet à zéro quand l'admin confirme « commande passée chez le fournisseur » : on enregistre
- * l'instant de cette commande (réglage `chogan_reservations_ordered_until`) ; seules les réservations
+ * l'instant de cette commande (réglage `fournisseur_reservations_ordered_until`) ; seules les réservations
  * dont l'acompte est payé APRÈS cet instant comptent. Aucune modification de la base de données :
  * l'historique des commandes passées est gardé dans un réglage JSON.
  */
 import { prisma } from "./prisma";
 
-const CUTOFF_KEY = "chogan_reservations_ordered_until";
-const BATCHES_KEY = "chogan_reservations_batches";
+const CUTOFF_KEY = "fournisseur_reservations_ordered_until";
+const BATCHES_KEY = "fournisseur_reservations_batches";
 
 export interface PendingCustomer {
   orderId: string;
@@ -95,7 +95,7 @@ export async function pendingReservations(asOf: Date = new Date()) {
           volumeLabel: true,
           quantity: true,
           variant: { select: { code: true } },
-          product: { select: { choganCode: true, number: true } },
+          product: { select: { supplierCode: true, number: true } },
         },
       },
     },
@@ -111,7 +111,7 @@ export async function pendingReservations(asOf: Date = new Date()) {
       productName: i.productName,
       volumeLabel: i.volumeLabel,
       quantity: i.quantity,
-      code: i.variant?.code ?? i.product?.choganCode ?? (i.product?.number != null ? String(i.product.number) : null),
+      code: i.variant?.code ?? i.product?.supplierCode ?? (i.product?.number != null ? String(i.product.number) : null),
     }))
   );
   const lines = aggregateReserved(raw);

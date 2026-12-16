@@ -60,7 +60,7 @@ function refresh(orderId: string) {
  * livrée par le consultant) : code de livraison, étape « En préparation », part du livreur d'après la
  * distance (les frais déjà payés par le client ne changent pas).
  */
-export async function ensureJamaalDelivery(orderId: string) {
+export async function ensureDirectDelivery(orderId: string) {
   const o = await prisma.order.findUnique({
     where: { id: orderId },
     select: { status: true, deliveryMode: true, deliveryCode: true, deliveryStatus: true, livreurId: true, livreurShare: true, deliveryLat: true, deliveryLng: true, total: true, deliveryFee: true },
@@ -69,7 +69,7 @@ export async function ensureJamaalDelivery(orderId: string) {
   if (o.status === "ANNULEE") throw new DeliveryError("Commande annulée.");
   if (o.status === "LIVREE" || o.deliveryStatus === "LIVREE") throw new DeliveryError("Commande déjà livrée.");
   const data: Prisma.OrderUpdateInput = {};
-  if (o.deliveryMode !== "LIVRAISON_JAMAAL") data.deliveryMode = "LIVRAISON_JAMAAL";
+  if (o.deliveryMode !== "LIVRAISON_DIRECTE") data.deliveryMode = "LIVRAISON_DIRECTE";
   if (!o.deliveryCode) data.deliveryCode = newDeliveryCode();
   if (!o.deliveryStatus) data.deliveryStatus = o.livreurId ? "ASSIGNEE" : "A_PREPARER";
   const point = { lat: o.deliveryLat ?? NaN, lng: o.deliveryLng ?? NaN };
@@ -133,7 +133,7 @@ export async function advanceDelivery(
     where: { id: orderId },
     select: { id: true, status: true, deliveryStatus: true, deliveryCode: true, livreurId: true, deliveryMode: true, deliveryLat: true, deliveryLng: true, customerName: true, customerPhone: true, deliveryContactName: true, deliveryContactPhone: true, deliveryTarget: true, livreurShare: true },
   });
-  if (!order || order.deliveryMode !== "LIVRAISON_JAMAAL") throw new DeliveryError("Cette commande n'est pas une livraison Bio-savane.");
+  if (!order || order.deliveryMode !== "LIVRAISON_DIRECTE") throw new DeliveryError("Cette commande n'est pas une livraison Bio-savane.");
   if (order.status === "ANNULEE") throw new DeliveryError("Commande annulée.");
   // Livraison antérieure au module, déjà confiée à un livreur : considérée comme attribuée.
   const from = (order.deliveryStatus ?? (order.livreurId ? "ASSIGNEE" : "A_PREPARER")) as DeliveryStatus;

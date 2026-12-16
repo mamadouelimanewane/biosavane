@@ -14,7 +14,6 @@ import { fraudControlEnabled } from "@/lib/fraud/settings";
 import { runRelances } from "./relances";
 import { requestReviews } from "./reviews";
 import { awardChallenges } from "./challenges";
-import { watchChoganPrices } from "./chogan-watch";
 import { sweepMissedCommissions } from "@/lib/payouts/engine";
 import { creditLivreurEarnings } from "@/lib/wallet";
 import { alertChallengesAlmostDone } from "@/lib/whatsapp/alerts";
@@ -25,7 +24,6 @@ import { prisma } from "@/lib/prisma";
 
 export async function runDailyJobs(origin: string, opts: { budgetMs?: number; now?: Date } = {}) {
   const started = Date.now();
-  const budgetMs = opts.budgetMs ?? 50_000;
   const now = opts.now ?? new Date();
   const report: Record<string, unknown> = {};
   const step = async (name: string, fn: () => Promise<unknown>) => {
@@ -53,8 +51,7 @@ export async function runDailyJobs(origin: string, opts: { budgetMs?: number; no
   // Lundi : chaque Leader et parrain reçoit la liste de ses membres qui décrochent.
   if (now.getUTCDay() === 1) await step("santeReseau", () => alertManagers(origin, now));
   await step("avis", () => requestReviews(origin, now));
-  await step("veilleChogan", () => watchChoganPrices(Math.max(5_000, budgetMs - (Date.now() - started) - 8_000)));
-  // Le résumé en dernier : il compte aussi les changements de prix détectés juste avant.
+  // Le résumé en dernier.
   await step("resume", () => sendDailySummary(origin, now).then((t) => (t.length > 60 ? "envoyé" : t)));
   await step("nettoyageAnalytique", async () => {
     const cutoff = new Date(now.getTime() - 180 * 86_400_000);

@@ -38,7 +38,7 @@ export async function autoAssignPending(orderId?: string): Promise<number> {
     where: {
       ...(orderId ? { id: orderId } : {}),
       status: { not: "ANNULEE" },
-      deliveryMode: "LIVRAISON_JAMAAL",
+      deliveryMode: "LIVRAISON_DIRECTE",
       deliveryStatus: "A_PREPARER",
       livreurId: null,
       // Payée, ou payée à la livraison : jamais une commande en attente de paiement en ligne.
@@ -53,7 +53,7 @@ export async function autoAssignPending(orderId?: string): Promise<number> {
     where: { active: true, status: LIVREUR_ACTIVE, documents: { some: {} } },
     select: {
       id: true, name: true, lastLat: true, lastLng: true, lastSeenAt: true,
-      _count: { select: { orders: { where: { status: { not: "ANNULEE" }, deliveryMode: "LIVRAISON_JAMAAL", deliveryStatus: { in: ["ASSIGNEE", "RECUPEREE", "EN_ROUTE"] } } } } },
+      _count: { select: { orders: { where: { status: { not: "ANNULEE" }, deliveryMode: "LIVRAISON_DIRECTE", deliveryStatus: { in: ["ASSIGNEE", "RECUPEREE", "EN_ROUTE"] } } } } },
     },
   });
   const pool: DispatchCandidate[] = livreurs.map((l) => ({

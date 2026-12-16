@@ -17,12 +17,12 @@ export default async function OffersPage({ searchParams }: { searchParams: Promi
   const { edit } = await searchParams;
   const [offers, products] = await Promise.all([
     prisma.offer.findMany({ orderBy: [{ active: "desc" }, { endsAt: "desc" }] }),
-    prisma.product.findMany({ orderBy: { name: "asc" }, select: { id: true, name: true, choganCode: true, regularPrice: true, volumes: true } }),
+    prisma.product.findMany({ orderBy: { name: "asc" }, select: { id: true, name: true, supplierCode: true, regularPrice: true, volumes: true } }),
   ]);
   const minPrice = (p: (typeof products)[number]) => {
     return startingPrice(p.regularPrice, p.volumes) ?? p.regularPrice;
   };
-  const picker = products.map((p) => ({ id: p.id, name: p.name, code: p.choganCode, price: minPrice(p) }));
+  const picker = products.map((p) => ({ id: p.id, name: p.name, code: p.supplierCode, price: minPrice(p) }));
   const priceOf = new Map(picker.map((p) => [p.id, p.price ?? 0]));
   const current = edit ? offers.find((o) => o.id === edit) : null;
   const now = new Date();

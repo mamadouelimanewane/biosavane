@@ -45,7 +45,7 @@ export default async function MesCommandesPage({ searchParams }: { searchParams:
                 include: {
                   product: {
                     select: {
-                      choganCode: true,
+                      supplierCode: true,
                       name: true,
                       inspiredBy: true,
                       inspiredBrand: true,
@@ -108,7 +108,7 @@ export default async function MesCommandesPage({ searchParams }: { searchParams:
                 </td>
                 <td className="px-4 py-3 align-top font-semibold text-navy">{formatPrice(o.total)}</td>
                 <td className="px-4 py-3 align-top text-navy/85">
-                  {o.deliveryMode === "LIVRAISON_JAMAAL" ? "Bio-savane" : "Moi-même"}
+                  {o.deliveryMode === "LIVRAISON_DIRECTE" ? "Bio-savane" : "Moi-même"}
                 </td>
                 <td className="px-4 py-3 align-top text-navy/85">{statusLabels[o.status] ?? o.status}</td>
                 <td className="px-4 py-3 align-top text-right">

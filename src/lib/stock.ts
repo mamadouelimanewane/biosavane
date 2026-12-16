@@ -50,13 +50,13 @@ export class StockError extends Error {
 export async function resolveStockRef(tx: Tx, productId: string, volumeLabel?: string | null): Promise<StockRef | null> {
   const product = await tx.product.findUnique({
     where: { id: productId },
-    select: { id: true, choganCode: true, variants: { select: { id: true, volumeLabel: true, code: true }, orderBy: { id: "asc" } } },
+    select: { id: true, supplierCode: true, variants: { select: { id: true, volumeLabel: true, code: true }, orderBy: { id: "asc" } } },
   });
   if (!product) return null;
   if (!product.variants.length) return { productId, variantId: null, label: UNIQUE_FORMAT };
   const exact = product.variants.find((v) => v.volumeLabel === volumeLabel);
   if (exact) return { productId, variantId: exact.id, label: exact.volumeLabel };
-  const main = product.variants.find((v) => v.code && v.code === product.choganCode) ?? product.variants[0];
+  const main = product.variants.find((v) => v.code && v.code === product.supplierCode) ?? product.variants[0];
   return { productId, variantId: main.id, label: main.volumeLabel };
 }
 

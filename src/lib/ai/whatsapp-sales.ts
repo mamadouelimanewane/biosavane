@@ -112,7 +112,7 @@ ${SENEGAL_LANGUAGE_GUIDE}`;
 /** Produit désigné par le client : code produit exact, sinon meilleur résultat de la recherche. */
 export async function resolveProduct(q: string) {
   const select = { id: true, name: true, volumes: true, regularPrice: true, slug: true } as const;
-  const byCode = await prisma.product.findFirst({ where: { choganCode: { equals: q, mode: "insensitive" } }, select });
+  const byCode = await prisma.product.findFirst({ where: { supplierCode: { equals: q, mode: "insensitive" } }, select });
   if (byCode) return byCode;
   const exact = await prisma.product.findFirst({ where: { name: { equals: q, mode: "insensitive" } }, select });
   if (exact) return exact;

@@ -21,7 +21,6 @@ export interface DailyFigures {
   outOfStock: { count: number; top: string[] };
   inactiveResellers: { count: number; names: string[] };
   reviewsPending: number;
-  priceChanges: number;
   origin: string;
 }
 
@@ -37,7 +36,6 @@ export function summaryText(f: DailyFigures): string {
     `🧑‍🤝‍🧑 Revendeurs sans vente depuis 30 j : ${f.inactiveResellers.count}${f.inactiveResellers.names.length ? ` (${f.inactiveResellers.names.join(", ")}${f.inactiveResellers.count > f.inactiveResellers.names.length ? "…" : ""})` : ""}`,
   ];
   if (f.reviewsPending) lines.push(`⭐ Avis à valider : ${f.reviewsPending}`);
-  if (f.priceChanges) lines.push(`🏷️ Prix Bio-savane modifiés aujourd'hui : ${f.priceChanges} (Admin > Stocks > Commande fournisseur)`);
   lines.push("", `Tableau de bord : ${f.origin}/admin`);
   return lines.join("\n");
 }
@@ -46,7 +44,7 @@ export async function dailyFigures(origin: string, now = new Date()): Promise<Da
   const dayStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
   const monthStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
   const valid = { status: { not: "ANNULEE" as const } };
-  const [today, cashed, month, toDeliver, unpaidOld, rows, consultants, reviewsPending, priceChanges] = await Promise.all([
+  const [today, cashed, month, toDeliver, unpaidOld, rows, consultants, reviewsPending] = await Promise.all([
     prisma.order.aggregate({ where: { ...valid, createdAt: { gte: dayStart } }, _count: { _all: true }, _sum: { total: true } }),
     prisma.order.aggregate({ where: { ...valid, paymentStatus: "PAYE", paidAt: { gte: dayStart } }, _sum: { total: true } }),
     prisma.order.aggregate({ where: { ...valid, createdAt: { gte: monthStart } }, _sum: { total: true } }),
@@ -55,7 +53,6 @@ export async function dailyFigures(origin: string, now = new Date()): Promise<Da
     getStockRows(),
     prisma.consultant.findMany({ where: { active: true }, select: { name: true, orders: { where: { ...valid, createdAt: { gte: new Date(now.getTime() - 30 * 86_400_000) } }, select: { id: true }, take: 1 } } }),
     prisma.review.count({ where: { approved: false } }),
-    prisma.choganPriceChange.count({ where: { detectedAt: { gte: dayStart } } }),
   ]);
   const out = rows.filter((r) => r.status === "rupture");
   const inactive = consultants.filter((c) => !c.orders.length);
@@ -70,7 +67,6 @@ export async function dailyFigures(origin: string, now = new Date()): Promise<Da
     outOfStock: { count: out.length, top: out.filter((r) => r.sold30 > 0).sort((a, b) => b.sold30 - a.sold30).slice(0, 5).map((r) => `${r.name}${r.format ? ` ${r.format}` : ""}`) },
     inactiveResellers: { count: inactive.length, names: inactive.slice(0, 5).map((c) => c.name) },
     reviewsPending,
-    priceChanges,
     origin,
   };
 }

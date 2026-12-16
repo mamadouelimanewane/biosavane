@@ -36,7 +36,7 @@ export async function OrderDeliveryPanel({ orderId }: { orderId: string }) {
       deliveryEvents: { orderBy: { createdAt: "asc" }, include: { livreur: { select: { name: true } } } },
     },
   });
-  if (!order || order.deliveryMode !== "LIVRAISON_JAMAAL" || !order.deliveryStatus) return null;
+  if (!order || order.deliveryMode !== "LIVRAISON_DIRECTE" || !order.deliveryStatus) return null;
   const status = order.deliveryStatus as DeliveryStatus;
   const active = !["LIVREE", "A_PREPARER", "ECHEC"].includes(status);
   const [model, trail] = await Promise.all([getBusinessModel(), orderTrail(orderId, 400).catch(() => [])]);

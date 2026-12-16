@@ -9,7 +9,7 @@ export interface ReceiptData {
   total: number;
   consultantName: string;
   consultantWhatsapp: string;
-  deliveryMode: "RETRAIT_CONSULTANT" | "LIVRAISON_JAMAAL";
+  deliveryMode: "RETRAIT_CONSULTANT" | "LIVRAISON_DIRECTE";
   status: string;
 }
 
@@ -90,7 +90,7 @@ export function ReceiptCard({ data }: { data: ReceiptData }) {
         }}
       >
         <span>
-          {data.deliveryMode === "LIVRAISON_JAMAAL" ? "Livraison directe Bio-savane" : "Remis par votre consultant"}
+          {data.deliveryMode === "LIVRAISON_DIRECTE" ? "Livraison directe Bio-savane" : "Remis par votre consultant"}
         </span>
         <span>Statut : {statusLabels[data.status] ?? data.status}</span>
       </div>

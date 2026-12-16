@@ -10,9 +10,8 @@ const nextConfig: NextConfig = {
   // Candidature : photos de la pièce d'identité (compressées dans le navigateur) + signature.
   experimental: { serverActions: { bodySizeLimit: "4mb" }, agentUpgrade: "security" },
   images: {
-    // Photos produits de démonstration servies par le CDN Chogan.
+    // Photos envoyées depuis le back-office (stockage Vercel Blob).
     remotePatterns: [
-      { protocol: "https", hostname: "cdn.chogangroupspa.com", pathname: "/images/prodotti/**" },
       { protocol: "https", hostname: "*.public.blob.vercel-storage.com" },
     ],
   },

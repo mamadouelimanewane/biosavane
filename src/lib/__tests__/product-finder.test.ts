@@ -3,10 +3,10 @@ import assert from "node:assert/strict";
 import { findProducts, inspirationLabel } from "../product-finder";
 
 const P = [
-  { name: "Aqua Soul for Him", choganCode: "021M", inspiredBy: "Light Blue", inspiredBrand: "Dolce & Gabbana" },
-  { name: "Deep Blue for Him", choganCode: "002M", inspiredBy: "Acqua di Giò", inspiredBrand: "Armani" },
-  { name: "Gel douche Homme", choganCode: null },
-  { name: "Élixir de nuit", choganCode: "090W", inspiredBy: "Sauvage", inspiredBrand: "Dior" },
+  { name: "Aqua Soul for Him", supplierCode: "021M", inspiredBy: "Light Blue", inspiredBrand: "Dolce & Gabbana" },
+  { name: "Deep Blue for Him", supplierCode: "002M", inspiredBy: "Acqua di Giò", inspiredBrand: "Armani" },
+  { name: "Gel douche Homme", supplierCode: null },
+  { name: "Élixir de nuit", supplierCode: "090W", inspiredBy: "Sauvage", inspiredBrand: "Dior" },
 ];
 
 test("recherche produit : par nom, sans accents ni majuscules", () => {

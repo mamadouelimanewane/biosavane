@@ -35,7 +35,7 @@ export default async function LivraisonsPage() {
   const [model, orders, livreurs, toPay, deliveredToday, others, history] = await Promise.all([
     getBusinessModel(),
     prisma.order.findMany({
-      where: { deliveryMode: "LIVRAISON_JAMAAL", status: { not: "ANNULEE" }, deliveryStatus: { in: ACTIVE } },
+      where: { deliveryMode: "LIVRAISON_DIRECTE", status: { not: "ANNULEE" }, deliveryStatus: { in: ACTIVE } },
       orderBy: { createdAt: "asc" },
       include: { livreur: { select: { name: true } } },
     }),
@@ -44,7 +44,7 @@ export default async function LivraisonsPage() {
     prisma.order.count({ where: { deliveryStatus: "LIVREE", deliveredAt: { gte: new Date(new Date().setHours(0, 0, 0, 0)) } } }),
     // Toutes les autres commandes ouvertes (retrait, livrée par le consultant, sans étape de livraison) : assignables aussi.
     prisma.order.findMany({
-      where: { status: { in: ["NON_PAYEE", "EN_ATTENTE", "CONFIRMEE", "EXPEDIEE"] }, OR: [{ deliveryMode: { not: "LIVRAISON_JAMAAL" } }, { deliveryStatus: null }] },
+      where: { status: { in: ["NON_PAYEE", "EN_ATTENTE", "CONFIRMEE", "EXPEDIEE"] }, OR: [{ deliveryMode: { not: "LIVRAISON_DIRECTE" } }, { deliveryStatus: null }] },
       orderBy: { createdAt: "desc" },
       take: 150,
       select: { id: true, customerName: true, customerPhone: true, address: true, deliveryPlace: true, deliveryLat: true, deliveryLng: true, deliveryMode: true, total: true, paymentStatus: true, createdAt: true, consultant: { select: { name: true } }, livreur: { select: { name: true } } },
@@ -94,7 +94,7 @@ export default async function LivraisonsPage() {
       return { id: l.id, name: l.name, phone: l.phone, load: l._count.orders, live: fresh(l.lastSeenAt), km: pos && dest ? Math.round(haversineKm(pos, dest) * 10) / 10 : null, ready: l._count.documents > 0 };
     });
   const destOf = (o: { deliveryLat: number | null; deliveryLng: number | null }) => (isValidPoint({ lat: o.deliveryLat ?? NaN, lng: o.deliveryLng ?? NaN }) ? { lat: o.deliveryLat!, lng: o.deliveryLng! } : null);
-  const MODE_LABEL: Record<string, string> = { RETRAIT_CONSULTANT: "retrait / consultant", LIVRAISON_JAMAAL: "livraison Bio-savane" };
+  const MODE_LABEL: Record<string, string> = { RETRAIT_CONSULTANT: "retrait / consultant", LIVRAISON_DIRECTE: "livraison Bio-savane" };
   const WA_LABEL: Record<string, [string, string]> = {
     ENVOYE: ["WhatsApp envoyé", "text-emerald-800"], LIVRE: ["WhatsApp reçu", "text-emerald-800"], LU: ["WhatsApp lu", "text-emerald-800"],
     SIMULE: ["WhatsApp non configuré (simulé)", "text-amber-800"], ECHEC: ["WhatsApp refusé", "text-red-700"],

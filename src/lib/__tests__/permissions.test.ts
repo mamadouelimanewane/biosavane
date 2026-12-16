@@ -4,7 +4,7 @@ import { allows, moduleForPath, MODULES, normalizePermissions, PROFILE_TEMPLATES
 
 test("chaque page d'administration réservée à l'équipe appartient à un module", () => {
   assert.equal(moduleForPath("/admin/produits"), "catalogue");
-  assert.equal(moduleForPath("/admin/produits/listino"), "catalogue");
+  assert.equal(moduleForPath("/admin/produits/nouveau"), "catalogue");
   assert.equal(moduleForPath("/admin/commandes/abc/facture"), "commandes");
   assert.equal(moduleForPath("/admin/reservations/a-commander"), "commandes");
   assert.equal(moduleForPath("/admin/comptabilite/bilan"), "comptabilite");

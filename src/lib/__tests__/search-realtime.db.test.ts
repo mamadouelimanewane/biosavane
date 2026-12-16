@@ -15,7 +15,7 @@ test("index en temps réel sur la base", { skip: !enabled && "SEARCH_DB_TEST non
   try {
     await searchCatalog("amorce"); // index déjà chargé, comme en production
     await prisma.product.create({
-      data: { id, slug: id, name: "Zanzibar Nuit Test", category: "parfum-unisexe", shortDescription: "Produit de test", longDescription: [], choganCode: "ZZT999", inspiredBy: "Kilimandjaro", inspiredBrand: "Maison Test", regularPrice: 12345 },
+      data: { id, slug: id, name: "Zanzibar Nuit Test", category: "parfum-unisexe", shortDescription: "Produit de test", longDescription: [], supplierCode: "ZZT999", inspiredBy: "Kilimandjaro", inspiredBrand: "Maison Test", regularPrice: 12345 },
     });
     await wait();
     let r = await searchCatalog("zanzibar");

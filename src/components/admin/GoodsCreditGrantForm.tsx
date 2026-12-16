@@ -137,7 +137,7 @@ export function GoodsCreditGrantForm({ resellers, preselected }: { resellers: Re
               const formats = h.formats.filter((v) => v.label && v.price > 0 && !isUnsoldFormat(v.label));
               return (
                 <div key={h.id} className="px-3 py-2.5">
-                  <p className="text-sm"><span className="font-medium text-navy">{h.name}</span>{h.choganCode ? <span className="ml-2 text-xs text-navy/60">{h.choganCode}</span> : null}</p>
+                  <p className="text-sm"><span className="font-medium text-navy">{h.name}</span>{h.supplierCode ? <span className="ml-2 text-xs text-navy/60">{h.supplierCode}</span> : null}</p>
                   <div className="mt-1.5 flex flex-wrap gap-1.5">
                     {formats.length ? (
                       formats.map((f) => (

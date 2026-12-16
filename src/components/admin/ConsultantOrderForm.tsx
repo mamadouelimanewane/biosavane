@@ -225,7 +225,7 @@ export function ConsultantOrderForm({
                   {p.photo ? <img src={p.photo} alt="" loading="lazy" className="h-14 w-14 shrink-0 rounded-lg border border-line bg-white object-contain" /> : <span className="h-14 w-14 shrink-0 rounded-lg bg-gradient-to-br from-navy to-[#c9a24a]" aria-hidden="true" />}
                   <div className="min-w-0 flex-1">
                     <p className="line-clamp-2 text-sm font-semibold leading-snug text-navy">{p.name}</p>
-                    <p className="text-[11px] text-navy/60">{[p.choganCode && `Code ${p.choganCode}`, p.number && `Fiche ${p.number}`].filter(Boolean).join(" · ")}</p>
+                    <p className="text-[11px] text-navy/60">{[p.supplierCode && `Code ${p.supplierCode}`, p.number && `Fiche ${p.number}`].filter(Boolean).join(" · ")}</p>
                     <div className="mt-1.5 flex flex-wrap gap-1.5">
                       {volumes.map((v) => {
                         const inCart = items.some((i) => i.productId === p.id && i.volumeLabel === v.label);

@@ -25,7 +25,7 @@ enum OrderStatus {
 
 enum DeliveryMode {
   RETRAIT_CONSULTANT
-  LIVRAISON_JAMAAL
+  LIVRAISON_DIRECTE
 }
 
 enum ReturnStatus {
@@ -156,10 +156,10 @@ model PasswordResetToken {
 
 model Product {
   id                String           @id @default(cuid())
-  /// Numéro de fiche Chogan (productDetail/…).
+  /// Numéro de référence du produit (recherche « n° 12 »).
   number            Int?
-  /// Code produit Chogan (« Cod. » : 001M, 060, BSF016…).
-  choganCode        String?
+  /// Référence du produit chez le fournisseur (code imprimé sur le bon de commande).
+  supplierCode      String?
   /// Parfum de grande marque dont s'inspire la fragrance (ex. « Sauvage ») et sa marque (« Dior »).
   inspiredBy        String?
   inspiredBrand     String?
@@ -178,7 +178,7 @@ model Product {
   testerPrice       Int?
   volumes           Json?
   regularPrice      Int?
-  /// Prix public Chogan en FCFA : base du prix de vente (Admin > Modèle économique).
+  /// Prix public conseillé en FCFA : base du prix de vente (Admin > Modèle économique).
   publicPrice       Int?
   reviewCount       Int              @default(0)
   rating            Float            @default(4.5)
@@ -186,7 +186,7 @@ model Product {
   colorFrom         String           @default("#16233a")
   colorTo           String           @default("#c9997a")
   photo             String?
-  /// Photos supplémentaires (après la photo principale), ex. importées depuis la fiche Chogan.
+  /// Photos supplémentaires (après la photo principale).
   gallery           String[]         @default([])
   isOfficial        Boolean          @default(true)
   stock             Int              @default(0)
@@ -201,9 +201,7 @@ model Product {
   groupDeals        GroupDeal[]
 
   @@index([category])
-  @@index([choganCode])
-  /// Dernière vérification du prix sur le site Chogan (veille automatique).
-  choganCheckedAt DateTime?
+  @@index([supplierCode])
 }
 
 /// Suivi du stock par variante (volume) d'un produit, en complément du champ
@@ -215,7 +213,7 @@ model ProductVariant {
   productId         String
   product           Product         @relation(fields: [productId], references: [id], onDelete: Cascade)
   volumeLabel       String
-  /// Code Chogan du format (ex. 301M pour le 30 ml, T001M pour la recharge 15 ml).
+  /// Référence fournisseur du format (ex. code du pot de 250 g ou du flacon de 1 L).
   code              String?
   stock             Int             @default(0)
   lowStockThreshold Int             @default(5)
@@ -241,7 +239,7 @@ model StockMovement {
   kind          String          @default("AJUSTEMENT")
   /// Commande à l'origine du mouvement (ventes et annulations)
   orderId       String?
-  /// Référence libre : bon de livraison Chogan, numéro d'inventaire…
+  /// Référence libre : bon de livraison du fournisseur, numéro d'inventaire…
   reference     String?
   createdAt     DateTime        @default(now())
 
@@ -1231,19 +1229,6 @@ model QuizResult {
   updatedAt    DateTime @updatedAt
 
   @@unique([consultantId, quizId])
-}
-
-/// Changement de prix détecté sur le site Chogan (veille automatique).
-model ChoganPriceChange {
-  id         String   @id @default(cuid())
-  productId  String
-  name       String
-  oldPublic  Int?
-  newPublic  Int
-  detectedAt DateTime @default(now())
-  seen       Boolean  @default(false)
-
-  @@index([detectedAt])
 }
 
 /// Conversation WhatsApp avec un numéro (boîte de réception KwingoChat / Bio-savane) : lecture, pause de l'assistant,

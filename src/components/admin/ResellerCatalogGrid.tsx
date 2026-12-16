@@ -56,7 +56,7 @@ export function ResellerCatalogGrid({ products, rate }: { products: ResellerProd
                 </div>
                 <div className="flex flex-1 flex-col p-3">
                   <h2 className="line-clamp-2 text-sm font-semibold text-navy">{p.name}</h2>
-                  <p className="mt-0.5 truncate text-xs text-navy/60">{[p.choganCode, p.categoryLabel].filter(Boolean).join(" · ")}</p>
+                  <p className="mt-0.5 truncate text-xs text-navy/60">{[p.supplierCode, p.categoryLabel].filter(Boolean).join(" · ")}</p>
                   <div className="mt-auto pt-2">
                     {p.price != null && <p className="text-sm font-semibold text-navy">{p.price.toLocaleString("fr-FR")} F</p>}
                     {rate !== null && p.price != null && <p className="text-xs font-semibold text-emerald-700">{estimatedGainLabel(p.price, rate)}</p>}

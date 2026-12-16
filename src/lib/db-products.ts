@@ -16,7 +16,7 @@ function toUiProduct(p: DbProduct & { variants?: { stock: number; volumeLabel?: 
     inStock: inStockOf(p.stock, p.variants ? sellableVolumes(p.variants.map((v) => ({ ...v, label: v.volumeLabel }))) : p.variants),
     id: p.id,
     number: p.number ?? undefined,
-    choganCode: p.choganCode ?? undefined,
+    supplierCode: p.supplierCode ?? undefined,
     inspiredBy: p.inspiredBy ?? undefined,
     inspiredBrand: p.inspiredBrand ?? undefined,
     slug: p.slug,
@@ -120,7 +120,7 @@ export async function searchProducts(query: string): Promise<Product[]> {
       { name: { contains: q, mode: "insensitive" } },
       { inspiredBy: { contains: q, mode: "insensitive" } },
       { inspiredBrand: { contains: q, mode: "insensitive" } },
-      { choganCode: { startsWith: q.replace(/^cod\.?\s*/i, "").replace(/^n°\s*/i, ""), mode: "insensitive" } },
+      { supplierCode: { startsWith: q.replace(/^cod\.?\s*/i, "").replace(/^n°\s*/i, ""), mode: "insensitive" } },
       ...(Number.isFinite(asNumber) && asNumber > 0 ? [{ number: asNumber }] : []),
     ],
   };

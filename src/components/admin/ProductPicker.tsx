@@ -54,7 +54,7 @@ export function ProductPicker<T extends PickableProduct>({
                     <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border ${on ? "border-emerald-600 bg-emerald-600 text-white" : "border-line text-navy/60"}`}>{on ? <Check size={14} /> : <Plus size={14} />}</span>
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-navy">{p.name}</span>
-                      <span className="block truncate text-xs text-navy/60">{[p.choganCode, p.categoryLabel, inspirationLabel(p)].filter(Boolean).join(" · ")}</span>
+                      <span className="block truncate text-xs text-navy/60">{[p.supplierCode, p.categoryLabel, inspirationLabel(p)].filter(Boolean).join(" · ")}</span>
                     </span>
                     {p.price != null && <span className="shrink-0 text-xs text-navy/70">{p.price.toLocaleString("fr-FR")} F</span>}
                   </button>

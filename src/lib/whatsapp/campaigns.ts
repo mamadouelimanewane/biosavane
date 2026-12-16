@@ -309,10 +309,10 @@ export async function parseCampaignExcelBuffer(
       .toLowerCase(),
   );
 
-  let phoneIdx = firstRowLower.findIndex((h) =>
+  const phoneIdx = firstRowLower.findIndex((h) =>
     /tel|phone|whatsapp|numero|mobile|contact|portable|cel|gsm/.test(h),
   );
-  let nameIdx = firstRowLower.findIndex((h) => /nom|name|client|destinataire/.test(h));
+  const nameIdx = firstRowLower.findIndex((h) => /nom|name|client|destinataire/.test(h));
   const firstNameIdx = firstRowLower.findIndex((h) => /prenom|first/.test(h));
   const consultantIdx = firstRowLower.findIndex((h) => /consultant|parrain|revendeur|conseiller/.test(h));
 

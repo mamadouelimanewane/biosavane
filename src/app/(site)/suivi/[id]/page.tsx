@@ -27,7 +27,7 @@ export default async function TrackingPage({
         {t("Commande passée le")} {order.createdAt.toLocaleDateString("fr-FR")}
       </p>
 
-      {order.deliveryMode === "LIVRAISON_JAMAAL" && order.deliveryStatus ? (
+      {order.deliveryMode === "LIVRAISON_DIRECTE" && order.deliveryStatus ? (
         <>
           {order.deliveryCode && order.deliveryStatus !== "LIVREE" && order.status !== "ANNULEE" && (
             <div className="mt-6 rounded-2xl border-2 border-dashed border-navy/30 bg-cream p-5 text-center">
@@ -46,7 +46,7 @@ export default async function TrackingPage({
         </div>
       )}
 
-      {order.deliveryMode === "LIVRAISON_JAMAAL" && order.livreur && order.status !== "LIVREE" && (
+      {order.deliveryMode === "LIVRAISON_DIRECTE" && order.livreur && order.status !== "LIVREE" && (
         <p className="mt-4 text-center text-sm text-navy/60">
           {t("Votre colis est livré directement par notre équipe Bio-savane.")}
         </p>

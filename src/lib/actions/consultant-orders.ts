@@ -126,7 +126,7 @@ async function placeConsultantOrder(formData: FormData): Promise<string> {
     if (!quote.ok) throw new Error(quote.error);
     if (zone) deliveryNote = `${deliveryNote} · zone ${zone.name}`;
     deliveryData = {
-      deliveryMode: "LIVRAISON_JAMAAL",
+      deliveryMode: "LIVRAISON_DIRECTE",
       deliveryTarget: target,
       deliveryContactName: contactName,
       deliveryContactPhone: contactPhone,

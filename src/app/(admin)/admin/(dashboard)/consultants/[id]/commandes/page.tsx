@@ -56,7 +56,7 @@ export default async function ConsultantCommandesPage({
         : {}),
     },
     orderBy: { createdAt: "desc" },
-    include: { items: { include: { product: { select: { choganCode: true, name: true, inspiredBy: true, inspiredBrand: true } } } } },
+    include: { items: { include: { product: { select: { supplierCode: true, name: true, inspiredBy: true, inspiredBrand: true } } } } },
   });
 
   const totalNet = orders
@@ -184,7 +184,7 @@ export default async function ConsultantCommandesPage({
                   )}
                 </td>
                 <td className="px-4 py-3 text-xs text-navy/75">
-                  {o.deliveryMode === "LIVRAISON_JAMAAL" ? "Bio-savane" : "Consultant"}
+                  {o.deliveryMode === "LIVRAISON_DIRECTE" ? "Bio-savane" : "Consultant"}
                 </td>
                 <td className="px-4 py-3">
                   <span

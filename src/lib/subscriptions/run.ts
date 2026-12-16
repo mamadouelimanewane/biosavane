@@ -38,7 +38,7 @@ export async function createSubscriptionFromOrder(orderId: string, intervalDays:
   if (!items.length) throw new Error("Aucun produit à renouveler.");
   const days = validInterval(intervalDays);
   const delivery =
-    order.deliveryMode === "LIVRAISON_JAMAAL" && order.deliveryLat != null && order.deliveryLng != null
+    order.deliveryMode === "LIVRAISON_DIRECTE" && order.deliveryLat != null && order.deliveryLng != null
       ? { mode: "LIVRAISON", lat: order.deliveryLat, lng: order.deliveryLng, address: order.address, place: order.deliveryPlace }
       : { mode: "RETRAIT" };
   const sub = await prisma.subscription.create({

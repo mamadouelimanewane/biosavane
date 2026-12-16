@@ -31,7 +31,7 @@ before(async () => {
   m = { prisma: (await import("../prisma")).prisma, stock: await import("../stock"), report: await import("../inventory-report") };
   await m.prisma.product.create({
     data: {
-      id: P, slug: P, name: "Parfum test", category: "parfum-homme", shortDescription: "t", longDescription: [], choganCode: `${T}M`.toUpperCase(), number: 990001,
+      id: P, slug: P, name: "Parfum test", category: "parfum-homme", shortDescription: "t", longDescription: [], supplierCode: `${T}M`.toUpperCase(), number: 990001,
       stock: 0, volumes: [{ label: "70 ml", price: 28700 }, { label: "30 ml", price: 14800 }],
       variants: { create: [{ id: `${P}-0`, volumeLabel: "70 ml", code: `${T}M`.toUpperCase(), stock: 5, lowStockThreshold: 2 }, { id: `${P}-1`, volumeLabel: "30 ml", code: `3${T}M`.toUpperCase(), stock: 1, lowStockThreshold: 1 }] },
     },

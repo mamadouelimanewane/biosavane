@@ -255,7 +255,7 @@ export async function placeOrder(
   // 3 bis. Livraison : frais recalculés côté serveur à partir de la position du client.
   const productsTotal = total;
   let deliveryData: {
-    deliveryMode: "LIVRAISON_JAMAAL" | "RETRAIT_CONSULTANT";
+    deliveryMode: "LIVRAISON_DIRECTE" | "RETRAIT_CONSULTANT";
     deliveryLat?: number;
     deliveryLng?: number;
     deliveryFee?: number;
@@ -282,7 +282,7 @@ export async function placeOrder(
     }
     total += quote.fee;
     deliveryData = {
-      deliveryMode: "LIVRAISON_JAMAAL",
+      deliveryMode: "LIVRAISON_DIRECTE",
       deliveryLat: point.lat,
       deliveryLng: point.lng,
       deliveryFee: quote.fee,
@@ -330,7 +330,7 @@ export async function placeOrder(
     if (!offeredCounts(total, settings).includes(parts)) throw new Error(settings.enabled ? `Le paiement en plusieurs fois est proposé à partir de ${settings.minTotal.toLocaleString("fr-FR")} F.` : "Le paiement en plusieurs fois n'est pas proposé pour le moment.");
     if (!getAvailablePaymentProviders(await getBusinessModel()).some((p) => p.id !== "cod")) throw new Error("Le paiement en plusieurs fois demande un paiement en ligne, indisponible pour le moment.");
     installmentData = { installmentCount: parts, installmentIntervalDays: settings.intervalDays, installmentNextDue: new Date() };
-    if (deliveryData.deliveryMode === "LIVRAISON_JAMAAL") deliveryData.deliveryStatus = undefined;
+    if (deliveryData.deliveryMode === "LIVRAISON_DIRECTE") deliveryData.deliveryStatus = undefined;
   }
 
   // 4. Vérifier le consultant s'il est fourni

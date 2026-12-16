@@ -24,7 +24,7 @@ export default async function SkinAdvisorAdminPage() {
         <Link href="/skin-advisor" target="_blank" className="rounded-full border border-line px-4 py-2 text-sm font-semibold text-navy hover:bg-cream">Voir la page ↗</Link>
       </div>
       <SkinVisualsManager visuals={visuals} presets={VISUAL_PROMPTS.map((p) => ({ id: p.id, label: p.label }))} max={MAX_VISUALS} aiReady={!!process.env.GOOGLE_AI_API_KEY} />
-      <p className="text-sm text-navy/70">Les recommandations viennent des soins du visage du catalogue : ajoutez la nouvelle gamme <strong>Aurodhea</strong> depuis <Link href="/admin/produits/chogan" className="font-semibold text-rose-dark hover:underline">Produits › Importer depuis Bio-savane</Link>.</p>
+      <p className="text-sm text-navy/70">Les recommandations viennent des soins du visage du catalogue : ajoutez-les depuis <Link href="/admin/produits/nouveau" className="font-semibold text-rose-dark hover:underline">Produits › Nouveau produit</Link>.</p>
     </div>
   );
 }

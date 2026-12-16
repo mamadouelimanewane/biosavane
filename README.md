@@ -1,19 +1,16 @@
 # Bio-savane
 
 Boutique en ligne et back-office de Bio-savane : produits biologiques et naturels (épicerie bio,
-fruits et légumes, huiles et beurres végétaux, jus naturels, tisanes, cosmétiques naturels),
+huiles et beurres végétaux, jus et boissons naturels, cosmétiques naturels, compléments naturels),
 vendus au Sénégal (prix en FCFA) en direct et via un réseau de revendeurs.
-
-Application issue d'une copie complète du code de JAMAAL, **sans aucune donnée** de JAMAAL :
-catalogue, clients, commandes, revendeurs, images, documents, numéros et identifiants Meta ont été retirés.
 
 Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · Zustand ·
 Prisma 7 + PostgreSQL (Neon) · NextAuth v5 · déployé sur Vercel.
 
 ## Ce que fait l'application
 
-- **Boutique publique** : catalogue par collections, fiche produit (notes olfactives, volumes),
-  recherche, quiz parfum, favoris, panier, commande, suivi de livraison, avis, blog, parrainage,
+- **Boutique publique** : catalogue par rayons, fiche produit (formats, composition),
+  recherche, favoris, panier, commande, suivi de livraison, avis, blog, parrainage,
   candidature revendeur, page personnelle de chaque revendeur (`/c/<slug>`).
 - **Back-office** (`/admin`) avec trois rôles :
   - **ADMIN** : commandes, produits, stocks, clients, revendeurs, candidatures, coupons,
@@ -29,9 +26,6 @@ Prisma 7 + PostgreSQL (Neon) · NextAuth v5 · déployé sur Vercel.
 Le catalogue démarre **vide** : les produits se créent depuis le back-office (`/admin/produits`),
 avec photos, formats, prix et stock. Les rayons de départ (`src/data/categories.ts`) sont recopiés
 en base au premier lancement, puis se modifient dans Admin › Catégories.
-
-Certains écrans hérités de JAMAAL concernent la parfumerie (Parfum ADN, Skin Advisor, import Chogan,
-liste de prix fournisseur) : ils restent disponibles dans le code mais ne sont plus dans le menu du site.
 
 ## Démarrage
 
@@ -72,8 +66,13 @@ sur Vercel) détecte la base vide et crée toute la structure depuis `db/schema/
 DATABASE_URL="…" SEED_ADMIN_PASSWORD="…" npx tsx prisma/seed.ts
 ```
 
-(comptes `admin@biosavane.com`, `consultant@biosavane.com`, `livreur@biosavane.com` ; changez les
-mots de passe avec les variables `SEED_*_PASSWORD`, ou depuis le back-office après connexion).
+(comptes `admin@biosavane.com`, `consultant@biosavane.com`, `livreur@biosavane.com`. Les mots de passe
+viennent des variables `SEED_ADMIN_PASSWORD`, `SEED_CONSULTANT_PASSWORD` et `SEED_LIVREUR_PASSWORD` ;
+sans elles, un mot de passe aléatoire est créé et affiché une seule fois dans le terminal. Notez-le,
+puis changez-le depuis le back-office si besoin.)
+
+**Tâches planifiées** : définissez `CRON_SECRET` dans Vercel. Sans lui, les routes `/api/cron/*` ne sont
+protégées que par l'en-tête `User-Agent`, facile à imiter.
 
 **Mises à jour suivantes** : chaque fichier de `db/sql/` est appliqué une seule fois, au
 déploiement Vercel. Le suivi est dans la table `_biosavane_sql`. Pour changer la base :
@@ -110,7 +109,7 @@ En local : `npm run db:migrate` crée la structure (base vide) puis applique les
 - `src/lib/business-model.ts` — modèle économique (prix, commissions, paiements, versements)
 - `src/lib/payouts/` — commissions par commande et versements sur wallet Wave / Orange Money
 - `src/lib/network.ts` — chaîne Bio-savane → Leader → Parrain direct → Consultant (vendeur final, ne parraine pas) et limite de filleuls
-- `src/lib/stock.ts`, `src/lib/inventory-report.ts` — stocks par format (70 / 30 / 15 ml…) : ventes, annulations
+- `src/lib/stock.ts`, `src/lib/inventory-report.ts` — stocks par format (250 g, 500 ml, 1 L…) : ventes, annulations
   (remise en stock unique), réceptions, inventaires et pertes tracés dans `StockMovement` ; Admin > Stocks
   (tableau, réception / inventaire en lot, historique, export Excel)
 - `npm test` (tests du moteur de recherche et des stocks) ; `npm run test:db` sur une base de test (`DATABASE_URL`)

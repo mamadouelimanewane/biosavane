@@ -14,7 +14,7 @@ export async function GET(req: NextRequest) {
       products: r.hits.slice(0, 7).map(({ doc }) => ({
         slug: doc.slug,
         name: doc.name,
-        code: doc.choganCode,
+        code: doc.supplierCode,
         number: doc.number,
         inspiredBy: doc.inspiredBy,
         inspiredBrand: doc.inspiredBrand,

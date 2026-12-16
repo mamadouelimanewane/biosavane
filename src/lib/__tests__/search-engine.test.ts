@@ -5,21 +5,21 @@ import { normalize, tokenize, editDistance, codeAliases, prepare, search, sugges
 function doc(over: Partial<SearchDoc>): SearchDoc {
   return {
     id: over.id ?? Math.random().toString(36).slice(2),
-    slug: "x", name: "Produit", choganCode: null, number: null, inspiredBy: null, inspiredBrand: null,
+    slug: "x", name: "Produit", supplierCode: null, number: null, inspiredBy: null, inspiredBrand: null,
     category: "parfum-homme", categoryLabel: "Homme", family: null, notes: [], price: 28700, photo: null,
     colorFrom: "", colorTo: "", popularity: 0, ...over,
   };
 }
 
 const DOCS = prepare([
-  doc({ id: "p1", name: "Prestige for Him Parfum homme", choganCode: "001M", number: 11696, inspiredBy: "One Million", inspiredBrand: "Paco Rabanne", notes: ["Cannelle", "Cuir"] }),
-  doc({ id: "p2", name: "Revenant Intense Parfum homme", choganCode: "094M", number: 12706, inspiredBy: "Sauvage", inspiredBrand: "Dior", price: 39400 }),
-  doc({ id: "p3", name: "Gel douche Homme", choganCode: "BSF094", number: 6512, inspiredBy: "Sauvage", inspiredBrand: "Dior", category: "gels-douche", categoryLabel: "Gels douche", price: 13000 }),
-  doc({ id: "p4", name: "Pure Gold Parfum femme", choganCode: "007W", number: 11766, inspiredBy: "J'adore", inspiredBrand: "Dior", category: "parfum-femme", categoryLabel: "Femme" }),
-  doc({ id: "p5", name: "Black Addiction Parfum femme", choganCode: "055W", number: 12301, inspiredBy: "Black Opium", inspiredBrand: "Yves Saint Laurent", category: "parfum-femme", categoryLabel: "Femme" }),
-  doc({ id: "p6", name: "Crème de savon à la Grenade", choganCode: "SP07B", number: 7574, category: "soins-corps", categoryLabel: "Soins corps", description: "Savon crémeux à l'extrait de grenade, idéal pour les mains.", volumes: ["300 ml"] }),
-  doc({ id: "p7", name: "Essence 060 Parfum homme essence 30%", choganCode: "060", number: 9049, inspiredBy: "Millésime Impérial", inspiredBrand: "Creed" }),
-  doc({ id: "p8", name: "Scarlet Fire Parfum unisexe luxury", choganCode: "118U", number: 12011, inspiredBy: "Baccarat Rouge 540", inspiredBrand: "Maison Francis Kurkdjian", category: "parfum-unisexe", categoryLabel: "Unisexe" }),
+  doc({ id: "p1", name: "Prestige for Him Parfum homme", supplierCode: "001M", number: 11696, inspiredBy: "One Million", inspiredBrand: "Paco Rabanne", notes: ["Cannelle", "Cuir"] }),
+  doc({ id: "p2", name: "Revenant Intense Parfum homme", supplierCode: "094M", number: 12706, inspiredBy: "Sauvage", inspiredBrand: "Dior", price: 39400 }),
+  doc({ id: "p3", name: "Gel douche Homme", supplierCode: "BSF094", number: 6512, inspiredBy: "Sauvage", inspiredBrand: "Dior", category: "gels-douche", categoryLabel: "Gels douche", price: 13000 }),
+  doc({ id: "p4", name: "Pure Gold Parfum femme", supplierCode: "007W", number: 11766, inspiredBy: "J'adore", inspiredBrand: "Dior", category: "parfum-femme", categoryLabel: "Femme" }),
+  doc({ id: "p5", name: "Black Addiction Parfum femme", supplierCode: "055W", number: 12301, inspiredBy: "Black Opium", inspiredBrand: "Yves Saint Laurent", category: "parfum-femme", categoryLabel: "Femme" }),
+  doc({ id: "p6", name: "Crème de savon à la Grenade", supplierCode: "SP07B", number: 7574, category: "soins-corps", categoryLabel: "Soins corps", description: "Savon crémeux à l'extrait de grenade, idéal pour les mains.", volumes: ["300 ml"] }),
+  doc({ id: "p7", name: "Essence 060 Parfum homme essence 30%", supplierCode: "060", number: 9049, inspiredBy: "Millésime Impérial", inspiredBrand: "Creed" }),
+  doc({ id: "p8", name: "Scarlet Fire Parfum unisexe luxury", supplierCode: "118U", number: 12011, inspiredBy: "Baccarat Rouge 540", inspiredBrand: "Maison Francis Kurkdjian", category: "parfum-unisexe", categoryLabel: "Unisexe" }),
 ]);
 const ids = (q: string) => search(DOCS, q).hits.map((h) => h.doc.id);
 

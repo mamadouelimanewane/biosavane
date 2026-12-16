@@ -74,10 +74,10 @@ export async function quickMarkPaid(id: string): Promise<R> {
     data: { paymentStatus: "PAYE", paidAt: new Date(), paymentRef: `manuel:${session.user?.id ?? "admin"}`, ...(o.status === "NON_PAYEE" || o.status === "EN_ATTENTE" ? { status: "CONFIRMEE" } : {}) },
   });
   if (!res.count) return { ok: false, error: "Déjà payée." };
-  if (o.deliveryMode === "LIVRAISON_JAMAAL" && !o.deliveryStatus) {
+  if (o.deliveryMode === "LIVRAISON_DIRECTE" && !o.deliveryStatus) {
     await prisma.order.update({ where: { id }, data: { deliveryStatus: "A_PREPARER", deliveryEvents: { create: { status: "A_PREPARER", note: "Paiement reçu : livraison à préparer" } } } });
   }
-  if (o.deliveryMode === "LIVRAISON_JAMAAL") scheduleAutoAssign(id);
+  if (o.deliveryMode === "LIVRAISON_DIRECTE") scheduleAutoAssign(id);
   await takeOrderStock(id, session.user?.id ?? null);
   await safeDeduct(id);
   // Pixel Meta côté serveur : achat confirmé (compté une fois avec celui du navigateur).

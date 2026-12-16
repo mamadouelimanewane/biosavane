@@ -36,7 +36,7 @@ export default async function ReservationsPage() {
     prisma.order.findMany({
       where: { isReservation: true, OR: [{ reservationStatus: { in: OPEN } }, { updatedAt: { gte: month } }] },
       orderBy: { createdAt: "asc" },
-      include: { items: { include: { variant: { select: { stock: true, code: true } }, product: { select: { stock: true, choganCode: true, number: true } } } } },
+      include: { items: { include: { variant: { select: { stock: true, code: true } }, product: { select: { stock: true, supplierCode: true, number: true } } } } },
     }),
   ]);
 
@@ -51,7 +51,7 @@ export default async function ReservationsPage() {
       key,
       name: it.productName,
       format: it.volumeLabel,
-      code: it.variant?.code ?? it.product?.choganCode ?? null,
+      code: it.variant?.code ?? it.product?.supplierCode ?? null,
       stock: it.variant?.stock ?? it.product?.stock ?? 0,
       waiting: 0,
       paid: 0,
@@ -82,7 +82,7 @@ export default async function ReservationsPage() {
           <p className="text-xs text-navy/65">
             {o.customerPhone ?? "sans téléphone"} · réservée le {o.createdAt.toLocaleDateString("fr-FR")}
             {o.reservationDelay ? ` · délai annoncé ${o.reservationDelay}` : ""}
-            {o.deliveryMode === "LIVRAISON_JAMAAL" ? " · livraison" : " · retrait"}
+            {o.deliveryMode === "LIVRAISON_DIRECTE" ? " · livraison" : " · retrait"}
           </p>
         </div>
         <ReservationActions

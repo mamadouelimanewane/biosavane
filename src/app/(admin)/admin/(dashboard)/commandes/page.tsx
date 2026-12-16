@@ -43,7 +43,7 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
         include: {
           product: {
             select: {
-              choganCode: true,
+              supplierCode: true,
               name: true,
               inspiredBy: true,
               inspiredBrand: true,
@@ -115,7 +115,7 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
                 <td className="px-4 py-3 align-top font-semibold text-navy">{formatPrice(o.total)}</td>
                 <td className="px-4 py-3 align-top text-navy/85">{o.consultant?.name ?? <span className="text-navy/60">{o.channel === "WHATSAPP" ? "Non précisé (WhatsApp)" : "Aucun revendeur"}</span>}</td>
                 <td className="px-4 py-3 align-top text-navy/85">
-                  {o.deliveryMode === "LIVRAISON_JAMAAL" ? (
+                  {o.deliveryMode === "LIVRAISON_DIRECTE" ? (
                     <span>Bio-savane{o.livreur ? ` · ${o.livreur.name}` : ""}</span>
                   ) : (
                     "Retrait consultant"

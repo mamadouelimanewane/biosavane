@@ -10,7 +10,7 @@ import { isVideoUrl } from "@/lib/media";
 
 type Slide = HeroSlide & { resolvedImage: string | null };
 
-const OPTIMIZED = /^https:\/\/(cdn\.chogangroupspa\.com\/images\/prodotti\/|[\w-]+\.public\.blob\.vercel-storage\.com\/)/;
+const OPTIMIZED = /^https:\/\/[\w-]+\.public\.blob\.vercel-storage\.com\//;
 const DELAY = 6500;
 
 /** Slogan : le texte entre *astérisques* est mis en valeur. */

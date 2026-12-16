@@ -28,13 +28,13 @@ export async function fleetSnapshot(): Promise<Fleet> {
       select: {
         id: true, name: true, phone: true, vehicle: true, lastLat: true, lastLng: true, lastSeenAt: true, lastAccuracy: true, lastHeading: true, lastSpeed: true,
         orders: {
-          where: { status: { not: "ANNULEE" }, deliveryMode: "LIVRAISON_JAMAAL", deliveryStatus: { in: ["ASSIGNEE", "RECUPEREE", "EN_ROUTE"] } },
+          where: { status: { not: "ANNULEE" }, deliveryMode: "LIVRAISON_DIRECTE", deliveryStatus: { in: ["ASSIGNEE", "RECUPEREE", "EN_ROUTE"] } },
           select: { id: true, customerName: true, deliveryContactName: true, deliveryLat: true, deliveryLng: true, deliveryStatus: true },
         },
       },
     }),
     prisma.order.findMany({
-      where: { status: { not: "ANNULEE" }, deliveryMode: "LIVRAISON_JAMAAL", OR: [{ deliveryStatus: { in: ["A_PREPARER", "ECHEC"] } }, { deliveryStatus: null, livreurId: null }] },
+      where: { status: { not: "ANNULEE" }, deliveryMode: "LIVRAISON_DIRECTE", OR: [{ deliveryStatus: { in: ["A_PREPARER", "ECHEC"] } }, { deliveryStatus: null, livreurId: null }] },
       orderBy: { createdAt: "asc" },
       take: 60,
       select: { id: true, customerName: true, deliveryContactName: true, address: true, deliveryPlace: true, deliveryLat: true, deliveryLng: true, deliveryStatus: true },

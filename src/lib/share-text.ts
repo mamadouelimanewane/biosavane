@@ -2,7 +2,7 @@
  * Textes de partage d'un ou plusieurs produits (WhatsApp, statut, TikTok). Pur, testé.
  * Chaque lien porte le code du revendeur (?ref=) : la vente lui est attribuée.
  */
-export type ShareItem = { slug: string; name: string; price?: number | null; choganCode?: string | null; inspiredBy?: string | null; multiFormat?: boolean };
+export type ShareItem = { slug: string; name: string; price?: number | null; supplierCode?: string | null; inspiredBy?: string | null; multiFormat?: boolean };
 
 /** Prix affiché : « à partir de 14 800 FCFA » quand le produit existe en plusieurs formats. Pur, testé. */
 export const priceLabel = (price: number, multiFormat?: boolean) => `${multiFormat ? "à partir de " : ""}${price.toLocaleString("fr-FR")} FCFA`;

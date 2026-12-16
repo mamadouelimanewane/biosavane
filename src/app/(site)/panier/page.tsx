@@ -104,6 +104,8 @@ export default function CartPage() {
     const params = new URLSearchParams(window.location.search);
     const sharedCoupon = params.get("coupon");
     if (sharedCoupon && /^[A-Z0-9_-]{4,32}$/i.test(sharedCoupon)) {
+      // Lecture unique de l'adresse au chargement (indisponible au rendu serveur) : pas de rendu en cascade.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setCouponInput(sharedCoupon.toUpperCase());
       setCouponCode(sharedCoupon.toUpperCase());
     }

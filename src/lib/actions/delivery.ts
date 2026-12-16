@@ -8,7 +8,7 @@ import { prisma } from "@/lib/prisma";
 import { requireAdmin, requireConsultantProfile, requireLivreurProfile } from "./auth-guard";
 import { auth } from "@/lib/auth";
 import { logActivity } from "@/lib/activity-log";
-import { advanceDelivery, DeliveryError, ensureJamaalDelivery, payLivreurs, sendDeliveryCode } from "@/lib/delivery-engine";
+import { advanceDelivery, DeliveryError, ensureDirectDelivery, payLivreurs, sendDeliveryCode } from "@/lib/delivery-engine";
 import { DELIVERY_LABELS, type DeliveryStatus } from "@/lib/delivery";
 import { normalizeWalletNumber } from "@/lib/payouts/providers";
 import { headers } from "next/headers";
@@ -24,7 +24,7 @@ export async function requestDeliveryReschedule(orderId: string, phoneSuffix: st
   if (!limited.ok) return { ok: false, error: "Trop de demandes. Réessayez dans un moment." };
   if (!/^[a-z0-9_-]{12,64}$/i.test(orderId) || !/^\d{4}$/.test(phoneSuffix)) return { ok: false, error: "Vérifiez les informations saisies." };
   const order = await prisma.order.findUnique({ where: { id: orderId }, select: { id: true, status: true, deliveryStatus: true, deliveryMode: true, customerName: true, customerPhone: true, deliveryContactPhone: true } });
-  if (!order || order.deliveryMode !== "LIVRAISON_JAMAAL" || order.status === "ANNULEE" || order.deliveryStatus === "LIVREE") return { ok: false, error: "Cette livraison ne peut plus être reprogrammée." };
+  if (!order || order.deliveryMode !== "LIVRAISON_DIRECTE" || order.status === "ANNULEE" || order.deliveryStatus === "LIVREE") return { ok: false, error: "Cette livraison ne peut plus être reprogrammée." };
   const phone = canonicalizePhone(order.deliveryContactPhone ?? order.customerPhone ?? "");
   if (phone.length < 4 || phone.slice(-4) !== phoneSuffix) return { ok: false, error: "Les quatre derniers chiffres ne correspondent pas au numéro de la commande." };
   const date = new Date(requestedAt);
@@ -71,7 +71,7 @@ export async function assignLivreurAction(orderId: string, livreurId: string): P
   if (!livreur._count.documents) return { ok: false, error: `Pièce d'identité de ${livreur.name} manquante : ajoutez-la dans Livreurs › Modifier avant de lui confier une course.` };
   try {
     // Toute commande peut être confiée à un livreur : elle devient une livraison Bio-savane.
-    await ensureJamaalDelivery(orderId);
+    await ensureDirectDelivery(orderId);
     await advanceDelivery(orderId, "ASSIGNEE", { kind: "admin" }, { livreurId: livreur.id, note: `Attribuée à ${livreur.name}` });
     await logActivity(session, `Livraison attribuée à ${livreur.name}`, "Order", orderId);
     revalidatePath("/admin/livraisons");

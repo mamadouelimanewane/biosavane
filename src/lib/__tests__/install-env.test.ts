@@ -26,8 +26,8 @@ test("suite après installation : pages de l'espace seulement", () => {
 import { findProducts } from "../product-finder";
 test("recherche revendeur : code sans zéro, mots collés, fautes de frappe", () => {
   const ps = [
-    { name: "Aqua Soul for Him", choganCode: "021M", inspiredBy: "Light Blue", inspiredBrand: "Dolce & Gabbana" },
-    { name: "Rebel Icon", choganCode: "T127", inspiredBy: "Fucking Fabulous", inspiredBrand: "Tom Ford" },
+    { name: "Aqua Soul for Him", supplierCode: "021M", inspiredBy: "Light Blue", inspiredBrand: "Dolce & Gabbana" },
+    { name: "Rebel Icon", supplierCode: "T127", inspiredBy: "Fucking Fabulous", inspiredBrand: "Tom Ford" },
   ];
   assert.equal(findProducts(ps, "21m")[0].name, "Aqua Soul for Him");
   assert.equal(findProducts(ps, "21 M")[0].name, "Aqua Soul for Him");

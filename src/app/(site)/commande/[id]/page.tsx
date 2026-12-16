@@ -122,7 +122,7 @@ export default async function OrderConfirmationPage({ params, searchParams }: Pr
               : resa === "RESERVEE"
                 ? t("Acompte reçu, merci ! Votre produit est commandé (délai annoncé : {v0}). Nous vous prévenons sur WhatsApp dès son arrivée.", { v0: order.reservationDelay ?? "quelques semaines" })
                 : resa === "DISPONIBLE"
-                  ? t("Votre produit est arrivé ! Reste à régler : {v0}, en ligne ci-dessous ou {v1}.", { v0: formatPrice(balance), v1: order.deliveryMode === "LIVRAISON_JAMAAL" ? "à la livraison" : "au retrait" })
+                  ? t("Votre produit est arrivé ! Reste à régler : {v0}, en ligne ci-dessous ou {v1}.", { v0: formatPrice(balance), v1: order.deliveryMode === "LIVRAISON_DIRECTE" ? "à la livraison" : "au retrait" })
                   : resa === "SOLDEE"
                     ? t("Réservation soldée : votre commande suit son cours.")
                     : t("Cette réservation a été annulée.")

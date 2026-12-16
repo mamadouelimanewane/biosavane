@@ -1,5 +1,4 @@
 import { sendMorningKit } from "@/lib/automation/morning-kit";
-import { watchChoganPrices } from "@/lib/automation/chogan-watch";
 import { sendCopilots } from "@/lib/copilot/run";
 import { claimAutomation } from "@/lib/automation-settings";
 import { siteBaseUrl } from "@/lib/site-url";
@@ -23,9 +22,7 @@ export async function GET(req: Request) {
     const retraits = await retryPendingWithdrawals(20).catch((e) => ({ erreur: String(e) }));
     const kit = await sendMorningKit(siteBaseUrl());
     const copilote = await sendCopilots(siteBaseUrl(), new Date(), { budgetMs: 20_000 }).catch((e) => ({ erreur: String(e) }));
-    // Le temps restant sert à la mise à jour du catalogue fournisseur (prix et nouveautés).
-    const chogan = await watchChoganPrices(Math.max(5_000, 52_000 - (Date.now() - started.getTime()))).catch((e) => ({ erreur: String(e) }));
-    const report = { retraits, kit, copilote, chogan };
+    const report = { retraits, kit, copilote };
     await recordAutomationRun("morning", started, report);
     return Response.json({ ok: true, report });
   } catch (e) {

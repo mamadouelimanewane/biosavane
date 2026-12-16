@@ -1,5 +1,5 @@
 {
-  "name": "parfume",
+  "name": "biosavane",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -8,7 +8,6 @@
     "db:migrate": "node scripts/db-migrate.mjs --run",
     "start": "next start",
     "lint": "eslint",
-    "import:catalog": "node scripts/import-catalog.mjs",
     "db:seed": "tsx prisma/seed.ts",
     "postinstall": "prisma generate",
     "test": "tsx --test \"src/**/__tests__/*.test.ts\" \"src/**/__tests__/*.test.tsx\"",

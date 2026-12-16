@@ -14,7 +14,7 @@ export async function GET() {
       items: {
         include: {
           product: {
-            select: { choganCode: true, name: true, inspiredBy: true, inspiredBrand: true },
+            select: { supplierCode: true, name: true, inspiredBy: true, inspiredBrand: true },
           },
         },
       },
@@ -46,7 +46,7 @@ export async function GET() {
         deliveryMode: o.deliveryMode,
         items: o.items
           .map((i) => {
-            const code = i.product?.choganCode ? `[${i.product.choganCode}] ` : "";
+            const code = i.product?.supplierCode ? `[${i.product.supplierCode}] ` : "";
             const inspired = i.product?.inspiredBy ? ` (Inspiré de: ${i.product.inspiredBy})` : "";
             return `${code}${i.productName}${inspired} — ${i.volumeLabel} — ${i.price} FCFA x${i.quantity}`;
           })

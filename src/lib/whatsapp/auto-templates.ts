@@ -156,7 +156,7 @@ export function resolveAutoTemplate(opts: {
   if (kind === "relance") {
     if (/anniversaire/i.test(text)) {
       const codeMatch = text.match(/code\s+\*?([A-Z0-9-]{4,24})\*?/i);
-      const code = cleanTemplateVar(codeMatch?.[1] ?? "JAMAAL10", 30);
+      const code = cleanTemplateVar(codeMatch?.[1] ?? "BIOSAVANE10", 30);
       return {
         template: META_AUTO_TEMPLATES.ANNIVERSAIRE,
         templateLanguage: "fr",

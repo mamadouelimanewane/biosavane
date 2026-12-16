@@ -32,7 +32,7 @@ export async function livreurTour(livreurId: string, opts: { withRoute?: boolean
       where: {
         livreurId,
         status: { not: "ANNULEE" },
-        deliveryMode: "LIVRAISON_JAMAAL",
+        deliveryMode: "LIVRAISON_DIRECTE",
         OR: [{ deliveryStatus: { in: ACTIVE } }, { deliveryStatus: null, status: { in: ["NON_PAYEE", "EN_ATTENTE", "CONFIRMEE", "EXPEDIEE"] } }],
       },
       orderBy: { createdAt: "asc" },

@@ -6,6 +6,17 @@ import { products } from "../src/data/products";
 import { consultants } from "../src/data/consultants";
 import { blogPosts } from "../src/data/blog";
 import { categories } from "../src/data/categories";
+import { randomBytes } from "node:crypto";
+
+/**
+ * Mot de passe d'un compte de départ : celui de la variable d'environnement, sinon un mot de passe
+ * aléatoire affiché une seule fois dans le terminal (aucun mot de passe par défaut dans le code).
+ */
+function seedPassword(envName: string): string {
+  const fromEnv = process.env[envName]?.trim();
+  if (fromEnv) return fromEnv;
+  return `Bs-${randomBytes(12).toString("base64url")}9`;
+}
 
 async function main() {
   // Le catalogue est désormais géré en direct depuis le back-office (/admin/produits).
@@ -86,7 +97,7 @@ async function main() {
   }
 
   const adminEmail = process.env.SEED_ADMIN_EMAIL ?? "admin@biosavane.com";
-  const adminPassword = process.env.SEED_ADMIN_PASSWORD ?? "Biosavane2026!";
+  const adminPassword = seedPassword("SEED_ADMIN_PASSWORD");
   const adminHash = await bcrypt.hash(adminPassword, 10);
   await prisma.user.upsert({
     where: { email: adminEmail },
@@ -98,7 +109,7 @@ async function main() {
       role: "ADMIN",
     },
   });
-  console.log(`Compte ADMIN prêt : ${adminEmail} / ${adminPassword}`);
+  console.log(`Compte ADMIN prêt : ${adminEmail} / ${adminPassword} (si le compte existait déjà, son mot de passe n’a pas changé)`);
 
   const demoConsultant =
     (await prisma.consultant.findFirst({ where: { name: "Consultant Démo" } })) ??
@@ -107,7 +118,7 @@ async function main() {
     }));
 
   const consultantEmail = process.env.SEED_CONSULTANT_EMAIL ?? "consultant@biosavane.com";
-  const consultantPassword = process.env.SEED_CONSULTANT_PASSWORD ?? "Biosavane2026!";
+  const consultantPassword = seedPassword("SEED_CONSULTANT_PASSWORD");
   const consultantHash = await bcrypt.hash(consultantPassword, 10);
   await prisma.user.upsert({
     where: { email: consultantEmail },
@@ -120,7 +131,7 @@ async function main() {
       consultantId: demoConsultant.id,
     },
   });
-  console.log(`Compte CONSULTANT prêt : ${consultantEmail} / ${consultantPassword}`);
+  console.log(`Compte CONSULTANT prêt : ${consultantEmail} / ${consultantPassword} (si le compte existait déjà, son mot de passe n’a pas changé)`);
 
   const demoLivreur = await (async () => {
     const existing = await prisma.livreur.findFirst({ where: { name: "Livreur Démo" } });
@@ -128,7 +139,7 @@ async function main() {
   })();
 
   const livreurEmail = process.env.SEED_LIVREUR_EMAIL ?? "livreur@biosavane.com";
-  const livreurPassword = process.env.SEED_LIVREUR_PASSWORD ?? "Biosavane2026";
+  const livreurPassword = seedPassword("SEED_LIVREUR_PASSWORD");
   const livreurHash = await bcrypt.hash(livreurPassword, 10);
   await prisma.user.upsert({
     where: { email: livreurEmail },
@@ -141,7 +152,7 @@ async function main() {
       livreurId: demoLivreur.id,
     },
   });
-  console.log(`Compte LIVREUR prêt : ${livreurEmail} / ${livreurPassword}`);
+  console.log(`Compte LIVREUR prêt : ${livreurEmail} / ${livreurPassword} (si le compte existait déjà, son mot de passe n’a pas changé)`);
 
   console.log("Seed terminé.");
 }

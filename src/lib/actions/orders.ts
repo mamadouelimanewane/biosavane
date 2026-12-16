@@ -11,7 +11,7 @@ import { OrderStatusError, setOrderStatus } from "@/lib/orders/status";
 import type { Prisma } from "@prisma/client";
 import { getBusinessModel } from "@/lib/business-model-store";
 import { isValidPoint, quoteDelivery } from "@/lib/delivery";
-import { advanceDelivery, DeliveryError, ensureJamaalDelivery } from "@/lib/delivery-engine";
+import { advanceDelivery, DeliveryError, ensureDirectDelivery } from "@/lib/delivery-engine";
 import { logActivity } from "@/lib/activity-log";
 import { backWithError } from "@/lib/form-error";
 import { trackEvent } from "@/lib/analytics";
@@ -104,7 +104,7 @@ export async function assignOrderLogistics(id: string, formData: FormData) {
     const livreurId = String(formData.get("livreurId") ?? "") || null;
     // Un livreur choisi = livraison Bio-savane (sinon il ne serait ni prévenu ni payé).
     const newLivreur = !!livreurId && livreurId !== order.livreurId;
-    const deliveryMode = newLivreur || String(formData.get("deliveryMode") ?? "RETRAIT_CONSULTANT") === "LIVRAISON_JAMAAL" ? "LIVRAISON_JAMAAL" : "RETRAIT_CONSULTANT";
+    const deliveryMode = newLivreur || String(formData.get("deliveryMode") ?? "RETRAIT_CONSULTANT") === "LIVRAISON_DIRECTE" ? "LIVRAISON_DIRECTE" : "RETRAIT_CONSULTANT";
     const latRaw = String(formData.get("deliveryLat") ?? "").trim().replace(",", ".");
     const lngRaw = String(formData.get("deliveryLng") ?? "").trim().replace(",", ".");
     const point = latRaw && lngRaw ? { lat: Number(latRaw), lng: Number(lngRaw) } : null;
@@ -122,7 +122,7 @@ export async function assignOrderLogistics(id: string, formData: FormData) {
       ...(moved ? { deliveryApprox: approx } : {}),
     };
     let feeNote = "";
-    if (moved && deliveryMode === "LIVRAISON_JAMAAL") {
+    if (moved && deliveryMode === "LIVRAISON_DIRECTE") {
       const products = order.total - order.deliveryFee;
       const quote = quoteDelivery(point!, products, await getBusinessModel());
       if (!quote.ok) throw new Error(quote.error ?? "Adresse hors zone de livraison.");
@@ -137,7 +137,7 @@ export async function assignOrderLogistics(id: string, formData: FormData) {
     // Livreur : sur une livraison Bio-savane, l'attribution passe par le circuit de livraison.
     const viaDelivery = newLivreur;
     if (!viaDelivery) data.livreur = livreurId ? { connect: { id: livreurId } } : { disconnect: true };
-    if (deliveryMode === "LIVRAISON_JAMAAL" && !order.deliveryStatus && order.status !== "ANNULEE") data.deliveryStatus = "A_PREPARER";
+    if (deliveryMode === "LIVRAISON_DIRECTE" && !order.deliveryStatus && order.status !== "ANNULEE") data.deliveryStatus = "A_PREPARER";
 
     await prisma.order.update({ where: { id }, data });
     if (moved) await logActivity(session, `Position de livraison modifiée${feeNote}`, "Order", id);
@@ -146,7 +146,7 @@ export async function assignOrderLogistics(id: string, formData: FormData) {
       const l = await prisma.livreur.findFirst({ where: { id: livreurId!, active: true }, select: { name: true, _count: { select: { documents: true } } } });
       if (!l) throw new Error("Livreur introuvable ou inactif.");
       if (!l._count.documents) throw new Error(`Pièce d'identité de ${l.name} manquante : ajoutez-la dans Livreurs › Modifier avant de lui confier une course.`);
-      await ensureJamaalDelivery(id);
+      await ensureDirectDelivery(id);
       await advanceDelivery(id, "ASSIGNEE", { kind: "admin" }, { livreurId: livreurId!, note: `Attribuée à ${l.name}` });
       await logActivity(session, `Livraison attribuée à ${l.name}`, "Order", id);
     }

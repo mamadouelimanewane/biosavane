@@ -44,7 +44,6 @@ import { BadgePercent, BookOpen, Calculator,
   ShoppingBasket,
   GraduationCap,
   LogOut,
-  FileText,
   BookMarked, HandCoins } from "lucide-react";
 import { auth, signOut } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
@@ -82,13 +81,12 @@ const adminGroups = [
     links: [
       { href: "/admin/produits", label: "Produits", icon: Package },
       { href: "/admin/stocks", label: "Stocks & mouvements", icon: Package },
-      { href: "/admin/stocks/commande-chogan", label: "Commande fournisseur", icon: ShoppingBasket },
+      { href: "/admin/stocks/commande-fournisseur", label: "Commande fournisseur", icon: ShoppingBasket },
       { href: "/admin/stocks/prevision", label: "Prévision de stock", icon: TrendingUp },
       { href: "/admin/categories", label: "Catégories", icon: Tags },
       { href: "/admin/accueil", label: "Page d'accueil", icon: GalleryHorizontal },
       { href: "/admin/kit-marketing", label: "Kit marketing (photos, vidéos)", icon: Clapperboard },
       { href: "/admin/produits/qualite", label: "Qualité du catalogue", icon: ShieldCheck },
-      { href: "/admin/catalogue-officiel", label: "Catalogue officiel (12 pages A4)", icon: FileText },
       { href: "/admin/handbook", label: "Produits disponibles", icon: BookMarked },
     ],
   },
@@ -182,7 +180,6 @@ const consultantGroups: { title: string | null; links: { href: string; label: st
       { href: "/admin/stats-boutique", label: "Statistiques de ma boutique", icon: BarChart3 },
       { href: "/admin/ma-communication", label: "Ma communication", icon: Megaphone },
       { href: "/admin/achats-groupes", label: "Mes achats groupés", icon: UsersRound },
-      { href: "/admin/catalogue-officiel", label: "Catalogue officiel (12 pages)", icon: FileText },
       { href: "/admin/handbook", label: "Produits disponibles", icon: BookMarked },
     ],
   },

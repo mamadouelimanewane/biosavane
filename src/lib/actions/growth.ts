@@ -16,8 +16,6 @@ import { AUTOMATIONS, setAutomation, type AutomationId } from "@/lib/automation-
 import { runDailyJobs } from "@/lib/automation/daily";
 import { siteBaseUrl } from "@/lib/site-url";
 import { slugify } from "@/lib/ref";
-import { getBusinessModel } from "@/lib/business-model-store";
-import { salePriceFromPublic } from "@/lib/business-model";
 import { academyProgress, badgeLabel, moduleById, passed } from "@/data/academy";
 import { QUIZZES, scoreQuiz } from "@/data/quiz-formation";
 import { checkReviewToken } from "@/lib/review-token";
@@ -231,34 +229,6 @@ export async function submitOrderReviews(_prev: ReviewFormState, formData: FormD
   if (admins.length) await prisma.notification.createMany({ data: admins.map((a) => ({ userId: a.id, title: "Nouvel avis client", message: `${authorName} a donné son avis${photo ? " avec une photo" : ""}. À valider dans Avis clients.` })) });
   revalidatePath("/admin/avis");
   return { ok: true };
-}
-
-/* ---------- Veille des prix fournisseur ---------- */
-
-/** Applique un nouveau prix public fournisseur : prix public et prix de vente Bio-savane recalculé. */
-export async function applyChoganPrice(changeId: string) {
-  const session = await requireAdmin("catalogue");
-  const change = await prisma.choganPriceChange.findUnique({ where: { id: changeId } });
-  if (!change) return;
-  const model = await getBusinessModel();
-  const product = await prisma.product.findUnique({ where: { id: change.productId }, select: { volumes: true, regularPrice: true } });
-  if (product) {
-    const regularPrice = salePriceFromPublic(change.newPublic, model);
-    // Produit à format unique : le prix du format suit. Plusieurs formats : à revoir dans la fiche.
-    const volumes = (product.volumes as { label: string; price: number }[] | null) ?? null;
-    const single = volumes && volumes.length === 1 ? [{ ...volumes[0], price: regularPrice }] : undefined;
-    await prisma.product.update({ where: { id: change.productId }, data: { publicPrice: change.newPublic, regularPrice, ...(single ? { volumes: single } : {}) } });
-  }
-  await prisma.choganPriceChange.update({ where: { id: changeId }, data: { seen: true } });
-  await logActivity(session, `Prix Bio-savane appliqué : ${change.name}`, "Product", change.productId);
-  revalidatePath("/admin/stocks/commande-chogan");
-  revalidatePath("/admin/produits");
-}
-
-export async function dismissChoganPrice(changeId: string) {
-  await requireAdmin("catalogue");
-  await prisma.choganPriceChange.update({ where: { id: changeId }, data: { seen: true } });
-  revalidatePath("/admin/stocks/commande-chogan");
 }
 
 /* ---------- Anniversaire d'un client ---------- */

@@ -41,7 +41,7 @@ test("anti-aspiration : Google, Bing et les aperçus WhatsApp / Facebook restent
 });
 
 test("anti-aspiration : webhooks et tâches techniques jamais filtrés", () => {
-  for (const p of ["/api/whatsapp/webhook", "/api/payment/versus/webhook", "/api/cron/daily", "/api/auth/session", "/api/chogan-relay"]) assert.ok(isMachinePath(p), p);
+  for (const p of ["/api/whatsapp/webhook", "/api/payment/versus/webhook", "/api/cron/daily", "/api/auth/session"]) assert.ok(isMachinePath(p), p);
   for (const p of ["/", "/produits/x", "/api/search", "/api/visuel/x"]) assert.ok(!isMachinePath(p), p);
 });
 

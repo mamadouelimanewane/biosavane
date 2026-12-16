@@ -2,7 +2,6 @@ import { ImageResponse } from "next/og";
 import QRCode from "qrcode";
 import { prisma } from "@/lib/prisma";
 import { siteBaseUrl } from "@/lib/site-url";
-import { allowedChoganUrl, relayFetch } from "@/lib/chogan/relay";
 import { startingPrice } from "@/lib/price-from";
 
 export const dynamic = "force-dynamic";
@@ -29,7 +28,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ slug: st
   if (url.searchParams.get("format") === "photo" && product.photo) {
     try {
       const src = product.photo.startsWith("/") ? `${url.origin}${product.photo}` : product.photo;
-      const res = allowedChoganUrl(src) ? await relayFetch(src, url.origin, 8_000) : await fetch(src, { signal: AbortSignal.timeout(8_000) });
+      const res = await fetch(src, { signal: AbortSignal.timeout(8_000) });
       if (res?.ok) {
         const data = new Uint8Array(await res.arrayBuffer());
         const type = data[0] === 0x89 && data[1] === 0x50 ? "image/png" : data[0] === 0xff && data[1] === 0xd8 ? "image/jpeg" : data[8] === 0x57 && data[9] === 0x45 ? "image/webp" : null;
@@ -44,13 +43,12 @@ export async function GET(req: Request, { params }: { params: Promise<{ slug: st
   const volumes = ((product.volumes as { label: string; price: number }[] | null) ?? []).filter((v) => v.price > 0);
   const price = startingPrice(product.regularPrice, volumes) ?? product.regularPrice;
   const link = `${origin}/produits/${product.slug}${reseller?.slug ? `?ref=${reseller.slug}` : ""}`;
-  // Photo intégrée en données : le CDN Bio-savane passe par le relais (il refuse les serveurs), les
-  // autres photos (stockage du site) sont lues directement. Formats lus par le moteur : JPEG, PNG.
+  // Photo intégrée en données (stockage du site ou photo locale). Formats lus par le moteur : JPEG, PNG.
   let photo: string | null = null;
   if (product.photo) {
     try {
       const src = product.photo.startsWith("/") ? `${url.origin}${product.photo}` : product.photo;
-      const res = allowedChoganUrl(src) ? await relayFetch(src, url.origin, 8_000) : await fetch(src, { signal: AbortSignal.timeout(8_000) });
+      const res = await fetch(src, { signal: AbortSignal.timeout(8_000) });
       if (res?.ok) {
         const data = new Uint8Array(await res.arrayBuffer());
         // Type lu dans le fichier lui-même : certaines photos Bio-savane sont des PNG nommés .jpg.

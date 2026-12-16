@@ -68,7 +68,7 @@ export async function ProductForm({
         </div>
         <div>
           <label className={labelClass}>Code Bio-savane (ex. 001M, 060, BSF016)</label>
-          <input name="choganCode" defaultValue={product?.choganCode ?? ""} className={inputClass} />
+          <input name="supplierCode" defaultValue={product?.supplierCode ?? ""} className={inputClass} />
         </div>
         <div>
           <label className={labelClass}>Inspiré de (parfum de marque)</label>

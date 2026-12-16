@@ -6,7 +6,7 @@ import { MessageCircle } from "lucide-react";
 import { CopyButton } from "@/components/admin/CopyButton";
 import { findProducts, inspirationLabel } from "@/lib/product-finder";
 
-type P = { slug: string; name: string; price: number | null; choganCode?: string | null; inspiredBy?: string | null; inspiredBrand?: string | null };
+type P = { slug: string; name: string; price: number | null; supplierCode?: string | null; inspiredBy?: string | null; inspiredBrand?: string | null };
 
 /** Génère un lien produit qui attribue automatiquement la vente au consultant (?ref=). */
 export function ProductLinkGenerator({ products, origin, refSlug }: { products: P[]; origin: string; refSlug: string | null }) {
@@ -37,8 +37,8 @@ export function ProductLinkGenerator({ products, origin, refSlug }: { products: 
               <button type="button" onClick={() => setPicked(p)} className="flex w-full items-center justify-between gap-3 px-4 py-2 text-left hover:bg-cream">
                 <span className="min-w-0">
                   <span className="block text-navy">{p.name}</span>
-                  {(p.choganCode || p.inspiredBy) && (
-                    <span className="block truncate text-xs text-navy/60">{[p.choganCode, inspirationLabel(p)].filter(Boolean).join(" · ")}</span>
+                  {(p.supplierCode || p.inspiredBy) && (
+                    <span className="block truncate text-xs text-navy/60">{[p.supplierCode, inspirationLabel(p)].filter(Boolean).join(" · ")}</span>
                   )}
                 </span>
                 {p.price != null && <span className="shrink-0 text-xs text-navy/70">{priceLabel(p.price, (p as { multiFormat?: boolean }).multiFormat)}</span>}

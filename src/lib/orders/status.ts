@@ -30,7 +30,7 @@ async function onOrderStatusChanged(id: string, status: OrderStatus) {
   if (status === "LIVREE") {
     // Livraison Bio-savane marquée livrée depuis la fiche commande : on clôt aussi l'étape de livraison.
     const closed = await prisma.order.updateMany({
-      where: { id, deliveryMode: "LIVRAISON_JAMAAL", deliveryStatus: { not: "LIVREE" } },
+      where: { id, deliveryMode: "LIVRAISON_DIRECTE", deliveryStatus: { not: "LIVREE" } },
       data: { deliveryStatus: "LIVREE", deliveredAt: new Date() },
     });
     if (closed.count) await prisma.deliveryEvent.create({ data: { orderId: id, status: "LIVREE", note: "Marquée livrée par l'équipe Bio-savane" } });

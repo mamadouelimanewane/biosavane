@@ -30,7 +30,7 @@ export default async function MesLivraisonsPage() {
       where: {
         livreurId: livreur.id,
         status: { not: "ANNULEE" },
-        deliveryMode: "LIVRAISON_JAMAAL",
+        deliveryMode: "LIVRAISON_DIRECTE",
         // Livraisons créées avant le module (sans étape) : traitées comme « attribuées ».
         OR: [{ deliveryStatus: { in: ["ASSIGNEE", "RECUPEREE", "EN_ROUTE"] } }, { deliveryStatus: null, status: { in: ["NON_PAYEE", "EN_ATTENTE", "CONFIRMEE", "EXPEDIEE"] } }],
       },

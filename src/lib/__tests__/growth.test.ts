@@ -75,7 +75,7 @@ test("messages automatiques : prénom, produit, lien, STOP ; résumé du soir li
   assert.match(birthdayText({ firstName: "", code: "ANNIV-1234AB", days: 15, origin: "https://biosavane.sn" }), /^Joyeux anniversaire ! [\s\S]*ANNIV-1234AB[\s\S]*15 jours/);
   assert.match(cartText({ firstName: "Ndeye", items: ["A", "B", "C", "D"], origin: "https://biosavane.sn" }), /A, B, C…[\s\S]*\/panier/);
   const { summaryText } = await import("../automation/summary");
-  const t = summaryText({ date: "12/10/2026", ordersToday: 3, revenueToday: 48_900, cashedToday: 32_600, revenueMonth: 1_250_000, toDeliver: 4, unpaidOld: 1, outOfStock: { count: 2, top: ["Rose Dust 70 ml"] }, inactiveResellers: { count: 6, names: ["A", "B"] }, reviewsPending: 2, priceChanges: 0, origin: "https://biosavane.sn" });
+  const t = summaryText({ date: "12/10/2026", ordersToday: 3, revenueToday: 48_900, cashedToday: 32_600, revenueMonth: 1_250_000, toDeliver: 4, unpaidOld: 1, outOfStock: { count: 2, top: ["Rose Dust 70 ml"] }, inactiveResellers: { count: 6, names: ["A", "B"] }, reviewsPending: 2, origin: "https://biosavane.sn" });
   assert.match(t, /3 commande\(s\), 48 900 FCFA/);
   assert.match(t, /1 250 000 FCFA/);
   assert.match(t, /Rose Dust 70 ml/);

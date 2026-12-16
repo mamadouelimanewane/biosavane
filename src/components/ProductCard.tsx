@@ -24,10 +24,10 @@ export function ProductCard({ product }: { product: Product }) {
     <div className="pt-3.5">
       {product.family && <p className="text-[8px] uppercase tracking-[0.17em] text-[#8a5a2b]">{product.family}</p>}
       <h3 className="mt-1 font-serif-display text-[15px] font-medium leading-snug text-[#1b2e14] sm:text-lg">{product.name}</h3>
-      {product.choganCode || product.number ? (
+      {product.supplierCode || product.number ? (
         <p className="mt-0.5 text-[11px] text-navy/60 sm:text-xs">
-          {product.choganCode ? <>{t("Code")} <span className="font-semibold text-navy/80">{product.choganCode}</span></> : null}
-          {product.choganCode && product.number ? " · " : null}
+          {product.supplierCode ? <>{t("Code")} <span className="font-semibold text-navy/80">{product.supplierCode}</span></> : null}
+          {product.supplierCode && product.number ? " · " : null}
           {product.number ? <>{t("Fiche")} {product.number}</> : null}
         </p>
       ) : null}

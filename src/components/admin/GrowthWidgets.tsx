@@ -256,7 +256,7 @@ export function QuizRunner({ quiz, best }: { quiz: Quiz; best: { score: number; 
 }
 
 /** Visuels de produits à partager (statut WhatsApp, Instagram), avec QR code et coordonnées. */
-type VisualProduct = { slug: string; name: string; price?: number | null; choganCode?: string | null; inspiredBy?: string | null; inspiredBrand?: string | null };
+type VisualProduct = { slug: string; name: string; price?: number | null; supplierCode?: string | null; inspiredBy?: string | null; inspiredBrand?: string | null };
 
 export function VisualGenerator({ products, refSlug, origin = "" }: { products: VisualProduct[]; refSlug: string | null; origin?: string }) {
   const [q, setQ] = useState("");
@@ -317,7 +317,7 @@ export function VisualGenerator({ products, refSlug, origin = "" }: { products: 
                   className="w-full px-3 py-2 text-left text-sm hover:bg-cream"
                 >
                   <span className="block">{p.name}</span>
-                  {(p.choganCode || p.inspiredBy) && <span className="block truncate text-xs text-navy/60">{[p.choganCode, inspirationLabel(p)].filter(Boolean).join(" · ")}</span>}
+                  {(p.supplierCode || p.inspiredBy) && <span className="block truncate text-xs text-navy/60">{[p.supplierCode, inspirationLabel(p)].filter(Boolean).join(" · ")}</span>}
                 </button>
               </li>
             ))}

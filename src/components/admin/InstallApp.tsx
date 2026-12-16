@@ -22,7 +22,7 @@ export function useInstall() {
     window.addEventListener("beforeinstallprompt", onPrompt);
     // Invite reçue avant le montage du composant (gardée par le script de la page).
     const early = () => {
-      const e = (window as { __jamaalInstall?: Event }).__jamaalInstall;
+      const e = (window as { __biosavaneInstall?: Event }).__biosavaneInstall;
       if (e) setEvt(e as InstallEvent);
     };
     window.addEventListener("biosavane-install-ready", early);
@@ -44,7 +44,7 @@ export function useInstall() {
     ios,
     installed,
     clear: () => {
-      (window as { __jamaalInstall?: Event }).__jamaalInstall = undefined;
+      (window as { __biosavaneInstall?: Event }).__biosavaneInstall = undefined;
       setEvt(null);
     },
   };

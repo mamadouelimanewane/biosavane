@@ -100,7 +100,7 @@ const TOOLS: Record<string, ToolDef> = {
         total: found.total,
         produits: found.hits.slice(0, limit).map(({ doc }) => ({
           nom: doc.name,
-          code: doc.choganCode,
+          code: doc.supplierCode,
           inspireDe: doc.inspiredBy ? `${doc.inspiredBy}${doc.inspiredBrand ? ` (${doc.inspiredBrand})` : ""}` : null,
           categorie: doc.categoryLabel,
           famille: doc.family,
@@ -182,7 +182,7 @@ const TOOLS: Record<string, ToolDef> = {
         createdAt: { gte: since(int(args.jours, 30, 1, 365)) },
         ...(kind ? { kind } : {}),
         ...(produit
-          ? { product: { OR: [{ name: { contains: produit, mode: "insensitive" } }, { choganCode: { equals: produit, mode: "insensitive" } }] } }
+          ? { product: { OR: [{ name: { contains: produit, mode: "insensitive" } }, { supplierCode: { equals: produit, mode: "insensitive" } }] } }
           : {}),
       };
       const [rows, byKind] = await Promise.all([

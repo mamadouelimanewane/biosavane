@@ -17,7 +17,7 @@ export default async function StockMovementsPage({ searchParams }: { searchParam
     ...(q.trim()
       ? { OR: [
           { product: { name: { contains: q.trim(), mode: "insensitive" } } },
-          { product: { choganCode: { equals: q.trim(), mode: "insensitive" } } },
+          { product: { supplierCode: { equals: q.trim(), mode: "insensitive" } } },
           { variant: { code: { equals: q.trim(), mode: "insensitive" } } },
           { reference: { contains: q.trim(), mode: "insensitive" } },
           { orderId: { endsWith: q.trim().toLowerCase() } },

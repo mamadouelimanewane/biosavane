@@ -294,7 +294,7 @@ export default async function AdminOrderDetailPage({
               className="mt-1 w-full rounded-lg border border-line px-3 py-2 text-sm"
             >
               <option value="RETRAIT_CONSULTANT">Retrait / livraison par le consultant</option>
-              <option value="LIVRAISON_JAMAAL">Livraison directe par Bio-savane (le consultant sera notifié)</option>
+              <option value="LIVRAISON_DIRECTE">Livraison directe par Bio-savane (le consultant sera notifié)</option>
             </select>
           </div>
 

@@ -1128,6 +1128,7 @@ export const AR: Record<string, string> = {
   "{n} sur {total}": "{n} من {total}",
   "Effacer la recherche": "مسح البحث",
   "En rupture": "نفد",
+  "Sur commande": "حسب الطلب",
   "vous pouvez réserver ce produit": "يمكنك حجز هذا المنتج",
   "Disponible à Dakar": "متوفر في داكار",
   "Les parfums Bio-savane en petit flacon de 25 ou 30 ml : le plus accessible pour trouver votre sillage avant de choisir le grand format.": "عطور Bio-savane في قارورة صغيرة بحجم 25 أو 30 مل: الأسهل للعثور على أثرك العطري قبل اختيار الحجم الكبير.",

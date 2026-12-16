@@ -1127,6 +1127,7 @@ export const EN: Record<string, string> = {
   "{n} sur {total}": "{n} of {total}",
   "Effacer la recherche": "Clear the search",
   "En rupture": "Out of stock",
+  "Sur commande": "On order",
   "vous pouvez réserver ce produit": "you can reserve this product",
   "Disponible à Dakar": "Available in Dakar",
   "Les parfums Bio-savane en petit flacon de 25 ou 30 ml : le plus accessible pour trouver votre sillage avant de choisir le grand format.": "Bio-savane fragrances in small 25 or 30 ml bottles: the most affordable way to find your scent trail before choosing the large size.",

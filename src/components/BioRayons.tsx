@@ -28,9 +28,9 @@ export async function BioRayons() {
               {VISUELS.has(c.slug) && (
                 <Image src={`/images/rayons/${c.slug}.jpg`} alt="" fill sizes={i === 0 ? "(max-width: 640px) 100vw, 50vw" : "(max-width: 640px) 100vw, 25vw"} className="object-cover transition duration-700 group-hover:scale-105" />
               )}
-              <span className="absolute inset-0 bg-gradient-to-t from-[#1b2e14]/85 via-[#1b2e14]/15 to-transparent" />
+              <span className="absolute inset-0 bg-gradient-to-t from-[#13210e]/95 via-[#1b2e14]/55 to-[#1b2e14]/0" />
               <span className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-6">
-                <span className={`block font-serif-display ${i === 0 ? "text-3xl" : "text-xl"}`}>{t(c.label)}</span>
+                <span className={`block font-serif-display leading-tight drop-shadow-[0_1px_8px_rgba(0,0,0,0.45)] ${i === 0 ? "text-3xl" : "text-xl"}`}>{t(c.label)}</span>
                 {i === 0 && <span className="mt-2 block max-w-md text-sm leading-6 text-white/80">{t(c.description)}</span>}
                 <span className="mt-3 inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#e9b030]">{t("Découvrir")} <ArrowRight size={13}/></span>
               </span>

@@ -55,12 +55,11 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
   return <main className="mx-auto max-w-[1440px] px-5 pb-20 pt-6 sm:px-8 lg:px-12">
     <MetaPixelEvent event="ViewContent" productId={product.id} value={startingPrice(product.regularPrice, product.volumes) ?? undefined} />
-    <nav aria-label={t("Fil d’Ariane")} className="mb-7 flex items-center gap-2 text-[10px] uppercase tracking-[0.1em] text-navy/45"><Link href="/" className="transition hover:text-navy">{t("Accueil")}</Link><span>/</span><Link href={`/collections/${product.category}`} className="transition hover:text-navy">{category?.label || t("Produits")}</Link><span>/</span><span className="max-w-48 truncate text-navy/75">{product.name}</span></nav>
+    <nav aria-label={t("Fil d’Ariane")} className="mb-5 flex min-w-0 items-center gap-2 overflow-hidden whitespace-nowrap text-[10px] uppercase tracking-[0.1em] text-navy/45 sm:mb-7"><Link href="/" className="transition hover:text-navy">{t("Accueil")}</Link><span>/</span><Link href={`/collections/${product.category}`} className="transition hover:text-navy">{category?.label || t("Produits")}</Link><span>/</span><span className="min-w-0 truncate text-navy/75">{product.name}</span></nav>
 
     <div className="grid gap-9 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 xl:gap-24">
-      <div className="relative min-w-0 self-start bg-[#f1eee2] lg:sticky lg:top-28">
-        {product.photo && product.gallery?.length ? <ProductGallery photos={[product.photo, ...product.gallery]} alt={product.name}/> : <div className="relative aspect-[4/4.5] w-full overflow-hidden"><ProductVisual product={product} fit="contain" className="h-full w-full p-5 sm:p-10 lg:p-14" sizes="(max-width: 1024px) 100vw, 54vw"/></div>}
-        <div className="absolute bottom-4 left-4 bg-[#fdfcf7]/90 px-3 py-2 text-[8px] uppercase tracking-[0.17em] text-navy/70 backdrop-blur sm:bottom-6 sm:left-6">{t("Bio-savane ·")} {category?.label || t("Collection")}</div>
+      <div className="relative min-w-0 self-start lg:sticky lg:top-28">
+        {product.photo && product.gallery?.length ? <ProductGallery photos={[product.photo, ...product.gallery]} alt={product.name}/> : <div className="relative aspect-square w-full overflow-hidden rounded-3xl border border-[#ece4cf] bg-white"><ProductVisual product={product} fit="cover" className="h-full w-full" sizes="(max-width: 1024px) 100vw, 50vw"/></div>}
       </div>
 
       <div className="lg:py-6 xl:py-10">
